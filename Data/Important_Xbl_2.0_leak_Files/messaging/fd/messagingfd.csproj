@@ -1,0 +1,102 @@
+﻿<Project ToolsVersion="3.5" InitialTargets="XOnlineFirst" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.settings" />
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>messagingfd</AssemblyName>
+    <ProjectGuid>{3111967B-CF3F-49B3-B499-D276695C1919}</ProjectGuid>
+    <BinPlacefileCompiled>placefile</BinPlacefileCompiled>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <DefineConstants>$(DefineConstants)</DefineConstants>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <XLREF_CORE>true</XLREF_CORE>
+    <XLREF_XBLCONFIG>true</XLREF_XBLCONFIG>
+    <XLREF_HEALTHCHECK>true</XLREF_HEALTHCHECK>
+    <XLREF_WEBSTORE>true</XLREF_WEBSTORE>
+    <XLREF_PRIVACY>true</XLREF_PRIVACY>
+  </PropertyGroup>
+  <ItemGroup>
+    <!--Source C# files-->
+    <Compile Include="$(EnlistmentRoot)\private\common\include\frontend\FrontEndApp.cs" />
+    <Compile Include="$(EnlistmentRoot)\private\common\include\frontend\FrontEndInstaller.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="*.cs" /> 
+    <!--CS Includes-->
+    <Compile Include="$(EnlistmentRoot)\private\common\tools\tools\ctitleid.cs" />
+    <Compile Include="$(EnlistmentRoot)\private\common\tools\tools\commandutility.cs" />
+    <Compile Include="$(EnlistmentRoot)\private\common\tools\tools\titlevault.cs" />
+    <!--XLINC_FRONTEND-->
+    <Compile Include="$(EnlistmentRoot)\private\common\include\health\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--Binplace the generated assemblies-->
+    <BinplaceCompiled Include="$(IntermediateOutputPath)$(AssemblyName).dll" />
+    <!--Source Misc files-->
+    <BinplaceCompiled Include="web.config" />
+    <BinplaceCompiled Include="global.asax" /> 
+    <!--Misc files for XLMISC_WEBSTORE-->
+    <BinplaceCompiled Include="$(XOnlineExtPath)\webstore\$(WebstoreReference)\wstclient.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Default References -->
+    <Reference Include="Accessibility">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Configuration.Install">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Data">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Design">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.DirectoryServices">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.EnterpriseServices">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Management">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Messaging">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Runtime.Remoting">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization.Formatters.Soap">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Security">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.ServiceProcess">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Web">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Web.Services">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Windows.Forms">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.XML">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="Xblcommunity">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(EnlistmentRoot)\private\common\community\dll\$(IntermediateOutputPath)Xblcommunity.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.CSharp.targets" />
+</Project>

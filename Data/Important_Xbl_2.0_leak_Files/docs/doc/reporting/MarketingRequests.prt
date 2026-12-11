@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Data Application="Product Studio" Type="Template" Version="2.1" xml:space="preserve"><Template Product="Xenon" ObjectType="Bug"><Field Name="Title">Marketing Request:</Field><Field Name="Tree Path">\Live Service\Reporting\Marketing Requests</Field><Field Name="Assigned to">chrisma</Field><Field Name="Severity">2</Field><Field Name="Priority">2</Field><Field Name="Issue type">Work Item</Field><Field Name="War">Consider</Field><Field Name="Release">_Live Reporting QFE</Field><Field Name="Repro Steps">Copy &amp; Paste content rules here:
+
+Please make sure the GUIDs in the file are separated by commas.
+Example --&gt; GUID1, GUID2, GUID3, etc.
+		OR
+	GUID1,
+	GUID2,
+	GUID3,
+	etc.
+
+If your GUIDs are not separated by commas, the bug will be sent back to you and no work can take place.
+</Field><Field Name="Description">Contest/Promotion name:
+
+Valid registration dates:
+
+Data request due by (please allow 5 business days for retrieval of data): 
+	
+Business Reason for the data pull: 
+	
+Regions/Countries associated with the data pull: 
+	
+
+Is data from Xbox Live, Xbox.com, or both? 
+
+If you need results from a game's leaderboard, please provide the LeaderboardID:
+
+
+Approximate number of GUIDs enclosed (if known):
+
+Explicitely state the information you need returned:
+Name
+Address
+Email
+Gamertag
+Date of birth
+Day phone
+Night phone
+
+Additional details that will help the Reporting team:
+
+Please add this bug number &amp; the due date here --&gt; http://msweb/sites/kimams/Lists/Xboxcom%20promos/calendar.aspx. Contact kimams if you need access.
+</Field></Template></Data>

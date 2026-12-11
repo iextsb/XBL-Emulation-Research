@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<xdstest>
+    <stress>
+        <config>
+            <threads number="1"/>
+            <xdsip ip="65.52.240.17" port="3074" usagePct="50"/>
+        </config>
+        <cases protocolversion="1" requesttype="0" returnpacketsize="100" payload="Get this through...."/>
+    </stress>
+</xdstest>

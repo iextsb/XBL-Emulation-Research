@@ -1,0 +1,553 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MessagingTest</name>
+    </assembly>
+    <members>
+        <member name="T:MessagingTest.FuncDeleteMsg_PositiveCases">
+            <summary>
+            Functional Tests for DeleteMessage
+            </summary>
+            Positive cases check for success hr, and that QVal is received.
+            Negative Cases check for failure hr that makes sense and is consistent.
+        </member>
+        <member name="T:MessagingTest.FuncDeleteSystemMsg">
+            <summary>
+            Functional Tests for DeleteSystemMessage
+            </summary>
+            Positive cases check for success hr. Because this message is used to validate the
+              exhaustive set of Send cases this list is short.  Summary contents will be checked
+              against expected.
+            Negative Cases check for failure hr that makes sense and is consistent.
+        </member>
+        <member name="T:MessagingTest.FuncEnumMsgs2">
+             <summary>
+             Functional Tests for EnumMessages2
+             </summary>
+             <remarks>
+             <Description>
+                 <p>
+                 EnumMessages2 is a new XRL added for Xenon which supplies a new message summary
+                 object which contains the subject property of the message which was previously
+                 only available with a MessageDetails call.
+                 </p>
+            
+                 <div class="test_data_label">
+                 EnumMessages2 Request Format:
+                 </div>
+                 <table class="test_data">
+                     <tr><td>ULONGLONG qwUserID</td><td>UserID for enumeration</td></tr>
+                 </table>
+            
+                 <div class="test_data_label">
+                 EnumMessages2 Reply Format:
+                 </div>
+                 <table class="test_data">
+                     <tr><td>HRESULT hr                      </td><td>Result of the enumeration call</td></tr>
+                     <tr><td>WORD cMessages                  </td><td>Count of message summaries in payload</td></tr>
+                     <tr><td>Q_MESSAGE_SUMMARY_2 rgMessages[]</td><td>Message summary payload</td></tr>
+                 </table>
+            
+                 <div class="test_data_label">
+                 EnumMessages2 Reply Item Format:
+                 </div>
+                 <table class="test_data">
+                     <tr><td>ULONGLONG qwSenderID                      </td><td>Unique user ID of the sender</td></tr>
+                     <tr><td>ULONGLONG qwSenderContext                 </td><td>Configurable 64bit context of the sender</td></tr>
+                     <tr><td>MSGTIME mtSentTime                        </td><td>Server message time message was sent</td></tr>
+                     <tr><td>DWORD dwMessageID                         </td><td>Message ID in the user message folder</td></tr>
+                     <tr><td>DWORD dwMessageFlags                      </td><td>See SendMessage for flag definitions</td></tr>
+                     <tr><td>DWORD dwSenderTitleID                     </td><td>TitleID message was sent from</td></tr>
+                     <tr><td>WORD wExpireMinutes                       </td><td>An offset in minutes from the sent time</td></tr>
+                     <tr><td>WORD cbDetails                            </td><td>Number of bytes available</td></tr>
+                     <tr><td>BYTE bMessageType                         </td><td>Message types, see SendMessage for definitions</td></tr>
+                     <tr><td>CHAR szSenderName[XONLINE_GAMERTAG_SIZE-1]</td><td>Sender gamertag - ASCII</td></tr>
+                     <tr><td>WCHAR szSubject[XONLINE_MAX_SUBJECT_SIZE] </td><td>Subject line - UTF-16</td></tr>
+                 </table>
+            
+                 <div class="test_data_label">
+                 EnumMessages2 Constants:
+                 </div>
+                 <table class="test_data">
+                     <tr><td>XONLINE_GAMERTAG_SIZE</td><td>16</td></tr>
+                     <tr><td>XONLINE_MAX_SUBJECT_SIZE</td><td>20</td></tr>
+                 </table>
+            
+                 <div class="test_data_label">
+                 EnumMessages2 HRESULTs:
+                 </div>
+                 <table class="test_data">
+                     <tr><td>S_OK                                   </td><td>Operation successful</td></tr>
+                     <tr><td>ERROR_NO_SUCH_USER                     </td><td>User ID was not found online</td></tr>
+                     <tr><td>E_OUTOFMEMORY                          </td><td>Server ran out of memory buffering response</td></tr>
+                     <tr><td>XONLINE_E_MESSAGE_INVALID_MESSAGE_ID   </td><td>The requested message ID was invalid</td></tr>
+                 </table>
+            
+            
+                 <p>
+                 Positive cases check for success HRESULT. This message is used to validate the
+                 send so the positive enumeration cases are actually pretty short..
+                 Summary contents are checked against sent data stored locally per-field.
+                 </p>
+             </Description>
+             </remarks>
+        </member>
+        <member name="T:MessagingTest.FuncEnumSystemMsgs">
+            <summary>
+            Functional Tests for EnumSystemMessages
+            </summary>
+            Positive cases check for success hr. Changes are verified with QMSG_ENUM_SYSTEM_MESSAGES.
+            Negative Cases check for failure hr that makes sense and is consistent.
+        </member>
+        <member name="T:MessagingTest.FuncGetMsgDetails">
+            <summary>
+            Functional Tests for GetMessageDetails
+            </summary>
+            Positive cases check for success hr.  Because this message is used to validate the
+              exhaustive set of Send cases this list is short.  Summary and details contents will
+              be checked against expected, and then validated separately.
+            Negative Cases check for failure hr that makes sense and is consistent.
+        </member>
+        <member name="M:MessagingTest.FuncGetMsgDetails.CreateTitleCustomMessage(System.UInt32,System.Collections.Generic.Dictionary{System.UInt16,System.UInt32})">
+            <summary>
+            Creates a Title Custom message with text, photo, voice, and typical
+            custom title properties.  All of the data is random.
+            </summary>
+            <returns>Custom title message with details</returns>
+        </member>
+        <member name="T:MessagingTest.FuncGetMsgSummary2">
+             <summary>
+             Functional Tests for MessageSummary2
+             </summary>
+             <remarks>
+             <Description>
+            
+                 <p>
+                 MessageSummary2 is a new server API instroduced with Xenon to allow retrieving a single
+                 message summary from the server for a given user and message ID.  It is different from
+                 MessageSummary (v1) because it also has the message subject in the reply data.
+                 </p>
+            
+                    <div class="test_data_label">
+                    MessageSummary2 Request Format:
+                    </div>
+                    <table class="test_data">
+                        <tr><td>ULONGLONG qwUserID</td><td>UserID to query</td></tr>
+                        <tr><td>DWORD dwMessageID</td><td>MessageID to query</td></tr>
+                    </table>
+            
+                    <div class="test_data_label">
+                    MessageSummary2 Reply Format:
+                    </div>
+                    <table class="test_data">
+                        <tr><td>HRESULT hr                      </td><td>Result of the summary call</td></tr>
+                        <tr><td>Q_MESSAGE_SUMMARY_2 summary     </td><td>Message summary payload</td></tr>
+                    </table>
+            
+                    <div class="test_data_label">
+                    MessageSummary2 Reply Item Format:
+                    </div>
+                    <table class="test_data">
+                     <tr><td>ULONGLONG qwSenderID                      </td><td>Unique user ID of the sender</td></tr>
+                        <tr><td>ULONGLONG qwSenderContext                 </td><td>Configurable 64bit context of the sender</td></tr>
+                        <tr><td>MSGTIME mtSentTime                        </td><td>Server message time message was sent</td></tr>
+                        <tr><td>DWORD dwMessageID                         </td><td>Message ID in the user message folder</td></tr>
+                        <tr><td>DWORD dwMessageFlags                      </td><td>See SendMessage for flag definitions</td></tr>
+                        <tr><td>DWORD dwSenderTitleID                     </td><td>TitleID message was sent from</td></tr>
+                        <tr><td>WORD wExpireMinutes                       </td><td>An offset in minutes from the sent time</td></tr>
+                        <tr><td>WORD cbDetails                            </td><td>Number of bytes available</td></tr>
+                        <tr><td>BYTE bMessageType                         </td><td>Message types, see SendMessage for definitions</td></tr>
+                        <tr><td>CHAR szSenderName[XONLINE_GAMERTAG_SIZE-1]</td><td>Sender gamertag - ASCII</td></tr>
+                        <tr><td>WCHAR szSubject[XONLINE_MAX_SUBJECT_SIZE] </td><td>Subject line - UTF-16</td></tr>
+                    </table>
+            
+                    <div class="test_data_label">
+                    MessageSummary2 Constants:
+                    </div>
+                    <table class="test_data">
+                        <tr><td>XONLINE_GAMERTAG_SIZE</td><td>16</td></tr>
+                        <tr><td>XONLINE_MAX_SUBJECT_SIZE</td><td>20</td></tr>
+                    </table>
+            
+                    <div class="test_data_label">
+                    MessageSummary2 HRESULTs:
+                    </div>
+                    <table class="test_data">
+                        <tr><td>S_OK                                   </td><td>Operation successful</td></tr>
+                        <tr><td>ERROR_NO_SUCH_USER                     </td><td>User ID was not found online</td></tr>
+                        <tr><td>E_OUTOFMEMORY                          </td><td>Server ran out of memory buffering response</td></tr>
+                        <tr><td>ERROR_INSUFFICIENT_BUFFER              </td><td>Server ran out of memory buffering response in Queue::ListItems()</td></tr>
+                        <tr><td>E_INVALIDARG                           </td><td>Internal server error (queue type specified to Presence::ListItems() incorrect)</td></tr>
+                    </table>
+            
+                 <p>
+                 Positive cases check for success HRESULT. Because this message is used to validate the
+                 exhaustive set of Send cases this list is short.  Summary contents will be checked
+                 against data stored locally from a send.
+                 </p>
+            
+                 <p>
+                 Negative Casescheck for failure hr that makes sense and is consistent.
+                 </p>
+             </Description>
+             </remarks>
+            
+        </member>
+        <member name="M:MessagingTest.FuncGetMsgSummary2.GeneralMessageTypeTest(System.Byte,System.UInt32,System.UInt16)">
+             <summary>
+                    Summary2 single user xenon dash message types
+             </summary>
+             <remarks>
+             <Description>
+                 <p>
+                 Send a single user message iterating new xenon message types.
+                 Populate all of the fields and check them in the message summary.
+                 </p>
+            
+                    <div class="test_data_label">
+                 Message types test iterations:
+                 </div>
+                 <table class="test_data">
+                        <tr><th>Message Type Define                 </th><th>Numeric</th><th>Context           </th><th>Requred properties</th></tr>
+                        <tr><td>XONLINE_MSG_TYPE_TITLE_CUSTOM       </td><td>1      </td><td>Title defined     </td><td>Title defined</td></tr>
+                        <tr><td>XONLINE_MSG_TYPE_FRIEND_REQUEST     </td><td>2      </td><td>0                 </td><td>None</td></tr>
+                        <tr><td>XONLINE_MSG_TYPE_GAME_INVITE        </td><td>3      </td><td>See msg flags     </td><td>XONLINE_MSG_PROP_SESSION_ID for Xbox, XONLINE_MSG_PROP_SESSION_DESCRIPTION, XONLINE_MSG_PROP_SESSION_HOST_XNADDR, XONLINE_MSG_PROP_SESSION_HOST_KEY in addition for Xenon.</td></tr>
+                        <tr><td>XONLINE_MSG_TYPE_TEAM_RECRUIT       </td><td>4      </td><td>Inviting team ID  </td><td>None</td></tr>
+                        <tr><td>XONLINE_MSG_TYPE_COMP_REMINDER      </td><td>5      </td><td>Comp event ID     </td><td>XONLINE_MSG_PROP_COMP_NAME, XONLINE_MSG_PROP_COMP_EVENT_START</td></tr>
+                        <tr><td>XONLINE_MSG_TYPE_COMP_REQUEST       </td><td>6      </td><td>Comp entity ID    </td><td>XONLINE_MSG_PROP_COMP_NAME, XONLINE_MSG_PROP_COMP_START, XONLINE_MSG_PROP_COMP_REG_CLOSE</td></tr>
+                        <tr><td>XONLINE_MSG_TYPE_LIVE_MESSAGE       </td><td>7      </td><td>0                 </td><td>XONLINE_MSG_PROP_SYSTEM_TEXT</td></tr>
+                        <tr><td>XONLINE_MSG_TYPE_PERSONAL_MESSAGE   </td><td>8      </td><td>0                 </td><td>XONLINE_MSG_PROP_TEXT, XONLINE_MSG_PROP_VOICE_DATA.</td></tr>
+                        <tr><td>XONLINE_MSG_TYPE_VIDEO_MESSAGE      </td><td>9      </td><td>0                 </td><td>XONLINE_MSG_PROP_TEXT, XONLINE_MSG_PROP_VIDEO_DATA</td></tr>
+                        <tr><td>XONLINE_MSG_TYPE_QUICK_CHAT_INVITE  </td><td>10     </td><td>0                 </td><td></td></tr>
+                        <tr><td>XONLINE_MSG_TYPE_PUBLISHER_MESSAGE  </td><td>11     </td><td>0                 </td><td>XONLINE_MSG_PROP_TEXT</td></tr>
+                 </table>
+             </Description>
+             <Verify>
+                <ul>
+                    <li>Validate field qwSenderID equal to sender</li>
+                    <li>Validate field qwSenderContext equal to 0xabcdabcdabcdabcd (original value)</li>
+                    <li>Validate field mtSentTime within 1 minute tolerance</li>
+                    <li>Validate field dwMessageID equal to sent message ID</li>
+                    <li>Validate field dwMessageFlags equal to required flags according to message type</li>
+                    <li>Validate field dwSenderTitleID equal to sender xbox title ID</li>
+                    <li>Validate field wExpireMinutes equal to default sent expire minutes</li>
+                    <li>Validate field cbDetails 0</li>
+                    <li>Validate field bMessageType equal to sent type</li>
+                    <li>Validate field szSenderName equal to sender gamertag</li>
+                    <li>Validate field szSubject equal to sent message subject data</li>
+                </ul>
+             </Verify>
+             </remarks>
+        </member>
+        <member name="M:MessagingTest.FuncGetMsgSummary2.P_System_Message">
+            <summary>
+                   Summary2 system message after login
+            </summary>
+            <remarks>
+            <Description>
+                Send a system wide message. Login with user on title (message should be copied
+                to the user message folder). Request the message with Summary2.
+            </Description>
+            <Verify>
+               <ul>
+                   <li>Validate field qwSenderID equal to 0</li>
+                   <li>Validate field qwSenderContext equal to 0</li>
+                   <li>Validate field mtSentTime within 1 minute tolerance</li>
+                   <li>Validate field dwMessageID</li>
+                   <li>Validate field dwMessageFlags</li>
+                   <li>Validate field dwSenderTitleID equal to system message title ID</li>
+                   <li>Validate field wExpireMinutes equal to original message</li>
+                   <li>Validate field cbDetails equal to 0</li>
+                   <li>Validate field bMessageType equal to XONLINE_MSG_TYPE_LIVE_MESSAGE</li>
+                   <li>Validate field szSenderName equal to ""</li>
+                   <li>Validate field szSubject equal to ""</li>
+               </ul>
+            </Verify>
+            </remarks>
+        </member>
+        <member name="T:MessagingTest.FuncGetSystemMsgDetails">
+            <summary>
+            Functional Tests for GetSystemMessageDetails
+            </summary>
+            Positive cases check for success hr.  Because this Because this message is used to
+              validate the exhaustive set of Send cases this list is short.  Contents will be checked
+              against expected.
+            Negative Cases check for failure hr that makes sense and is consistent.
+        </member>
+        <member name="T:MessagingTest.FuncPerfCounters_PositiveCases">
+            <summary>
+            Functional Tests for Messaging FD Performance Counters.
+            </summary>
+        </member>
+        <member name="M:MessagingTest.FuncPerfCounters_PositiveCases.SendEachMessageTypeXRL">
+            <summary>
+            Sends 1 of each type of message and confirms that the totals are correct
+            </summary>
+        </member>
+        <member name="M:MessagingTest.FuncPerfCounters_PositiveCases.SendSystemMessageXRL">
+            <summary>
+            Sends 1 system and confirms that the totals are correct
+            </summary>
+        </member>
+        <member name="M:MessagingTest.FuncPerfCounters_PositiveCases.SendEachMessageTypeAPI">
+            <summary>
+            Sends 1 of each type of message and confirms that the totals are correct
+            </summary>
+        </member>
+        <member name="M:MessagingTest.FuncPerfCounters_PositiveCases.SendSystemMessageAPI">
+            <summary>
+            Sends 1 system message and confirms that the totals are correct
+            </summary>
+        </member>
+        <member name="T:MessagingTest.FuncRevokeExMsg_PositiveCases">
+            <summary>
+            Functional Tests for RevokeMessageEx
+            </summary>
+        </member>
+        <member name="T:MessagingTest.FuncRevokeMsg">
+            <summary>
+            Functional Tests for Revoke Message
+            </summary>
+            Positive cases check for success hr, and that recipients get the QVAL and message is removed
+            Negative Cases check for failure hr that makes sense and is consistent.
+        </member>
+        <member name="T:MessagingTest.FuncSendMsg_GenericCases">
+             <summary>
+             Functional Tests for SendMessage
+             </summary>
+             <remarks>
+             <Description>
+                 <p>
+                 SendMessage provides a flexible server API for sending message to one or many recipients. The message
+                 is delivered by fanning out delivery from the sender's server to all recipient's servers. When the message
+                 arrives on the recipient server it is stored immediately to SQL. If the user is online a QVal is is sent
+                 to the user via the periodic heartbeat.
+                 </p>
+            
+            
+                    <div class="test_data_label">
+                        Supported External Message Flags:
+                    </div>
+                    <table class="test_data">
+                     <tr><td>XONLINE_MSG_FLAG_REQUIRED               </td><td>0x00000001  </td><td>The user is required to read this message</td></tr>
+                        <tr><td>XONLINE_MSG_FLAG_RECOMMENDED            </td><td>0x00000002  </td><td>The user has a system recommended message</td></tr>
+                        <tr><td>XONLINE_MSG_FLAG_HAS_VOICE              </td><td>0x00000004  </td><td>This message contains a voice attachment</td></tr>
+                        <tr><td>XONLINE_MSG_FLAG_HAS_TEXT               </td><td>0x00000008  </td><td>This message contains a text body</td></tr>
+                        <tr><td>XONLINE_MSG_FLAG_READ                   </td><td>0x00000010  </td><td>This message has been read</td></tr>
+                        <tr><td>XONLINE_MSG_FLAG_NON_EXPORTABLE         </td><td>0x00000020  </td><td>This message should only be displayed on Xbox consoles, not the web</td></tr>
+                        <tr><td>XONLINE_MSG_FLAG_TEAM_CONTEXT           </td><td>0x00000040  </td><td>This message's sender context refers to a team ID</td></tr>
+                        <tr><td>XONLINE_MSG_FLAG_COMP_CONTEXT           </td><td>0x00000080  </td><td>This message's sender context refers to a competition event or entity ID</td></tr>
+                        <tr><td>XONLINE_MSG_FLAG_ALTERNATE_TITLE        </td><td>0x00000100  </td><td>This message is from an alternate Title of the currently logged on title (only available on Xbox consoles)</td></tr>
+                        <tr><td>XONLINE_MSG_FLAG_MARKETING              </td><td>0x00000200  </td><td>Used on title-sent messages to indicate the message is marketing-related and opt-in settings should be checked</td></tr>
+                        <tr><td>XONLINE_MSG_FLAGS_TITLE_RESERVED        </td><td>0xFF000000  </td><td>Flags reserved for title custom messages</td></tr>
+                    </table>
+            
+                    <div class="test_data_label">
+                        Supported Internal Message Flags:
+                    </div>
+                    <table class="test_data">
+                        <tr><td>XONLINE_MSG_FLAG_SENDER_IS_FRIEND       </td><td>0x00800000  </td><td>Used by Notification to detect invites that should go to V1 clients, also used by clients to allow cross-title invites</td></tr>
+                        <tr><td>XONLINE_MSG_FLAG_RECV_DETAILS_NEEDED    </td><td>0x00200000  </td><td>Used by the client on received summaries to indicate that the title has requested downloading details</td></tr>
+                        <tr><td>XONLINE_MSG_FLAG_SEND_MSG_OWNED         </td><td>0x00200000  </td><td>Used by the client on message sends to indicate that the message handle is owned by the Send operation</td></tr>
+                        <tr><td>XONLINE_MSG_FLAGS_RESERVED              </td><td>0x005FFC00  </td><td>Flags reserved for future use</td></tr>
+                    </table>
+            
+                    <div class="test_data_label">
+                    XONLINE_MSG_FLAGS_VALID_SEND_MASK (Valid flags for Send) combines:
+                    </div>
+                    <ul>
+                        <li>XONLINE_MSG_FLAGS_TITLE_RESERVED</li>
+                        <li>XONLINE_MSG_FLAG_NON_EXPORTABL</li>
+                        <li>XONLINE_MSG_FLAG_REQUIRED</li>
+                        <li>XONLINE_MSG_FLAG_RECOMMENDED</li>
+                        <li>XONLINE_MSG_FLAG_HAS_VOICE</li>
+                        <li>XONLINE_MSG_FLAG_HAS_TEXT</li>
+                        <li>XONLINE_MSG_FLAG_TEAM_CONTEXT</li>
+                        <li>XONLINE_MSG_FLAG_COMP_CONTEXT</li>
+                        <li>XONLINE_MSG_FLAG_MARKETING</li>
+                    </ul>
+            
+                    <div class="test_data_label">
+                        XONLINE_MSG_FLAGS_TITLE_SETABLE These flags are valid for a message that
+                        has already been sent (valid flags for SetFlags)
+                    </div>
+                    <ul>
+                        <li>XONLINE_MSG_FLAG_READ</li>
+                        <li>XONLINE_MSG_FLAGS_TITLE_RESERVED</li>
+                    </ul>
+            
+                    <div class="test_data_label">
+                        XONLINE_MSG_FLAGS_TITLE_CLEARABLE: These flags are clearable for a message
+                        that has already been sent (valid for Setflags)
+                    </div>
+                    <ul>
+                        <li>XONLINE_MSG_FLAGS_TITLE_RESERVED</li>
+                    </ul>
+            
+                    <div class="test_data_label">
+                        Test Methods
+                    </div>
+            
+                    <p>
+                 Positive cases check for success HRESULT and valid message IDs in the recipient results
+                   as well as proper QVals received by logged on users.
+                   </p>
+                   <p>
+                   Message contents are verified with QMSG_MESSAGE_DETAILS, QMSG_MESSAGE_SUMMARY, and QMSG_ENUM_MESSAGES by all recipients.
+                   </p>
+                   <p>
+                   Negative Cases check for failure HRESULT that makes sense and is consistent with previous releases of the service.
+                   </p>
+             </Description>
+             </remarks>
+        </member>
+        <member name="M:MessagingTest.FuncSendMsg_Privacy.SetPrivileges(ServerTestFramework.LiveService.PresNotiCommon.PNUser,System.UInt32[],System.UInt32[])">
+            <summary>
+            Actually sets the privileges for the user
+            </summary>
+        </member>
+        <member name="T:MessagingTest.FuncSendSystemMsg">
+            <summary>
+            Functional Tests for SendSystemMessage
+            </summary>
+            Positive cases check for success hr, and that the message ID has system message bit set.
+              Also message contents are verified with QMSG_SYSTEM_MESSAGE_DETAILS and
+              QMSG_ENUM_SYSTEM_MESSAGES. Delivery, or not, to expected recipients once they Alive is
+              validated by QMSG_ENUM_MESSAGES with contents checked using QMSG_MESSAGE_DETAILS if needed.
+            Negative Cases check for failure hr that makes sense and is consistent.
+        </member>
+        <member name="T:MessagingTest.FuncSetMsgFlags">
+            <summary>
+            Functional Tests for SetMessageFlags
+            </summary>
+            Positive casescheck for success hr.
+            Negative Cases check for failure hr that makes sense and is consistent.
+        </member>
+        <member name="M:MessagingTest.FuncSetMsgFlags.CreateTitleCustomMessage(System.UInt32,System.Collections.Generic.Dictionary{System.UInt16,System.UInt32})">
+            <summary>
+            Creates a Title Custom message with text, photo, voice, and typical
+            custom title properties.  All of the data is random.
+            </summary>
+            <returns>Custom title message with details</returns>
+        </member>
+        <member name="T:MessagingTest.DeleteMsg">
+             <summary>
+             Deletes a message from the user's inbox.
+            
+             Load2 is called at the end.
+             </summary>
+        </member>
+        <member name="T:MessagingTest.DeleteMsgTransient">
+             <summary>
+             Rejects or Accepts a game invite.
+            
+             Load2 is called at the end.
+             </summary>
+        </member>
+        <member name="T:MessagingTest.EnumMessages">
+            <summary>
+            Calls the EnumMessages API
+            </summary>
+        </member>
+        <member name="T:MessagingTest.GetMsgDetails">
+            <summary>
+            Calls the GetDetails api
+            </summary>
+        </member>
+        <member name="T:MessagingTest.GetMsgSummary2">
+            <summary>
+            Calls the GetSummary2 api
+            </summary>
+        </member>
+        <member name="T:MessagingTest.SendMsg">
+             <summary>
+             Sends a random message type to another user.
+            
+             Calls Load2 on all recipients.
+             </summary>
+        </member>
+        <member name="T:MessagingTest.SetMsgFlags">
+            <summary>
+            Calls the SetFlags api
+            </summary>
+        </member>
+        <member name="T:MessagingTest.Dequeue">
+            <summary>
+            Calls Dequeue on the presence fd
+            </summary>
+        </member>
+        <member name="T:MessagingTest.StressInfoDump">
+            <summary>
+            Random helpful stress queue information
+            </summary>
+        </member>
+        <member name="T:MessagingTest.MessageTest">
+             <summary>
+             <TestSuite>Messaging Test Plan</TestSuite>
+                <Tester>Jacob Repp</Tester>
+                <Developer>Matt Childerston</Developer>
+                <Developer>Peter Hansen</Developer>
+                <PM>James Jen</PM>
+                <Status>Draft</Status>
+             </summary>
+                <remarks>
+                <Goal>Functional positive and negative test cases covering V1, V2 and V3 messaging features.</Goal>
+                <Goal>Test code validation of Profile-UODB partitioning.</Goal>
+                <Goal>Test code validation of Profile-UODB table data.</Goal>
+                <NonGoal>Test of container environment (.NET, ASP.NET, IIS, Windows).</NonGoal>
+                <NonGoal>Test of NT service startup/shutdown</NonGoal>
+                <NonGoal>Test of internal INH only messages that are not exposed on the front-door</NonGoal>
+                <Description>
+                    <p>
+                        Presence server previously was the one of two servers used for maintaining
+                    user state in Xbox Live. The current service has been combined into
+                    a single server which handles presence records, messaging, notification and
+                    teams. The test suites for each portion of presence however will continue
+                    be maintained as three seperate suites.
+                    </p>
+            
+                    <p>
+                        Messaging functional tests cover all of the 'Q' messages that are exposed
+                    on the presence front door. These are as follows:
+                    </p>
+            
+                    <p>
+                    <table class="test_data">
+                        <tr><td>EnumMessages           </td><td>V1,V2 enumerate user message folder</td></tr>
+                        <tr><td>MessageSummary         </td><td>V1,V2 retrieve message summary</td></tr>
+                        <tr><td>MessageDetails         </td><td>Retrieve the message details for a message</td></tr>
+                        <tr><td>DeleteMessage          </td><td>Delete a message in a user message folder</td></tr>
+                        <tr><td>SendMessage            </td><td>Send a user message</td></tr>
+                        <tr><td>RevokeMessage          </td><td>Revoke a message from another user</td></tr>
+                        <tr><td>DeleteTitle            </td><td>Delete a title from an internal title tracking</td></tr>
+                        <tr><td>EnumTitles             </td><td>Enumerate all titles that a user has used</td></tr>
+                        <tr><td>MessageFlags           </td><td>Modify flags on a message</td></tr>
+                        <tr><td>EnumSystemMessages     </td><td>Enumerate all system message</td></tr>
+                        <tr><td>SystemMessageDetails   </td><td>Retrieve message details for a system message</td></tr>
+                        <tr><td>DeleteSystemMessage    </td><td>Delete a system message</td></tr>
+                        <tr><td>SendSystemMessage      </td><td>Send a system message for all users</td></tr>
+                        <tr><td>RevokeMessageEx        </td><td>Revoke messages matched by a set of properties</td></tr>
+                        <tr><td>EnumMessages2          </td><td>V3 enumerate user message folder</td></tr>
+                        <tr><td>MessageSummary2        </td><td>V3 retrieve message summary</td></tr>
+                    </table>
+                    </p>
+             </Description>
+             </remarks>
+        </member>
+        <member name="M:MessagingTest.MessageTest.Initialize">
+            <summary>
+            Setup for Functional Suite
+               </summary>
+        </member>
+        <member name="M:MessagingTest.MessageTest.InitializeStress">
+            <summary>
+            Setup for Stress Suite
+               </summary>
+        </member>
+        <member name="M:MessagingTest.StressUser.AliveMsg">
+            <summary>
+            Sends the alive message
+            </summary>
+        </member>
+    </members>
+</doc>

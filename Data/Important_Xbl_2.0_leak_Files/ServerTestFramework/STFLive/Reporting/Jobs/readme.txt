@@ -1,0 +1,1 @@
+Please place any classes inherited from ReportingJob in this directory.

@@ -1,0 +1,920 @@
+using System;
+using System.IO;
+using System.Web;
+using System.Net;
+using System.Threading;
+using ServerTestFramework;
+using System.Collections;
+using System.Collections.Generic;
+using ServerTestFramework.Database;
+using ServerTestFramework.LiveService;
+using ServerTestFramework.Utilities;
+using ServerTestFramework.WebWidget;
+using xonline.common.service;
+
+namespace ServerTestFramework.LiveService.UserAccount
+{
+    public enum UserType { XboxCom, Silver, Gold, Zune };
+
+    public class XblUserSettings
+    {
+        public UserType UserType;
+        public bool UseRealPassport = false;
+        public bool CreateMusicNetAccount = false;
+        public bool CreateLightweightAccount = false;
+
+        public string GamerTag = null;
+        public ulong UserPuid = 0;
+        public ulong OwnerPuid = 0;
+        public ulong UserPassportPuid = 0;
+        public ulong OwnerPassportPuid = 0;
+        public XeUser.Country CountryId = XeUser.Country.US;
+        public ulong MachinePuid = 0;
+        public string PostalCode = null;
+
+        public XblUserSettings(UserType userType)
+        {
+            UserType = userType;
+        }
+
+        public XblUserSettings(UserType userType, bool useRealPassport)
+        {
+            UserType = userType;
+            UseRealPassport = useRealPassport;
+        }
+
+        public XblUserSettings(UserType userType, bool useRealPassport, bool createMusicNetAccount)
+            : this(userType, useRealPassport)
+        {
+            CreateMusicNetAccount = createMusicNetAccount;
+        }
+
+        public XblUserSettings(UserType userType, bool useRealPassport, bool createMusicNetAccount, ulong machinePuid)
+            : this(userType, useRealPassport, createMusicNetAccount)
+        {
+            MachinePuid = machinePuid;
+        }
+
+        public XblUserSettings(XblUserSettings other)
+        {
+            UserType = other.UserType;
+            UseRealPassport = other.UseRealPassport;
+            CreateMusicNetAccount = other.CreateMusicNetAccount;
+            CreateLightweightAccount = other.CreateLightweightAccount;
+
+            GamerTag = other.GamerTag;
+            UserPuid = other.UserPuid;
+            OwnerPuid = other.OwnerPuid;
+            UserPassportPuid = other.UserPassportPuid;
+            OwnerPassportPuid = other.OwnerPassportPuid;
+            CountryId = other.CountryId;
+            MachinePuid = other.MachinePuid;
+            PostalCode = other.PostalCode;
+        }
+    }
+
+    /// <summary>
+    /// Billing coder, please add proper definition for billing information
+    /// </summary>
+    public sealed class BillingInfo
+    {
+        public UserType UserType;
+        public XeUser.Country CountryId;
+
+        public BillingInfo(XeUser.Country countryId)
+        {
+            CountryId = countryId;
+        }
+
+        public BillingInfo(XblUserSettings settings, Owner owner)
+        {
+            UserType = settings.UserType;
+            CountryId = (XeUser.Country)owner.countryId;
+        }
+
+        public BillingInfo(XblUserSettings settings, XeUser user)
+        {
+            UserType = settings.UserType;
+            CountryId = (XeUser.Country)user.CountryId;
+        }
+
+        public BillingInfo(XblUserSettings settings, XRLXeCreateXboxComAccount req)
+        {
+            UserType = settings.UserType;
+            CountryId = (XeUser.Country)req.CountryId;
+        }
+
+        /// <summary>
+        /// return billing information in a string format.  Billing coder please decide what information is necessary to return.
+        /// </summary>
+        /// <returns>string that contains billing information</returns>
+        public override string ToString()
+        {
+            return UacsCommon2.CountryIdToString(CountryId);
+        }
+    }
+
+    public sealed class PassportInfo
+    {
+        /// <summary>
+        /// I don't see after passport has been created, there is any reason to change memberName, SQ and SA.  And thus I have made those field public readonly.
+        /// sessionToken is in the same category, however, I don't see anybody other than passport functions to use it, and thus the internal designator.
+        /// Password can be changed, and thus, I will provide an accessor.
+        /// </summary>
+        public string MemberName;
+        public readonly string SecretQuestion;
+        public readonly string SecretAnswer;
+        internal byte[] SessionToken;
+
+        private string _password = "supersecret";
+        private byte[] _encyptedPassword;
+        private ulong _passportPuid;
+        private string passportTicket = null;
+
+        public string Password
+        {
+            get
+            {
+                return this._password;
+            }
+            set
+            {
+                this._password = value;
+                this._encyptedPassword = null;
+            }
+        }
+        /// <summary>
+        /// encrypted password is generated by using password, secret question and secret answer
+        /// </summary>
+        public byte[] EncryptedPassword
+        {
+            get
+            {
+                return this._encyptedPassword;
+            }
+            set
+            {
+                this._encyptedPassword = value;
+            }
+        }
+
+        public ulong PassportPuid
+        {
+            get
+            {
+                return this._passportPuid;
+            }
+
+            set
+            {
+                _passportPuid = value;
+            }
+        }
+
+        public string PassportTicket
+        {
+            get
+            {
+                if(passportTicket == null)
+                {
+                     passportTicket = GetPassportTicket(this.MemberName,this.Password);
+                }
+                return passportTicket;
+            }
+        }
+
+        internal PassportInfo()
+        {
+        }
+
+        internal PassportInfo(string memberName, string password, string secretQuestion, string secretAnswer, byte[] sessionToken)
+        {
+            if (sessionToken == null)
+            {
+                throw new Exception("The passport puid can not be retrieved if the session token is null.");
+            }
+            if (sessionToken.Length < 28)
+            {
+                throw new Exception("The session token is an unexpected length.");
+            }
+
+            MemberName = memberName;
+            _password = password;
+            SecretQuestion = secretQuestion;
+            SecretAnswer = secretAnswer;
+            SessionToken = sessionToken;
+
+            // The puid is contained within the first 8 bytes of the session token.
+            // Extract the first 8 bytes and return it.
+            _passportPuid = (ulong)BitConverter.ToInt64(SessionToken, 0);
+        }
+
+        public static string GetPassportTicket(string adminPassport, string adminPassword)
+        {
+			// Sign in to Passport using admin account in order to get admin ticket
+			string result = null;
+			string content = string.Format("<LoginRequest><ClientInfo name=\"\" version=\"1.35\"/><User><SignInName>{0}</SignInName><Password>{1}</Password><SavePassword>false</SavePassword></User></LoginRequest>",
+				HttpUtility.HtmlEncode(adminPassport),
+				HttpUtility.HtmlEncode(adminPassword));
+			HttpWebRequest request = WebRequest.Create(Global.PassportLoginUrl) as HttpWebRequest;
+			request.Method = "POST";
+			request.ContentType = "text/xml";
+			request.KeepAlive = false;
+			request.ContentLength = content.Length;
+			StreamWriter swBody = new StreamWriter(request.GetRequestStream());
+			swBody.Write(content);
+			swBody.Close();
+
+			HttpWebResponse response = null;
+			StreamReader srResponse = null;
+			string strResponse = "";
+			
+			try
+			{
+				response = (HttpWebResponse) request.GetResponse();
+
+				// If request succeeds, then there will be a 200 result
+				srResponse = new StreamReader(response.GetResponseStream());
+
+				// Read xml results
+				strResponse = srResponse.ReadToEnd();
+
+				// get admin ticket
+                int start, end = -1, startP = -1, endP = -1;
+				if((start = strResponse.IndexOf("<Redirect>")) != -1)
+				{
+					if((start = strResponse.IndexOf("t=", start)) != -1)
+					{
+						start+=2;
+						end = Math.Min(strResponse.IndexOf("&amp;", start),
+							strResponse.IndexOf("</Redirect>", start));
+					}
+                
+                    if ((startP = strResponse.IndexOf("p=", start)) != -1)
+                    {
+                        startP += 2;
+                        endP = Math.Min(strResponse.IndexOf("&amp;", startP),
+                            strResponse.IndexOf("</Redirect>", startP));
+                    }
+                }
+
+				if(start!=-1 && start<end)
+				{
+					result = strResponse.Substring(start, end-start);
+				}
+            }
+			catch(Exception e)
+			{
+				if(e is WebException)
+				{
+					WebException we = (WebException) e;
+					if(we.Response != null)
+					{
+						srResponse = new StreamReader(we.Response.GetResponseStream());
+						strResponse = srResponse.ReadToEnd();
+					}
+					else
+					{
+						strResponse = we.ToString();
+					}
+				}
+				else
+				{
+				}
+			}
+			finally
+			{
+				if (srResponse != null)
+					srResponse.Close();
+
+				if (response != null)
+					response.Close();
+			}
+
+			return result;
+		}
+
+        public override string ToString()
+        {
+            string passportInfoStr = string.Empty;
+            passportInfoStr += "Passport MemberName: " + ((MemberName == null) ? string.Empty : MemberName) + Environment.NewLine;
+            passportInfoStr += "Passport Password: " + ((Password == null) ? string.Empty : Password) + Environment.NewLine;
+            passportInfoStr += "Secret Question: " + ((SecretQuestion == null) ? string.Empty : SecretQuestion) + Environment.NewLine;
+            passportInfoStr += "Secret Answer: " + ((SecretAnswer == null) ? string.Empty : SecretAnswer) + Environment.NewLine;
+            return passportInfoStr;
+        }
+
+    }
+
+    /// <summary>
+    /// This class will be aggregated into TestBase to provide common UACS functionality
+    /// </summary>
+    public class UacsCommon2
+    {
+        private const int MAX_XEUSER_THREAD_COUNT = 50;
+        private RandomEx Random = new RandomEx();
+        private static PassportTestClient m_passportClient = new PassportTestClient();
+
+        public PassportInfo GetUserPassportInfo(XblUser xblUser)
+        {
+            return(xblUser._userPassportInfo);
+        }
+
+        public PassportInfo GetParentPassportInfo(XblUser xblUser)
+        {
+            return(xblUser._parentPassportInfo);
+        }
+
+        public BillingInfo GetBillingInfo(XblUser xblUser)
+        {
+            return(xblUser._billingInfo);
+        }
+
+        // only for silver and gold users
+        public XblUserSettings GetUserSetting(XblUser xblUser)
+        {
+            return (xblUser._userSetting);
+        }
+
+        public void GenerateVisaCard(ulong userPuid)
+        {
+            GenerateVisaCard(userPuid, XeUser.Country.US);
+        }
+
+        public void GenerateVisaCard(ulong userPuid, XeUser.Country ci)
+        {
+            XRLXeAddPaymentInstrument request = new XRLXeAddPaymentInstrument();
+
+            request.UserPuid = userPuid;
+            request.PaymentInstrumentType = (byte)XRLXeAddPaymentInstrument.PaymentInstrumentTypeEnum.CreditCard;
+            request.AddressInfo = new AddressInfoData();
+            request.PhoneInfo = new PhoneInfoData();
+
+            // address info
+            switch(ci)
+            {
+                case XeUser.Country.CA:
+                    request.AddressInfo.Street1       = "4455 148th Ave NE";
+                    request.AddressInfo.Street2       = "";
+                    request.AddressInfo.City          = "Vancouver";
+                    request.AddressInfo.District      = "";
+                    request.AddressInfo.State         = "BC";
+                    request.AddressInfo.PostalCode    = "V6E 3V7";
+
+                    request.PhoneInfo.PhonePrefix     = "604";
+                    request.PhoneInfo.PhoneNumber     = "681-6245";
+                    request.PhoneInfo.PhoneExtension  = "";
+                    break;
+
+                case XeUser.Country.US:
+                default:
+                    request.AddressInfo.Street1       = "4455 148th Ave NE";
+                    request.AddressInfo.Street2       = "";
+                    request.AddressInfo.City          = "Bellevue";
+                    request.AddressInfo.District      = "";
+                    request.AddressInfo.State         = "WA";
+                    request.AddressInfo.PostalCode    = "98007";
+
+                    request.PhoneInfo.PhonePrefix     = "425";
+                    request.PhoneInfo.PhoneNumber     = "861-6245";
+                    request.PhoneInfo.PhoneExtension  = "";
+                    break;
+            }
+
+            request.CreditCardInfo = new CreditCardInfoData();
+            request.CreditCardInfo.AccountHolderName  = "Mike Martinsen";
+            request.CreditCardInfo.AccountNumber      = ServerTestFramework.Utilities.CreditCardRandomizer.GetRandomAccountNumber("visa");
+            request.CreditCardInfo.CardType           = (byte)CreditCardInfoData.CreditCardType.Visa;
+            request.CreditCardInfo.CcvNumber          = "123";
+            request.CreditCardInfo.ExpirationDate     = DateTime.UtcNow.AddYears(2);
+            
+            request.DirectDebitInfo = new DirectDebitInfoData();
+            // no need to populate the dd info since we won't be using this.
+                
+            XRLXeAddPaymentInstrumentResponse response = new XRLXeAddPaymentInstrumentResponse();
+
+            if (!request.Execute(out response))
+            {
+                throw new Exception("GenerateVisaCard failed: " + request.GetDumpString());
+            }
+        }
+
+        public XRLXeGetPaymentInstrumentsResponse GetPaymentInstruments(ulong userPuid)
+        {
+            XRLXeGetPaymentInstruments request = new XRLXeGetPaymentInstruments();
+            request.UserPuid = userPuid;
+            request.MaxResults = 999;
+
+            XRLXeGetPaymentInstrumentsResponse response = new XRLXeGetPaymentInstrumentsResponse();
+            if (!request.Execute(out response))
+            {
+                throw new Exception("GetPaymentInstruments failed: " + response.GetDumpString());    
+            }
+
+            return response;
+        }
+
+        public uint GetPointsBalance(ulong userPuid) 
+        {
+            XRLXeGetPointsBalance request = new XRLXeGetPointsBalance();
+            XRLXeGetPointsBalanceResponse response = new XRLXeGetPointsBalanceResponse();
+            request.userPuid = userPuid;
+
+            if (!request.Execute(out response))
+                throw new Exception("XRLXeGetPointsBalance failed: " + request.GetDumpString());
+            if (request.XErr != HResult.S_OK)
+                throw new Exception(String.Format("XRLXeGetPointsBalance returned XErr=0x{0:x}", request.XErr));
+            
+            return response.PointsBalance;
+            
+        }
+        
+
+        public PassportInfo CreatePassportUser()
+        {
+            return CreatePassportUser("xbltest-" + Guid.NewGuid().ToString() + Global.PassportMemberDomain);
+        }
+
+        public PassportInfo CreatePassportUser(string memberName)
+        {
+            //string password = "as13as13!!we421";    // random garbage as the password
+            return CreatePassportUser(memberName, "");
+        }
+
+        public PassportInfo CreatePassportUser(string memberName, string password)
+        {
+            if (memberName == "")
+            {
+                memberName = "xbltest-" + Guid.NewGuid().ToString() + Global.PassportMemberDomain;
+            }
+
+            // create the passport user here.
+            PassportUser ppu = new PassportUser();
+            ppu.MemberName = memberName;
+            if (password != "")
+            {
+                ppu.Password = password;
+            }
+            ppu.SecretQuestion = "Does your dog bite?";
+            ppu.SecretAnswer = "It's not my dog.";
+
+            XRLXePassportCreate request = new XRLXePassportCreate();
+            XRLXePassportCreateResponse response = new XRLXePassportCreateResponse();
+            
+            request.PassportMemberName = ppu.MemberName;
+            request.SecretQuestion = ppu.SecretQuestion;
+
+            PassportTestClient passport = new PassportTestClient();
+            passport.Init();
+            passport.GenerateEncryptedCredentials("", ppu.Password, ppu.SecretAnswer, out request.EncryptedPassword);
+
+            if (!request.Execute(out response)) throw new Exception("CreatePassportUser failed: " + request.GetDumpString());
+            if (request.XErr != HResult.S_OK) 
+                throw new Exception(String.Format("CreatePassportUser failed (XErr={0}): {1}", request.XErr, request.GetDumpString()));
+
+            ppu.SessionToken = response.SessionToken;
+
+            PassportInfo ppi = new PassportInfo(ppu.MemberName, ppu.Password, ppu.SecretQuestion, ppu.SecretAnswer, ppu.SessionToken);
+            return ppi;
+        }
+
+        public class PassportUser
+        {
+            public string MemberName;
+            public string SecretQuestion;
+            public byte[] SessionToken;
+
+            private string m_password = "";
+            private string m_secretAnswer = "";
+            private byte[] m_encryptedPassword = null;
+
+            public string Password
+            {
+                get { return m_password; }
+                set 
+                {
+                    m_encryptedPassword = null;    // reset the encrypted password
+                    m_password = value;
+                }
+            }
+
+            public string SecretAnswer
+            {
+                get { return m_secretAnswer; }
+                set 
+                {
+                    m_encryptedPassword = null;    // reset the encrypted password
+                    m_secretAnswer = value;
+                }
+            }
+
+            public byte[] EncryptedPassword
+            {
+                get 
+                {
+                    // get the encrypted password here.
+                    if (m_encryptedPassword == null)
+                    {
+                        m_passportClient.GenerateEncryptedCredentials("", Password, SecretAnswer, out m_encryptedPassword);
+                    }
+                    return m_encryptedPassword;
+                }
+            }
+
+            public ulong PassportPuid
+            {
+                get
+                {
+                    if (this.SessionToken == null) throw new Exception("The passport puid can not be retrieved if the session token is null.");
+                    if (this.SessionToken.Length < 28) throw new Exception("The session token is an unexpected length.");
+
+                    // The puid is contained within the first 8 bytes of the session token.
+                    // Extract the first 8 bytes and return it.
+                    return (ulong)BitConverter.ToInt64(SessionToken, 0);
+                }
+            }
+        }
+
+        public bool DbgShowCreatedUserDetails = false;
+
+        public XblUser CreateUser(UserType userType)
+        {
+            XblUserSettings settings = new XblUserSettings(userType);
+            return(CreateUser(settings));
+        }
+
+        public XblUser CreateUser(UserType userType, bool useRealPassport)
+        {
+            return CreateUser(userType, useRealPassport, false);
+        }
+
+        // for now MusicNet Account will be created only for silver or gold users
+        public XblUser CreateUser(UserType userType, bool useRealPassport, bool createMusicNetAccount)
+        {
+            XblUserSettings settings = new XblUserSettings(userType, useRealPassport, createMusicNetAccount);
+            return (CreateUser(settings));
+        }
+
+        public XblUser CreateUser(XblUserSettings settings)
+        {
+            XblUser user;
+
+            if (settings.UserType == UserType.XboxCom)
+            {
+                user = CreateXboxComUser(settings);
+            }
+            else if (settings.UserType == UserType.Silver)
+            {
+                user = Create360User(settings);
+            }
+            else if (settings.UserType == UserType.Gold)
+            {
+                user = Create360User(settings);
+            }
+            else if (settings.UserType == UserType.Zune)
+            {
+                settings.CreateMusicNetAccount = true;
+                user = Create360User(settings);
+            }
+            else
+            {
+                throw new Exception("User type not implemented yet.");
+            }
+            return(user);
+        }
+
+        private XblUser CreateXboxComUser(XblUserSettings settings)
+        {
+            XRLXeCreateXboxComAccount request = new XRLXeCreateXboxComAccount();
+            XRLXeCreateXboxComAccountResponse response = new XRLXeCreateXboxComAccountResponse();
+            request.CountryId = (byte)settings.CountryId;
+
+            // Create a Passport account
+            PassportInfo ppUser = null;
+            if (settings.UseRealPassport)
+            {
+                ppUser = CreatePassportUser(request.Gamertag + Global.PassportMemberDomain, "as13as13!!we421");
+                request.UserPassportPuid = ppUser.PassportPuid;
+                request.OwnerPassportPuid = request.UserPassportPuid;
+            }
+            else
+            {
+                ppUser = new PassportInfo();
+                ppUser.PassportPuid = request.UserPassportPuid = PassportUtilities.GenerateRandomULong();
+                request.OwnerPassportPuid = request.UserPassportPuid;
+            }
+
+            // Create an Xbox.Com user
+            if (!request.Execute(out response))
+                throw new UnexpectedTestResultException("XeCreateXboxComAccount failed: Gamertag=" + request.Gamertag + ". Error: " + request.GetDumpString());
+
+            if (request.XErr != HResult.S_OK)
+                throw new UnexpectedTestResultException(String.Format("XeCreateXboxComAccount returned XErr=0x{0:x}", request.XErr));
+
+            if (response.UserPuid == 0)
+                throw new UnexpectedTestResultException("User puid returned was 0.");
+
+            XblUser xblUser = new XblUser(response.UserPuid, request.Gamertag);
+            xblUser._billingInfo = new BillingInfo(settings, request);
+            xblUser._userPassportInfo = ppUser;
+
+            DumpUserInfo(xblUser.Puid);
+            if (settings.UseRealPassport)
+            {
+                //DumpPassportInfo(ppUser);
+            }
+            else
+            {
+                DbgWriteLine("\tFake Passport User Puid: 0x{0:X} ({0})", request.UserPassportPuid);
+            }
+            return(xblUser);
+        }
+
+        private XblUser Create360User(XblUserSettings settings)
+        {
+            XeUser user = null;
+
+            // gamertag and country
+            if(!string.IsNullOrEmpty(settings.GamerTag))
+                user = new XeUser(settings.UseRealPassport, settings.GamerTag, (XeUser.Country)settings.CountryId);
+            else
+                user = new XeUser(settings.UseRealPassport, (XeUser.Country)settings.CountryId);
+            
+            user.CreateAsGold = settings.UserType == UserType.Gold;
+
+            // machine puid
+            if (settings.MachinePuid > 0)
+            {
+                user.MachinePuid = settings.MachinePuid;
+            }
+            else
+            {
+                user.MachinePuid = XOn.XboxId.XenonMachineBase | (~XOn.XboxId.Mask & RandomEx.GlobalRandGen.NextUlong());
+                settings.MachinePuid = user.MachinePuid;
+            }
+
+            // Only allow overridden Passport info if using FakePassport...
+            if(!settings.UseRealPassport && settings.UserPassportPuid != 0 && settings.OwnerPassportPuid != 0)
+            {
+                user.PassportUserPuid = settings.UserPassportPuid;
+                user.PassportOwnerPuid = settings.OwnerPassportPuid;
+            }
+
+            // create MusicNet account
+            if (settings.CreateMusicNetAccount)
+            {
+                user.CreateLiveAccountExtra = new XRLXeCreateLiveAccountExtra();
+                user.CreateLiveAccountExtra.CreateArgoProfile = true;
+            }
+
+            // create lightweight account
+            if (settings.CreateLightweightAccount)
+            {
+                user.LastName = "";
+                user.FirstName = "";
+                user.AddressInfo = new AddressInfoData();
+                user.AddressInfo.City = "";
+                user.AddressInfo.District = "";
+                user.AddressInfo.PostalCode = "";
+                user.AddressInfo.State = "";
+                user.AddressInfo.Street1 = "";
+                user.AddressInfo.Street2 = "";
+                user.PhoneInfo = new PhoneInfoData();
+                user.PhoneInfo.PhoneExtension = "";
+                user.PhoneInfo.PhoneNumber = "";
+                user.PhoneInfo.PhonePrefix = "";
+            }
+
+            ulong userPuid = user.Create();
+            if (userPuid == 0)
+            {
+                throw new Exception("Failed to create Xenon user.  Puid == 0; Gamertag=" + user.Gamertag + ". Error: " + user.GetDumpString());
+            }
+
+            PassportInfo ppi = new PassportInfo();
+            ppi.MemberName = user.PassportMemberName;
+            ppi.PassportPuid = user.PassportUserPuid;
+            ppi.Password = user.PassportPassword;
+            ppi.SessionToken = user.PassportSessionToken;
+
+            XblUser xblUser = new XblUser(userPuid, user.Gamertag);
+            xblUser._billingInfo = new BillingInfo(settings, user);
+            xblUser._userPassportInfo = ppi;
+            // update the postal code for user setting
+            settings.PostalCode = user.AddressInfo.PostalCode;
+            xblUser._userSetting = new XblUserSettings(settings);
+
+            return(xblUser);
+        }
+
+        public string GetGamertagFromPuid(ulong UserPuid)
+        {
+            UserInfo uinfo;
+            bool ret = UodbWS.GetUserInfo(UserPuid, out uinfo);
+            if (!ret)
+            {
+                throw new UnexpectedTestResultException("Call to GetUserInfo() failed.");
+            }
+            return(uinfo.nickname);
+        }
+
+        private void DbgWriteLine(string str, params object[] arg)
+        {
+            if (DbgShowCreatedUserDetails)
+            {
+                Global.RO.Debug(str, arg);
+            }
+        }
+
+        private void DumpUserInfo(ulong Puid)
+        {
+            UserInfo uinfo;
+            bool ret = UodbWS.GetUserInfo(Puid, out uinfo);
+            if (!ret)
+            {
+                throw new UnexpectedTestResultException("Call to GetUserInfo() failed.");
+            }
+            DbgWriteLine("\tUsername: "+ uinfo.nickname);
+            DbgWriteLine("\tPuid: 0x{0:X} ({0})", uinfo.puid);
+            DbgWriteLine("\tOwner puid: 0x{0:X} ({0})", uinfo.ownerPuid);
+            DbgWriteLine("\tQueued: " + uinfo.queued);
+            DbgWriteLine("\tServer: " + uinfo.server);
+
+            UserSubInfo[] subs;
+            ret = UodbWS.GetUserSubs(Puid, out subs);
+            if (ret)
+            {
+                foreach (UserSubInfo sub in subs)
+                {
+                    DbgWriteLine("\tSubscription: 0x{0:X} {1} {2} {3}", sub.offerId, sub.friendlyName, sub.serviceInstanceId, sub.subStatus);
+                }
+            }
+            else
+            {
+                DbgWriteLine("\tNo user subscription found.");
+            }
+        }
+
+        private void DumpCCInfo(Owner owner)
+        {
+            DbgWriteLine("\tCredit Card Type: " + owner.cardTypeId);
+            DbgWriteLine("\tCredit Card Holder: " + owner.cardHolder);
+            DbgWriteLine("\tCredit Card Number: " + owner.cardNumber);
+            DbgWriteLine("\tCredit Card Expiration: " + owner.cardExpiration);
+        }
+
+        private void DumpCCInfo(XeUser user)
+        {
+            DbgWriteLine("\tCredit Card Type: " + user.CreditCardInfo.CardType);
+            DbgWriteLine("\tCredit Card Holder: " + user.CreditCardInfo.AccountHolderName);
+            DbgWriteLine("\tCredit Card Number: " + user.CreditCardInfo.AccountNumber);
+            DbgWriteLine("\tCredit Card Expiration: " + user.CreditCardInfo.ExpirationDate.ToString());
+        }
+
+        private void DumpPassportInfo(PassportUser ppUser)
+        {
+            System.Diagnostics.Debug.Assert(ppUser != null, "DumpPassportInfo can only be called for real Passport users.");
+            DbgWriteLine("\tPassport User Puid: 0x{0:X} ({0})", ppUser.PassportPuid);
+            DbgWriteLine("\tPassport Member Name: " + ppUser.MemberName);
+            DbgWriteLine("\tPassport Password: " + ppUser.Password);
+        }
+
+        private void DumpPassportInfo(PassportInfo ppInfo)
+        {
+            System.Diagnostics.Debug.Assert(ppInfo != null, "DumpPassportInfo can only be called for real Passport users.");
+            DbgWriteLine("\tPassport User Puid: 0x{0:X} ({0})", ppInfo.PassportPuid);
+            DbgWriteLine("\tPassport Member Name: " + ppInfo.MemberName);
+            DbgWriteLine("\tPassport Password: " + ppInfo.Password);
+        }
+
+        private void DumpPassportInfo(XeUser user)
+        {
+            DbgWriteLine("\tPassport User Puid: 0x{0:X} ({0})", user.PassportUserPuid);
+            DbgWriteLine("\tPassport Member Name: " + user.PassportMemberName);
+            DbgWriteLine("\tPassport Password: as13as13!!we421");
+        }
+
+        static public string CountryIdToString(XeUser.Country countryId)
+        {
+            string countryStr = string.Empty;
+            countryStr += "country: ";
+            switch (countryId)
+            {
+                case XeUser.Country.AT:
+                    countryStr += "Austria";
+                    break;
+                case XeUser.Country.AU:
+                    countryStr += "Australia";
+                    break;
+                case XeUser.Country.BE:
+                    countryStr += "Belgium";
+                    break;
+                case XeUser.Country.CA:
+                    countryStr += "Canada";
+                    break;
+                case XeUser.Country.CH:
+                    countryStr += "Switzland";
+                    break;
+                case XeUser.Country.CO:
+                    countryStr += "Columbia";
+                    break;
+                case XeUser.Country.DE:
+                    countryStr += "Germany";
+                    break;
+                case XeUser.Country.DK:
+                    countryStr += "Denmark";
+                    break;
+                case XeUser.Country.ES:
+                    countryStr += "Spain";
+                    break;
+                case XeUser.Country.FI:
+                    countryStr += "Finland";
+                    break;
+                case XeUser.Country.FR:
+                    countryStr += "France";
+                    break;
+                case XeUser.Country.GB:
+                    countryStr += "Great Britain";
+                    break;
+                case XeUser.Country.GR:
+                    countryStr += "Greece";
+                    break;
+                case XeUser.Country.HK:
+                    countryStr += "Hong Kong";
+                    break;
+                case XeUser.Country.IE:
+                    countryStr += "Ireland";
+                    break;
+                case XeUser.Country.IT:
+                    countryStr += "Italy";
+                    break;
+                case XeUser.Country.JP:
+                    countryStr += "Japan";
+                    break;
+                case XeUser.Country.KR:
+                    countryStr += "Korea";
+                    break;
+                case XeUser.Country.MX:
+                    countryStr += "Mexico";
+                    break;
+                case XeUser.Country.NL:
+                    countryStr += "Netherlands";
+                    break;
+                case XeUser.Country.NO:
+                    countryStr += "Norway";
+                    break;
+                case XeUser.Country.NZ:
+                    countryStr += "New Zealand";
+                    break;
+                case XeUser.Country.PT:
+                    countryStr += "Portugal";
+                    break;
+                case XeUser.Country.SE:
+                    countryStr += "Sweden";
+                    break;
+                case XeUser.Country.SG:
+                    countryStr += "Singapore";
+                    break;
+                case XeUser.Country.TW:
+                    countryStr += "Taiwan";
+                    break;
+                case XeUser.Country.US:
+                    countryStr += "United States";
+                    break;
+                default:
+                    countryStr += "Unknown";
+                    break;
+            }
+            return countryStr;
+        }
+
+        public List<XblUser> GetEachUserType()
+        {
+            List<XblUser> users = new List<XblUser>();
+            foreach (string userTypeString in Enum.GetNames(typeof(UserType)))
+            {
+                UserType userType = (UserType)Enum.Parse(typeof(UserType), userTypeString);
+
+                Global.RO.Debug("Creating a " + userTypeString + " user.");
+                XblUser user = CreateUser(userType);
+                users.Add(user);
+            }
+            return(users);
+        }
+
+        public void UpdateXboxComActivity(XblUser user)
+        {
+            XRLXeUpdateXboxComActivity request = new XRLXeUpdateXboxComActivity();
+            request.UserPuid = user.Puid;
+
+            if (!request.Execute())
+            {
+                throw new Exception("XeUpdateXboxComActivity failed: " + request.GetDumpString());
+            }
+            if (request.XErr != HResult.S_OK)
+            {
+                throw new Exception(String.Format("XeUpdateXboxComActivity returned XErr = 0x{0:x}", request.XErr));
+            }
+        }
+    }
+}

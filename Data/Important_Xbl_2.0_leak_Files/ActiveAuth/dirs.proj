@@ -1,0 +1,12 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.settings" />
+  <ItemGroup>
+    <!--Project files-->
+    <ProjectFile Include="module\aamodule.csproj" />
+    <ProjectFile Include="gateway\authsg.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SkipTestCode)' != '1'" >
+    <ProjectFile Include="test\dirs.proj" />
+  </ItemGroup>
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.Traversal.targets" />
+</Project>

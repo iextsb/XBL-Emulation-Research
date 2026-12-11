@@ -1,0 +1,14 @@
+!include $(INETROOT)\build\paths.all
+!include $(INETROOT)\build\sources.all
+
+
+TARGETNAME=_service_3
+TARGETTYPE=NOTARGET
+!UNDEF BUILD_PRODUCT
+TESTTARGET=1
+
+SOURCES=
+
+NTTARGETFILE0=XonBdkHResult.cs
+
+!include $(INETROOT)\build\sources.last

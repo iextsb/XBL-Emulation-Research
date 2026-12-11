@@ -1,0 +1,107 @@
+<Project ToolsVersion="3.5" InitialTargets="XOnlineFirst" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+   <Import Project="$(NTMAKEENV)\Microsoft.Build.settings" />
+   <PropertyGroup>
+      <OutputType>Library</OutputType>
+      <AssemblyName>AAGatewayDVT</AssemblyName>
+      <ProjectGuid>{A08D8662-52FC-4BB8-A459-466EF36DC8B9}</ProjectGuid>
+      <BinPlacefileLinked>placefile</BinPlacefileLinked>
+      <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+      <DefineConstants>$(DefineConstants)</DefineConstants>
+   </PropertyGroup>
+   <ItemGroup>
+      <!--Source C# files-->
+      <Compile Include="AAGatewayDVT.cs" />
+   </ItemGroup>
+   <ItemGroup>
+      <!--Binplace the generated assemblies-->
+      <BinplaceLinked Include="$(IntermediateOutputPath)$(AssemblyName).dll" />
+   </ItemGroup>
+   <ItemGroup>
+      <!-- Future Project References (review change for details) -->
+
+      <!-- Default References -->
+      <Reference Include="Accessibility">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\Accessibility.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.Configuration.Install">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.Configuration.Install.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.Data">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.Data.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.Design">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.Design.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.DirectoryServices">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.DirectoryServices.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.Drawing">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.Drawing.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.EnterpriseServices">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.EnterpriseServices.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.Management">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.Management.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.Messaging">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.Messaging.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.Runtime.Remoting">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.Runtime.Remoting.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.Runtime.Serialization.Formatters.Soap">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.Runtime.Serialization.Formatters.Soap.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.Security">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.Security.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.ServiceProcess">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.ServiceProcess.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.Web">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.Web.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.Web.Services">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.Web.Services.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.Windows.Forms">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.Windows.Forms.metadata_dll</HintPath>
+      </Reference>
+      <Reference Include="System.XML">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(CLR_REF_PATH)\System.XML.metadata_dll</HintPath>
+      </Reference>
+      <!-- XLRef References -->
+      <Reference Include="XblConfig">
+         <SpecificVersion>False</SpecificVersion>
+         <HintPath>$(EnlistmentRoot)\private\common\config\dll\$(IntermediateOutputPath)XblConfig.dll</HintPath>
+      </Reference>
+   </ItemGroup>
+
+  <PropertyGroup>
+    <XLREF_STFALL>true</XLREF_STFALL>
+  </PropertyGroup>
+
+   <Import Project="$(NTMAKEENV)\Microsoft.Build.CSharp.targets" />
+</Project>

@@ -1,0 +1,3 @@
+messagingfd.dll	messagingfd\bin
+web.config		messagingfd
+global.asax		messagingfd

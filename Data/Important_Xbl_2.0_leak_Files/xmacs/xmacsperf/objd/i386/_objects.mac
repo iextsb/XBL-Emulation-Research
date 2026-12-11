@@ -1,0 +1,31 @@
+
+
+386_OBJECTS=\
+ $O\perfapi.obj \
+ $O\perfapp.obj \
+ $O\perfdbg.obj \
+ $O\perfobj.obj \
+ $O\perfreg.obj \
+ $O\pobjects.obj \
+
+
+_RES_FILE=$O\xmacsperf.res
+PRECOMPILED_INCLUDE_BASENAME=perfappp.h
+
+
+
+ASSEMBLY_IDENTITY_NAME=xmacsperf
+_ASSEMBLY_IDENTITY_VERSION_NAME_LOWERCASE=corext
+_ASSEMBLY_IDENTITY_PUBLIC_KEY_NAME_LOWERCASE=none
+_ASSEMBLY_IDENTITY_PUBLIC_KEY_TOKEN_NAME_LOWERCASE=
+ASSEMBLY_IDENTITY_PROCESSOR_ARCHITECTURE=$(_BUILDARCH)
+_ASSEMBLY_IDENTITY=xmacsperf,processorArchitecture=$(_BUILDARCH)
+
+# lowercased
+BASEDIR=j:\xonline_main
+OBJECT_ROOT=j:\xonline_main
+MAKEDIR_LOWERCASE=j:\xonline_main\private\server\perfapp\xmacsperf
+MAKEDIR_RELATIVE_TO_BASEDIR=private\server\perfapp\xmacsperf
+OBJ_PATH=j:\xonline_main\private\server\perfapp\xmacsperf
+CONCURRENT_MIDL=0
+CONCURRENT_MANIFEST_BUILD=0

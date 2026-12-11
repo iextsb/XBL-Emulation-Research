@@ -1,0 +1,14 @@
+TEST_CODE=1
+
+TARGETNAME          = XCryptoTest
+TARGETTYPE          = NOTARGET
+MSBUILDPROJECTFILE  = xCryptoTest.csproj
+SOURCES             =
+NTTARGETFILES       =
+
+# The following are necessary to allow synchronization
+
+PRECOMPILED_OPTION=1
+
+BUILD_PASS1_CONSUMES=\
+    XblCore

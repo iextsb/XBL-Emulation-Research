@@ -1,0 +1,86 @@
+﻿// Created by Microsoft (R) C/C++ Compiler Version 15.00.30729.4984 (925da19f).
+//
+// j:\xonline_main\private\server\xds\server\objd\i386\xblhealthcheck.tlh
+//
+// C++ source equivalent of Win32 type library XblHealthcheck.tlb
+// compiler-generated file created 10/27/12 at 23:10:12 - DO NOT EDIT!
+
+#pragma once
+#pragma pack(push, 8)
+
+#include <comdef.h>
+
+namespace XblHealthcheck {
+
+//
+// Forward references and typedefs
+//
+
+struct __declspec(uuid("c5ac36e0-a7f2-326c-ba5d-45f46fe2e19e"))
+/* LIBID */ __XblHealthcheck;
+enum HealthStatusEnum;
+enum ResourceTypeEnum;
+struct __declspec(uuid("e223e0d1-e723-4066-a3dc-a7a2d477a35c"))
+/* interface */ IHealthInterop;
+struct __declspec(uuid("645b4861-c903-425c-96f5-a2c14480ca1b"))
+/* interface */ INativeHealthBlock;
+struct /* coclass */ HealthInterop;
+
+//
+// Type library items
+//
+
+enum __declspec(uuid("d1b39c1a-bc59-36bc-8339-9e6da11c52d2"))
+HealthStatusEnum
+{
+    HealthStatusEnum_Green = 0,
+    HealthStatusEnum_Yellow = 1,
+    HealthStatusEnum_Red = 2
+};
+
+enum __declspec(uuid("60702ac4-9f1e-3e42-a9a5-f1582530b0e4"))
+ResourceTypeEnum
+{
+    ResourceTypeEnum_Unknown = 0,
+    ResourceTypeEnum_Local = 1,
+    ResourceTypeEnum_Remote = 2
+};
+
+struct __declspec(uuid("645b4861-c903-425c-96f5-a2c14480ca1b"))
+INativeHealthBlock : IUnknown
+{
+    //
+    // Raw methods provided by interface
+    //
+
+      virtual HRESULT __stdcall DoCheck (
+        /*[in]*/ BSTR blockParams,
+        /*[out]*/ enum HealthStatusEnum * healthStatus,
+        /*[out]*/ BSTR * errorDetails,
+        /*[out]*/ BSTR * extendedInfo ) = 0;
+};
+
+struct __declspec(uuid("e223e0d1-e723-4066-a3dc-a7a2d477a35c"))
+IHealthInterop : IUnknown
+{
+    //
+    // Raw methods provided by interface
+    //
+
+      virtual HRESULT __stdcall Initialize (
+        /*[in]*/ BSTR component,
+        /*[in]*/ long module ) = 0;
+      virtual HRESULT __stdcall RegisterNativeHealthBlock (
+        /*[in]*/ struct INativeHealthBlock * nativeHealthBlock,
+        /*[in]*/ BSTR fullName,
+        /*[in]*/ enum ResourceTypeEnum resourceType ) = 0;
+};
+
+struct __declspec(uuid("9b8ec82e-1c61-4f1c-b967-cf5944090126"))
+HealthInterop;
+    // interface _Object
+    // [ default ] interface IHealthInterop
+
+} // namespace XblHealthcheck
+
+#pragma pack(pop)

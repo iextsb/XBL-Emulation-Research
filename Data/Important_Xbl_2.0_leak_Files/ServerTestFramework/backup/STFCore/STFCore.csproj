@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.settings" />
+  <PropertyGroup>
+    <AssemblyName>STFCore</AssemblyName>
+    <OutputType>library</OutputType>
+    <OutputPath>$(StfLibraryPath)</OutputPath>
+    <TargetFrameworkVersion>v2.0</TargetFrameworkVersion>
+    <ProjectGuid>{EEB98B45-1B01-4752-B25D-5D4025105073}</ProjectGuid>
+  </PropertyGroup>
+  <!-- Extended Properties -->
+  <PropertyGroup>
+    <DocumentationFile>$(IntermediateOutputPath)\stfcorehelp.xml</DocumentationFile>
+    <NoWarn>1591,1570,1572,1573,1587,660,661</NoWarn>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <!-- Source Files -->
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="Runner\FuncCommon.cs" />
+    <Compile Include="Runner\FuncScheduler.cs" />
+    <Compile Include="Runner\RunningAverage.cs" />
+    <Compile Include="Runner\StressJobList.cs" />
+    <Compile Include="Runner\StressSchedulerCommon.cs" />
+    <Compile Include="Runner\StressSchedulerDestroyer.cs" />
+    <Compile Include="Runner\StressSchedulerPri.cs" />
+    <Compile Include="Runner\StressSchedulerPriControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Runner\StressSchedulerPriControl.Designer.cs" />
+    <Compile Include="Runner\StressSchedulerTPS.cs" />
+    <Compile Include="Runner\StressSchedulerTPSControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Runner\StressSchedulerTPSControl.Designer.cs" />
+    <Compile Include="Runner\TestEventListener.cs" />
+    <Compile Include="Runner\TestResult.cs" />
+    <Compile Include="Runner\TestScheduler.cs" />
+    <Compile Include="Utilities\*.cs" />
+    <Compile Include="Plugins\*.cs" />
+    <EmbeddedResource Include="Runner\StressSchedulerPriControl.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>StressSchedulerPriControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Runner\StressSchedulerTPSControl.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>StressSchedulerTPSControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <BinplaceLinked Include="$(IntermediateOutputPath)$(AssemblyName).dll">
+      <DestinationFolder>test\StfTests:tools\Aasmanager:test\tools\DBPoster:test\StfTestsTemp:test\Tools\EventCountDB</DestinationFolder>
+    </BinplaceLinked>
+  </ItemGroup>
+  <!-- Managed References -->
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.CSharp.targets" />
+</Project>

@@ -1,0 +1,4 @@
+j:\xonline_main\private\server\xmachine\test\objd\i386\ResolveAssemblyReference.cache
+j:\xonline_main\private\server\xmachine\test\objd\i386\_generated.cs
+j:\xonline_main\private\server\xmachine\test\objd\i386\XMachineTests.dll
+j:\xonline_main\private\server\xmachine\test\objd\i386\XMachineTests.pdb

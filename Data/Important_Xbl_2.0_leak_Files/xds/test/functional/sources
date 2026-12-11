@@ -1,0 +1,64 @@
+!include $(INETROOT)\build\paths.all
+!include $(INETROOT)\build\sources.all
+TEST_CODE=1
+
+
+
+#
+
+
+
+#
+
+
+
+
+#required or you get the cryptic error on Win95 gold : "Expects newer version of windows"
+UMTYPE=windows
+
+#
+# The TARGETNAME variable is defined by the developer.  It is the name of
+# the target (component) that is being built by this makefile.  It
+# should NOT include any path or file extension information.
+#
+
+TARGETNAME=xdstest
+
+#
+# The TARGETPATH and TARGETTYPE variables are defined by the developer.
+# The first specifies where the target is to be build.  The second specifies
+# the type of target (either PROGRAM, DYNLINK, LIBRARY, DRIVER, etc
+# UMAPPL_NOLIB is used when you're only building user-mode
+# apps and don't need to build a library.
+#
+
+TARGETPATH=$(_OBJ_DIR)
+TARGETTYPE=PROGRAM
+TESTTARGET=1
+
+#
+# The TARGETLIBS specifies additional libraries to link with you target
+# image.  Each library path specification should contain an asterisk (*)
+# where the machine specific subdirectory name should go.
+#
+
+REFERENCES = \
+    $(CLR_REF_PATH)\System.metadata_dll
+SOURCES=
+
+#
+# See makefile.inc for set of .cs files that will be preprocessed and copied
+# into the cspp subdirectory for use in this DLL
+#
+NTTARGETFILE0=cspp
+MANAGED_CODE=1
+SOURCES=\
+   CReflectionRequest.cs \
+   Form1.cs \
+
+
+
+MISCFILES=\
+
+
+!include $(INETROOT)\build\sources.last

@@ -1,0 +1,5 @@
+XMACSSettings.xml   test\livetest\samples\XMACS
+XMACS.dll               test\livetest\samples\XMACS
+msidcrl40.dll           test\livetest\samples\XMACS
+stf.xml                 test\livetest\samples\XMACS
+ServerTestFramework.dll test\livetest\samples\XMACS

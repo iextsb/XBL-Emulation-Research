@@ -1,0 +1,5 @@
+REGEDIT4
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\MACSkdc\Parameters]
+"Providers"=hex(7):43,3a,5c,6b,64,63,5c,78,6b,64,63,2e,64,6c,6c,00,00
+

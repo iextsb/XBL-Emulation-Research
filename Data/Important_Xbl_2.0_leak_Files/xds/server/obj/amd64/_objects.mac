@@ -1,0 +1,33 @@
+
+
+AMD64_OBJECTS=\
+ $O\tcpipxsum.obj \
+ $O\nicmgr.obj \
+ $O\mgmtinterface.obj \
+ $O\xdsperfctrs.obj \
+ $O\xdsaction.obj \
+ $O\xdscache.obj \
+ $O\xdsmain.obj \
+ $O\xds.obj \
+
+
+_RES_FILE=$O\xds.res
+PRECOMPILED_INCLUDE_BASENAME=stdafx.h
+
+
+
+ASSEMBLY_IDENTITY_NAME=xds
+_ASSEMBLY_IDENTITY_VERSION_NAME_LOWERCASE=corext
+_ASSEMBLY_IDENTITY_PUBLIC_KEY_NAME_LOWERCASE=none
+_ASSEMBLY_IDENTITY_PUBLIC_KEY_TOKEN_NAME_LOWERCASE=
+ASSEMBLY_IDENTITY_PROCESSOR_ARCHITECTURE=$(_BUILDARCH)
+_ASSEMBLY_IDENTITY=xds,processorArchitecture=$(_BUILDARCH)
+
+# lowercased
+BASEDIR=j:\xonline_main
+OBJECT_ROOT=j:\xonline_main
+MAKEDIR_LOWERCASE=j:\xonline_main\private\server\xds\server
+MAKEDIR_RELATIVE_TO_BASEDIR=private\server\xds\server
+OBJ_PATH=j:\xonline_main\private\server\xds\server
+CONCURRENT_MIDL=0
+CONCURRENT_MANIFEST_BUILD=0

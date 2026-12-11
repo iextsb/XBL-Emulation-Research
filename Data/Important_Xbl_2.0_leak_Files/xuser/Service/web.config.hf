@@ -1,0 +1,137 @@
+<?xml version="1.0"?>
+<configuration>
+    <configSections>
+        <section name="microsoft.identityModel" type="Microsoft.IdentityModel.Configuration.MicrosoftIdentityModelSection, Microsoft.IdentityModel, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" />
+        <section name="AuthConfig" type="Microsoft.XboxLive.Auth.Config.AuthConfig, Microsoft.XboxLive.Auth, Version=%ProductMajorNumber%.%ProductMinorNumber%, Culture=neutral, PublicKeyToken=8b1c842ce623c912"/>
+    </configSections>
+
+    
+    <microsoft.identityModel>
+        <service>
+            <securityTokenHandlers>
+                <add type="Microsoft.XboxLive.Auth.Tokens.XAuthdataTokenHandler, Microsoft.XboxLive.Auth.Internal, Culture=neutral, PublicKeyToken=8b1c842ce623c912" />
+            </securityTokenHandlers>
+        </service>
+    </microsoft.identityModel>
+
+    
+    <system.serviceModel>
+        <services>
+            <service name="xonline.xuser.service.XUser" behaviorConfiguration="XUserBehavior">
+                <!-- Service Endpoints -->
+                <endpoint address="" binding="basicHttpBinding" contract="xonline.xuser.contract.IXUser">
+                    <identity>
+                        <dns value="localhost" />
+                    </identity>
+                </endpoint>
+            </service>
+        </services>
+
+        
+        <behaviors>
+            <serviceBehaviors>
+                <behavior name="XUserBehavior">
+                    <serviceMetadata httpGetEnabled="true"/>
+                    <serviceDebug includeExceptionDetailInFaults="true"/>
+                    <serviceAuthorization principalPermissionMode="Custom" >          
+                        <authorizationPolicies>
+                            <add policyType="Microsoft.XboxLive.Auth.Protocol.XblAuthorizationPolicy, Microsoft.XboxLive.Auth" />
+                        </authorizationPolicies>
+                    </serviceAuthorization>
+                    <microsoft.xboxlive.auth />
+                </behavior>
+            </serviceBehaviors>
+        </behaviors> 
+
+        <extensions>
+            <behaviorExtensions>
+                <add name="microsoft.xboxlive.auth" type="Microsoft.XboxLive.Auth.Policy.AuthBehaviorElement, Microsoft.XboxLive.Auth, Version=%ProductMajorNumber%.%ProductMinorNumber%.0.0, Culture=neutral, PublicKeyToken=8b1c842ce623c912"/>
+            </behaviorExtensions>
+        </extensions>
+    
+        <diagnostics performanceCounters="All" />
+    </system.serviceModel>
+
+    
+    <system.webServer>
+        <modules runAllManagedModulesForAllRequests="true">
+            <add name="XblAuthProtocolModule" type="Microsoft.XboxLive.Auth.Protocol.XblAuthProtocolModule, Microsoft.XboxLive.Auth, Culture=neutral, PublicKeyToken=8b1c842ce623c912 "/>
+        </modules>
+    
+        <handlers>
+            <remove name="WebServiceHandlerFactory-Integrated"/>
+            <add name="health.ashx_*" path="health.ashx" verb="*" type="xonline.xuser.service.XUserHealthRequest, xuser" preCondition="integratedMode,runtimeVersionv2.0" />
+            <add name="UserNotify.ashx_*" path="UserNotify.ashx" verb="*" type="xonline.xuser.service.UserNotify, xuser" preCondition="integratedMode,runtimeVersionv2.0" />
+        </handlers>
+    </system.webServer>
+    
+    <AuthConfig>
+        <Service Name="IXUser">
+            <Actions>
+                <Action Name="MachineFriendlyNameSet">
+                    <Or>
+                        <Exists ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/internal" Issuer="System" />
+                        <Equals ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/user/xuid" Source="userPuid" />
+                    </Or>
+                </Action>
+                
+                <Action Name="MachineGet">
+                    <Or>
+                        <Exists ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/internal" Issuer="System" />
+                        <Equals ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/user/xuid" Source="userPuid" />
+                    </Or>
+                </Action>
+                
+                <Action Name="MachineTrustLevelSet" >
+                    <Or>
+                        <Exists ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/internal" Issuer="System" />
+                        <Equals ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/user/xuid" Source="userPuid" />
+                    </Or>
+                </Action>
+                
+                <Action Name="UserKeyGet">
+                    <Or>
+                        <Exists ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/internal" Issuer="System" />
+                        <Equals ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/user/xuid" Source="userPuid" />
+                    </Or>
+                </Action>
+                
+                <Action Name="UserKeyReset">
+                    <Or>
+                        <Exists ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/internal" Issuer="System" />
+                        <Equals ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/user/xuid" Source="userPuid" />
+                    </Or>
+                </Action>
+
+                <Action Name="GamertagHistoryGetByGamertag">
+                        <Exists ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/internal" Issuer="System" />
+                </Action>
+
+				<Action Name="GamertagHistoryGetByUserPuid">
+                        <Exists ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/internal" Issuer="System" />
+                </Action>
+				
+                <Action Name="PassportHistoryGet">
+                        <Exists ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/internal" Issuer="System" />
+                </Action>
+
+                <Action Name="RecoveryHistoryGet">
+                        <Exists ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/internal" Issuer="System" />
+                </Action>
+
+                <Action Name="GamertagHistoryLog">
+                    <Exists ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/internal" Issuer="System" />
+                </Action>
+
+                <Action Name="PassportHistoryLog">
+                    <Exists ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/internal" Issuer="System" />
+                </Action>
+
+                <Action Name="RecoveryHistoryLog">
+                    <Exists ClaimType="http://schemas.microsoft.com/xbox/2011/07/claims/internal" Issuer="System" />
+                </Action>
+                
+            </Actions>
+        </Service>
+    </AuthConfig>
+</configuration>

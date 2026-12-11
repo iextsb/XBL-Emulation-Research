@@ -1,0 +1,5 @@
+j:\xonline_main\private\server\activeauth\test\ModuleDVT\objd\i386\ResolveAssemblyReference.cache
+j:\xonline_main\target\debug\i386\AAModuleDVT\AAModuleDVT.dll
+j:\xonline_main\target\debug\i386\AAModuleDVT\AAModuleDVT.pdb
+j:\xonline_main\private\server\activeauth\test\ModuleDVT\objd\i386\AAModuleDVT.dll
+j:\xonline_main\private\server\activeauth\test\ModuleDVT\objd\i386\AAModuleDVT.pdb

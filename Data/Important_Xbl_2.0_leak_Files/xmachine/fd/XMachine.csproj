@@ -1,0 +1,61 @@
+﻿<Project ToolsVersion="3.5" InitialTargets="XOnlineFirst" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.settings" />
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>XMachine</AssemblyName>
+    <ProjectGuid>{B51943DB-95DB-4F31-A9B0-9D510D5C4F1B}</ProjectGuid>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <TargetDestination>xmachine\bin</TargetDestination>
+  </PropertyGroup>
+  <ItemGroup>
+    <!--Source C# files-->
+    <Compile Include="*.cs"/>
+    <BinplaceCompiled Include="web.config">
+      <DestinationFolder>xmachine</DestinationFolder>
+    </BinplaceCompiled>
+    <BinplaceCompiled Include="global.asax">
+      <DestinationFolder>xmachine</DestinationFolder>
+    </BinplaceCompiled>
+    <BinplaceCompiled Include="xmachine.asmx">
+      <DestinationFolder>xmachine</DestinationFolder>
+    </BinplaceCompiled>
+  </ItemGroup>
+  <!--Referenced assemblies-->
+  <ItemGroup>
+    <Reference Include="System">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Data">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Xml">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Web">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Web.Services">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Configuration.Install">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Transactions">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.ServiceModel">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <PropertyGroup>
+    <XLINC_FRONTEND>true</XLINC_FRONTEND>
+    <XLREF_CORE>true</XLREF_CORE>
+    <XLREF_XBLCONFIG>true</XLREF_XBLCONFIG>
+    <XLREF_HEALTHCHECK>true</XLREF_HEALTHCHECK>
+    <XLREF_WEBSTORE>true</XLREF_WEBSTORE>
+  </PropertyGroup>
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.CSharp.targets" />
+</Project>

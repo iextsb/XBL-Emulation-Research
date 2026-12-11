@@ -1,0 +1,12 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.settings" />
+  <ItemGroup>
+    <!--Project files-->
+    <ProjectFile Include="AAGatewayTests\AAGatewayTests.csproj" />
+    <ProjectFile Include="GatewayDVT\AAGatewayDVT.csproj" />
+    <ProjectFile Include="ModuleTests\AAModuleTests.csproj" />
+    <ProjectFile Include="ModuleDVT\AAModuleDVT.csproj" />
+    <ProjectFile Include="Reflector\dirs.proj" />
+  </ItemGroup>
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.Traversal.targets" />
+</Project>

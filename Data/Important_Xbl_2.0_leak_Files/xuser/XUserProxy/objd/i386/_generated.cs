@@ -1,0 +1,5 @@
+[assembly:System.Runtime.InteropServices.ComVisible(false)]
+[assembly:System.Reflection.AssemblyVersion("12.4.56.0")]
+[assembly:System.Reflection.AssemblyProduct("XONLINE")]
+[assembly:System.Reflection.AssemblyCopyright("")]
+[assembly:System.Reflection.AssemblyCompany("")]

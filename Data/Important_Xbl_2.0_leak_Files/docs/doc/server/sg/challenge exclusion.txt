@@ -1,0 +1,97 @@
+Exclusion for code challenges are specified in the ExcludeExpr setting 
+of the CodeChallenge section of a challenge ini file. The expression 
+is in the SG's internal bytecode language (see "bytecode interpreter.htm").
+
+In %_NTTREE%\private\server\sg\chal\exclusions there is a script called 
+exclude.pl that makes it easy to build an exclusion expression. The
+script takes as input a file, usually called exclude.txt. The exclusions
+directory contains exclude.txt for several networks in its subdirectories. 
+Most networks do not normally have challenges, so generally the prod
+exclusion list is the only one that is kept up to date.
+
+The format of the exclude.txt follows the example lines at the bottom 
+of this document. The numbers must all be in hexidecimal and must always 
+use the correct number of digits (16 for puids, 8 for title IDs and 
+versions).
+
+A machine line excludes a specific machine account PUID from all
+challenges.
+
+A title line excludes all versions of a given title ID.
+
+A titlever line excludes a specific version of a title.
+
+To produce the list run "perl exclude.pl prod\exclude.txt". The output
+shows a bunch of information about it's processing and then at the
+bottom will be a very big number in hex. This number should be pasted
+into the challenge ini file as one big string (no embedded spaces or
+carriage returns).
+
+
+Example input to exclude.pl
+---------------------------
+machine  0009461861861825  # XonWatch
+machine  000981D4174C0F2A  # XonWatch
+machine  0009B0C30C30E2F5  # XonWatch
+machine  000936db6db6db2b  # XonWatch (CertNet)
+machine  000936db6db6db2a  # XonWatch (CertNet)
+machine  0009FF63F63F6311  # Tristan
+title    5345001F          # NFL 2k3 (Europe)
+titlever FFFE0000 00000000 # Dashboard (XonWatch)
+titlever FFFE0000 00000001 # NFL 2k3 update.xbe
+titlever FFFE0000 00000002 # Dashboard ?? 2
+titlever FFFE0000 00000003 # Dashboard (CB1)
+titlever 4D530037 00000000 # NFL Fever 2k3
+titlever 4D530037 00000002 # NFL Fever 2k3
+#
+titlever FFFE0000 00000004 # NFL Fever 2k3 Retail update.xbe
+titlever FFFE0000 00000005 # NFL Fever 2k3 Retail update.xbe (Europe)
+titlever FFFE0000 00000006 # NFL Fever 2k3 Retail update.xbe
+titlever 4D530028 00000004 # NFL Fever 2k3 Retail
+titlever 4D530028 00000005 # NFL Fever 2k3 Retail (Europe)
+titlever 4D530028 00000006 # NFL Fever 2k3 Retail
+
+Example output from exclude.pl
+------------------------------
+Excluding machine 0009461861861825
+Excluding machine 000981D4174C0F2A
+Excluding machine 0009B0C30C30E2F5
+Excluding machine 000936db6db6db2b
+Excluding machine 000936db6db6db2a
+Excluding machine 0009FF63F63F6311
+Excluding title 5345001F all versions
+Excluding titlever FFFE0000, version 00000000
+Excluding titlever FFFE0000, version 00000001
+Excluding titlever FFFE0000, version 00000002
+Excluding titlever FFFE0000, version 00000003
+Excluding titlever 4D530037, version 00000000
+Excluding titlever 4D530037, version 00000002
+Excluding titlever FFFE0000, version 00000004
+Excluding titlever FFFE0000, version 00000005
+Excluding titlever FFFE0000, version 00000006
+Excluding titlever 4D530028, version 00000004
+Excluding titlever 4D530028, version 00000005
+Excluding titlever 4D530028, version 00000006
+
+2A18080009461861861825
+2A1808000981D4174C0F2A
+2A18080009B0C30C30E2F5
+2A1808000936db6db6db2b
+2A1808000936db6db6db2a
+2A18080009FF63F63F6311
+2A0C045345001F
+2A0C0800000000FFFE0000
+2A0C0800000001FFFE0000
+2A0C0800000002FFFE0000
+2A0C0800000003FFFE0000
+2A0C08000000004D530037
+2A0C08000000024D530037
+2A0C0800000004FFFE0000
+2A0C0800000005FFFE0000
+2A0C0800000006FFFE0000
+2A0C08000000044D530028
+2A0C08000000054D530028
+2A0C08000000064D530028
+
+Merged 19 expressions into a tree of depth 6.
+11111111112A180800094618618618252A1808000981D4174C0F2A112A18080009B0C30C30E2F52A1808000936db6db6db2b11112A1808000936db6db6db2a2A18080009FF63F63F6311112A0C045345001F2A0C0800000000FFFE00001111112A0C0800000001FFFE00002A0C0800000002FFFE0000112A0C0800000003FFFE00002A0C08000000004D53003711112A0C08000000024D5300372A0C0800000004FFFE0000112A0C0800000005FFFE00002A0C0800000006FFFE000011112A0C08000000044D5300282A0C08000000054D5300282A0C08000000064D530028

@@ -1,0 +1,28 @@
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "STFCore", "STFCore\STFCore.csproj", "{EEB98B45-1B01-4752-B25D-5D4025105073}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "STFLive", "STFLive\STFLive.csproj", "{404AB2AF-386A-495B-863D-F8AE0B895F9E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "STFLiveConfig", "STFLiveConfig\STFLiveConfig.csproj", "{28A73D2F-675A-41C9-8AA8-C6A57B8727C9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "STFLiveTools", "STFLiveTools\STFLiveTools.csproj", "{65A0EEFD-C3D6-4771-BACD-849E2D151E86}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EEB98B45-1B01-4752-B25D-5D4025105073}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EEB98B45-1B01-4752-B25D-5D4025105073}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{404AB2AF-386A-495B-863D-F8AE0B895F9E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{404AB2AF-386A-495B-863D-F8AE0B895F9E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{28A73D2F-675A-41C9-8AA8-C6A57B8727C9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{28A73D2F-675A-41C9-8AA8-C6A57B8727C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{65A0EEFD-C3D6-4771-BACD-849E2D151E86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{65A0EEFD-C3D6-4771-BACD-849E2D151E86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,13 @@
+# Copyright (c) Microsoft Corporation.  All rights reserved
+USE_LIBCMT=1
+!INCLUDE $(INETROOT)\build\paths.all
+!INCLUDE $(INETROOT)\build\sources.all
+!include ..\sources.inc
+
+TARGETNAME=xmacsperf
+
+SOURCES    = $(COMMON_SOURCES) xmacsperf.rc
+
+MISCFILES = xmacsperf.h xmacsperf.ini
+
+!INCLUDE $(INETROOT)\build\sources.last

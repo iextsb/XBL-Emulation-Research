@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" InitialTargets="XOnlineFirst" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.settings" />
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>LiveInfoClient</AssemblyName>
+    <ProjectGuid>{D44FADB7-28FE-4D7E-BE98-4758081D9619}</ProjectGuid>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Source C# Files -->
+    <Compile Include="*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--Binplace the generated assemblies-->
+    <BinplaceCompiled Include="$(IntermediateOutputPath)$(AssemblyName).dll">
+      <DestinationFolder>test\StfTests\Suites:LiveInfoClient</DestinationFolder>
+    </BinplaceCompiled>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+  </ItemGroup>
+  <PropertyGroup>
+    <XLREF_XBLCONFIG>true</XLREF_XBLCONFIG>
+    <XLREF_CORE>true</XLREF_CORE>
+    <XLREF_TOOLS>true</XLREF_TOOLS>
+  </PropertyGroup>
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.CSharp.targets" />
+</Project>

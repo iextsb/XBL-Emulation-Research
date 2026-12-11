@@ -1,0 +1,13 @@
+// ---------------------------------------------------------------------------------------
+// sgsvc.rc
+//
+// Copyright (C) Microsoft Corporation.  All rights reserved.
+// ---------------------------------------------------------------------------------------
+
+#include <windows.h>
+#include <xboxverp.h>
+#define VER_FILETYPE                VFT_APP
+#define VER_FILESUBTYPE             VFT2_UNKNOWN
+#define VER_FILEDESCRIPTION_STR     "Xbox Diagnostics Server"
+#define VER_INTERNALNAME_STR        "xds.exe"
+#include <common.ver>

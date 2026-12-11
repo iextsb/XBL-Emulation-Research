@@ -1,0 +1,7 @@
+J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFLive\objd\i386\ResolveAssemblyReference.cache
+j:\xonline_main\private\test\StfTests\libd\i386\STFLive.dll
+j:\xonline_main\private\test\StfTests\libd\i386\STFLive.pdb
+j:\xonline_main\private\test\StfTests\libd\i386\stflivehelp.xml
+J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFLive\objd\i386\STFLive.dll
+J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFLive\objd\i386\stflivehelp.xml
+J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFLive\objd\i386\STFLive.pdb

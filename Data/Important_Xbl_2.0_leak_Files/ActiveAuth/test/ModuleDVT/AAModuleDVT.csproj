@@ -1,0 +1,128 @@
+<Project ToolsVersion="3.5" InitialTargets="XOnlineFirst" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+   <Import Project="$(NTMAKEENV)\Microsoft.Build.settings" />
+   <PropertyGroup>
+      <OutputType>Library</OutputType>
+      <AssemblyName>AAModuleDVT</AssemblyName>
+      <ProjectGuid>{048A754C-F639-43AC-9630-765B35AED46A}</ProjectGuid>
+      <BinPlacefileLinked>placefile</BinPlacefileLinked>
+      <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+      <DefineConstants>$(DefineConstants)</DefineConstants>
+   </PropertyGroup>
+   <ItemGroup>
+      <!--Source C# files-->
+      <Compile Include="IpRangeListTests.cs" />
+      <Compile Include="LimitedSizeDictionaryTests.cs" />
+      <Compile Include="ModuleDVT.cs" />
+   </ItemGroup>
+   <ItemGroup>
+      <!--Binplace the generated assemblies-->
+      <BinplaceLinked Include="$(IntermediateOutputPath)$(AssemblyName).dll" />
+      <!--Source Misc files-->
+      <!--Misc files for XLMISC_BILLING-->
+      <BinplaceLinked Include="$(XOnlineExtPath)\SCS\$(ScsSdkVersion)\pso\pso.dll" />
+      <BinplaceLinked Include="$(XOnlineExtPath)\SCS\$(ScsSdkVersion)\bin\billing.pso.dll" />
+      <!--Misc files for XLMISC_WEBSTORE-->
+      <BinplaceLinked Include="$(XOnlineExtPath)\webstore\$(WebstoreReference)\wstclient.dll" />
+   </ItemGroup>
+   <ItemGroup>
+      <!-- Future Project References (review change for details) -->
+
+      <!-- Default References -->
+      <Reference Include="Accessibility">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.Configuration.Install">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.Core">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.Data">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.Design">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.DirectoryServices">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.Drawing">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.EnterpriseServices">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.IdentityModel">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.Management">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.Messaging">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.Runtime.Remoting">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.Runtime.Serialization.Formatters.Soap">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.Security">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.ServiceModel">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.ServiceProcess">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.Web">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.Web.Services">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.Windows.Forms">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.XML">
+         <SpecificVersion>False</SpecificVersion>
+      </Reference>
+      <Reference Include="System.Runtime.Serialization">
+         <RequiredTargetFramework>3.0</RequiredTargetFramework>
+      </Reference>
+      <Reference Include="System.Transactions.dll">
+          <SpecificVersion>False</SpecificVersion>
+          <HintPath>$(CLR_REF_PATH)\System.Transactions.metadata_dll</HintPath>
+          <Private>False</Private>
+      </Reference>
+   </ItemGroup>
+   <PropertyGroup>
+      <XLREF_STFALL>true</XLREF_STFALL>
+      <XLUSE_BILLING>true</XLUSE_BILLING>
+      <XLUSE_AUDIT>true</XLUSE_AUDIT>
+      <XLUSE_CRYPTO>true</XLUSE_CRYPTO>
+      <XLUSE_CONSOLE>true</XLUSE_CONSOLE>
+      <XLUSE_PUIDMGR>true</XLUSE_PUIDMGR>
+      <XLUSE_USER>true</XLUSE_USER>
+      <XLUSE_DIAGNOSTICS>true</XLUSE_DIAGNOSTICS>
+      <XLUSE_OFFER>true</XLUSE_OFFER>
+      <XLUSE_PROTOCOL>true</XLUSE_PROTOCOL>
+      <XLUSE_SERVICE>true</XLUSE_SERVICE>
+      <XLUSE_STFUTIL>true</XLUSE_STFUTIL>
+      <XLUSE_UTILITIES>true</XLUSE_UTILITIES>
+      <XLUSE_XMGMT>true</XLUSE_XMGMT>
+      <XLUSE_WEBSTORE>true</XLUSE_WEBSTORE>
+      <XLUSE_AAINFO_MIDDLE_TIER>true</XLUSE_AAINFO_MIDDLE_TIER>
+      <XLUSE_AAINFO_INTERNET_TIER>true</XLUSE_AAINFO_INTERNET_TIER>
+      <XLUSE_XCRYPTO_PROXY>true</XLUSE_XCRYPTO_PROXY>
+      <XLREF_BILLING>true</XLREF_BILLING>
+      <XLREF_WEBSTORE>true</XLREF_WEBSTORE>
+      <XLREF_XBLCONFIG>true</XLREF_XBLCONFIG>
+      <XLREF_GEOFENCE>true</XLREF_GEOFENCE>
+   </PropertyGroup>
+   <Import Project="$(NTMAKEENV)\Microsoft.Build.CSharp.targets" />
+</Project>

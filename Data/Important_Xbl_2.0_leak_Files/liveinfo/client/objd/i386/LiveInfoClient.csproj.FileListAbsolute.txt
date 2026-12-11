@@ -1,0 +1,5 @@
+j:\xonline_main\target\debug\i386\LiveInfoClient\LiveInfoClient.dll
+j:\xonline_main\target\debug\i386\LiveInfoClient\LiveInfoClient.pdb
+j:\xonline_main\private\server\liveinfo\client\objd\i386\ResolveAssemblyReference.cache
+j:\xonline_main\private\server\liveinfo\client\objd\i386\LiveInfoClient.dll
+j:\xonline_main\private\server\liveinfo\client\objd\i386\LiveInfoClient.pdb

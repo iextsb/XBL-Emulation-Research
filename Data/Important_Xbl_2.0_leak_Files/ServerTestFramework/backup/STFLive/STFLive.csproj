@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" InitialTargets="XOnlineFirst" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.settings" />
+  <PropertyGroup>
+    <AssemblyName>STFLive</AssemblyName>
+    <OutputType>library</OutputType>
+    <OutputPath>$(StfLibraryPath)</OutputPath>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <BinPlacefileLinked>placefile</BinPlacefileLinked>
+    <ProjectGuid>{404AB2AF-386A-495B-863D-F8AE0B895F9E}</ProjectGuid>
+  </PropertyGroup>
+  <!-- Extended Properties -->
+  <PropertyGroup>
+    <DocumentationFile>$(IntermediateOutputPath)\stflivehelp.xml</DocumentationFile>
+    <NoWarn>1591,1570,1572,1573,1587,660,661</NoWarn>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <!-- Fix Traces -->
+  <!-- Source Files -->
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="Arbitration\ArbitrationSession.cs" />
+    <Compile Include="Arbitration\HandlerOptions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Arbitration\XArbListener.cs" />
+    <Compile Include="Arbitration\XRLDebugResult.cs" />
+    <Compile Include="Arbitration\XRLHealthARB.cs" />
+    <Compile Include="Arbitration\XRLRegister.cs" />
+    <Compile Include="Arbitration\XRLReportResult.cs" />
+    <Compile Include="Arbitration\XRLTimeExtend.cs" />
+    <Compile Include="Signature\XRLAcknowledgeLicenses.cs" />
+    <Compile Include="Signature\XRLAcquireMediaLicenses.cs" />
+    <Compile Include="Signature\XRLCheckRevocation.cs" />
+    <Compile Include="Signature\XRLCreateCertificate.cs" />
+    <Compile Include="Signature\XRLCreateCertificate2.cs" />
+    <Compile Include="Signature\XRLCreatePlayReadyCertificate.cs" />
+    <Compile Include="Signature\XRLGetAAInfo.cs" />
+    <Compile Include="Signature\XRLGetSignedHeader.cs" />
+    <Compile Include="Signature\XRLGetSigningKey.cs" />
+    <Compile Include="Signature\XRLLicenseTransfer.cs" />
+    <Compile Include="Signature\XRLMSTVCreateCertificateRequest.cs" />
+    <Compile Include="Signature\XRLRefreshGameLicense.cs" />
+    <Compile Include="Signature\XRLSignOnBelhalf.cs" />
+    <Compile Include="Signature\XRLValidateCertificate.cs" />
+    <Compile Include="Signature\XRLVerifySignature.cs" />
+    <Compile Include="Signature\XSignature.cs" />
+    <Compile Include="Signature\XSigWeb.cs" />
+    <Compile Include="Signature\XSigWebClient.cs">
+    </Compile>
+    <Compile Include="Utilities\*.cs" />
+    <Compile Include="Utilities\DBPoster\*.cs" />
+    <Compile Include="Utilities\FclFuzzer\*.cs" />
+    <Compile Include="Database\*.cs" />
+    <Compile Include="Database\Editor\*.cs" />
+    <Compile Include="Achievement\*.cs" />
+    <Compile Include="UserSettings\*.cs" />
+    <Compile Include="Alerts\*.cs" />
+    <Compile Include="Auth\*.cs" />
+    <Compile Include="Auth\KDC\*.cs" />
+    <Compile Include="Auth\RPSTicketGen\*.cs" />
+    <Compile Include="Billing\*.cs" />
+    <Compile Include="Billing\XBox1\*.cs" />
+    <Compile Include="Billing\Xenon\*.cs" />
+    <Compile Include="Billing\DRM\*.cs" />
+    <Compile Include="Callback\*.cs" />
+    <Compile Include="Catalog\*.cs" />
+    <Compile Include="FakeSG\*.cs" />
+    <Compile Include="FakeAAInfo\*.cs" />
+    <Compile Include="Feedback\*.cs" />
+    <Compile Include="Vortex\*.cs" />
+    <Compile Include="xsts\*.cs" />
+    <Compile Include="XConnSrv\*.cs" />
+    <Compile Include="XConnSrv\FakeMC\*.cs" />
+    <Compile Include="Presence\*.cs" />
+    <Compile Include="Notification\*.cs" />
+    <Compile Include="PresNotiCommon\*.cs" />
+    <Compile Include="QueryAndLsp\*.cs" />
+    <Compile Include="Ratings\*.cs" />
+    <Compile Include="Stats\*.cs" />
+    <Compile Include="Stats\IMDB\*.cs" />
+    <Compile Include="STS\*.cs" />
+    <Compile Include="TestFD\*.cs" />
+    <Compile Include="TestFDXsts\*.cs" />
+    <Compile Include="TestFDXsts\Soap\*.cs" />
+    <Compile Include="TestFDXsts\Wcf\*.cs" />
+    <Compile Include="LBServer\*.cs" />
+    <Compile Include="LiveInfo\*.cs" />
+    <Compile Include="Comps\*.cs" />
+    <Compile Include="Cron\*.cs" />
+    <Compile Include="UserAccount\*.cs" />
+    <Compile Include="UserAccount\Xbox1\*.cs" />
+    <Compile Include="UserAccount\Xenon\*.cs" />
+    <Compile Include="ZuneSignIn\*.cs" />
+    <Compile Include="XBanc\*.cs" />
+    <Compile Include="XCrypto\*.cs" />
+    <Compile Include="Storage\*.cs" />
+    <Compile Include="Storage\Azure\*.cs" />
+    <Compile Include="$(EnlistmentRoot)\private\server\xlfs\common\FileTable*.cs" />
+    <Compile Include="$(EnlistmentRoot)\private\server\xlfs\common\BlobTable*.cs" />
+    <Compile Include="$(EnlistmentRoot)\private\server\xlfs\common\StorageAccountTable*.cs" />
+    <Compile Include="Matchmaking\*.cs" />
+    <Compile Include="StringServer\*.cs" />
+    <Compile Include="GI\*.cs" />
+    <Compile Include="Diagnostics\*.cs" />
+    <Compile Include="Reporting\*.cs" />
+    <Compile Include="Reporting\Jobs\*.cs" />
+    <Compile Include="Reporting\Reports\*.cs" />
+    <Compile Include="Reporting\Tables\*.cs" />
+    <Compile Include="Reporting\Verifications\*.cs" />
+    <Compile Include="Reporting\Events\*.cs" />
+    <Compile Include="Reporting\Data\*.cs" />
+    <Compile Include="RegDB\*.cs" />
+    <Compile Include="TestDB\*.cs" />
+    <Compile Include="msnrr\*.cs" />
+    <Compile Include="WebWidget\*.cs" />
+    <Compile Include="XTOU\*.cs" />
+    <Compile Include="WebReferences\*.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="WebReferences\TeamWidget\*.cs" />
+    <Compile Include="WebReferences\WidgetAlerts\*.cs" />
+    <Compile Include="WebReferences\WidgetGeneralInfo\*.cs" />
+    <Compile Include="WebReferences\WidgetUserAccount\*.cs" />
+    <Compile Include="WebReferences\WidgetMessaging\*.cs" />
+    <Compile Include="WebReferences\WidgetPresence\*.cs" />
+    <Compile Include="WebReferences\WidgetProfile\*.cs" />
+    <Compile Include="WebReferences\WidgetQuery\*.cs" />
+    <Compile Include="WebReferences\WidgetSignature\*.cs" />
+    <Compile Include="WebReferences\WidgetStats\*.cs" />
+    <Compile Include="WebReferences\WidgetStorage\*.cs" />
+    <Compile Include="WebReferences\Cust\*.cs" />
+    <Compile Include="WebReferences\Uacs\*.cs" />
+    <Compile Include="WebReferences\Uacs2\*.cs" />
+    <Compile Include="WebReferences\Xbos2\*.cs" />
+    <Compile Include="WebReferences\Xbos_History\*.cs" />
+    <Compile Include="WebReferences\sts\*.cs" />
+    <Compile Include="$(INETROOT)\private\server\stats\ranking\*.cs" />
+    <Compile Include="STFUtil\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <BinplaceLinked Include="$(IntermediateOutputPath)$(AssemblyName).dll" />
+    <BinplaceLinked Include="Utilities\DBPoster\uodb-tables.ini" />
+    <BinplaceLinked Include="Utilities\FclFuzzer\*.xml" />
+    <BinplaceLinked Include="XSTS\issueRequestBase.xml" />
+    <BinplaceLinked Include="stf.xml" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Practices.ServiceLocation.dll" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Practices.ServiceLocation.pdb" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Practices.Unity.Configuration.dll" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Practices.Unity.Configuration.pdb" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Practices.Unity.dll" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Practices.Unity.pdb" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Xbox.Configuration.dll" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Xbox.Configuration.pdb" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Xbox.Diagnostics.dll" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Xbox.Diagnostics.pdb" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Xbox.Identity.dll" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Xbox.Identity.pdb" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Xbox.Privacy.Client.dll" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Xbox.Privacy.Client.pdb" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Xbox.Privacy.Interfaces.dll" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Xbox.Privacy.Interfaces.pdb" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Xbox.Unity.dll" />
+    <BinplaceLinked Include="$(XonlineExtPath)\privacy\obj$(DirectorySuffix)\Microsoft.Xbox.Unity.pdb" />
+    <BinplaceLinked Include="$(ExtPath)\BouncyCastle\BouncyCastle.Crypto.dll" />
+    <None Include="PresNotiCommon\xonlinep.last" />
+    <None Include="Utilities\dbposter\uodb-tables.ini" />
+    <None Include="WebReferences\CUST\cxsuppapi.wsdl" />
+    <Content Include="Reporting\Data\readme.txt" />
+    <Content Include="Reporting\Events\readme.txt" />
+    <Content Include="Reporting\Jobs\readme.txt" />
+    <Content Include="Reporting\ReportingService_Readme.txt" />
+    <Content Include="Reporting\Reports\readme.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Auth\RPSTicketGen\RPSEmulator.dll" />
+    <EmbeddedResource Include="Auth\RPSTicketGen\sts.pfx" />
+    <EmbeddedResource Include="Auth\RPSTicketGen\*.cer" />
+  </ItemGroup>
+  <!-- Managed References -->
+  <ItemGroup>
+    <ProjectReference Include="..\STFCore\*.csproj">
+      <Project>{EEB98B45-1B01-4752-B25D-5D4025105073}</Project>
+      <Name>STFCore</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\STFLiveConfig\*.csproj">
+      <Project>{28A73D2F-675A-41C9-8AA8-C6A57B8727C9}</Project>
+      <Name>STFLiveConfig</Name>
+    </ProjectReference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Services.Client">
+      <Private>false</Private>
+      <HintPath>$(NetFx35Sp1RefPath)\System.Data.Services.Client.metadata_dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IdentityModel" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Runtime.Remoting" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Runtime.Serialization.Formatters.Soap" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="Microsoft.AnalysisServices, Version=9.0.242.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(XonlineExtPath)\Reporting\Microsoft.AnalysisServices.DLL</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AnalysisServices.AdomdClient, Version=9.0.242.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(XonlineExtPath)\Reporting\Microsoft.AnalysisServices.AdomdClient.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.ConnectionInfo, Version=9.0.242.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(XonlineExtPath)\Reporting\Microsoft.SqlServer.ConnectionInfo.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Smo, Version=9.0.242.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(XonlineExtPath)\Reporting\Microsoft.SqlServer.Smo.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.SqlEnum, Version=9.0.242.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(XonlineExtPath)\Reporting\Microsoft.SqlServer.SqlEnum.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel">
+      <HintPath>$(ExtPath)\WindowsIdentityFoundation\v3.5\Microsoft.IdentityModel.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ClientLibrary">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(XonlineExtPath)\velocity\1.0.0.0\client\ClientLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="CacheBaseLibrary">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(XonlineExtPath)\velocity\1.0.0.0\client\CacheBaseLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="CTFCore">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(ExtPath)\FCL\Libraries\CTFCore.dll</HintPath>
+    </Reference>
+    <Reference Include="CTFInstallationManager">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(ExtPath)\FCL\Libraries\CTFInstallationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="MITMServer">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(ExtPath)\FCL\Libraries\MITMServer.dll</HintPath>
+    </Reference>
+    <Reference Include="FuzzerAnalyzers">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(ExtPath)\FCL\Libraries\FuzzerAnalyzers.dll</HintPath>
+    </Reference>
+    <Reference Include="FuzzerStrategy">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(ExtPath)\FCL\Libraries\FuzzerStrategy.dll</HintPath>
+    </Reference>
+    <Reference Include="FuzzerManipulations">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(ExtPath)\FCL\Libraries\FuzzerManipulations.dll</HintPath>
+    </Reference>
+    <Reference Include="RPSEmulator">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(EnlistmentRoot)\private\test\StfTests\ServerTestFramework\STFLive\Auth\RPSTicketGen\RPSEmulator.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>$(ExtPath)\BouncyCastle\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="bin\Debug\" />
+    <Folder Include="Properties\" />
+    <Folder Include="Utilities\WireDataFuzzForm\" />
+    <Folder Include="WebReferences\Crux\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <XLREF_STFLIVECONFIG>true</XLREF_STFLIVECONFIG>
+    <XLREF_CORE>true</XLREF_CORE>
+    <XLREF_XBLCONFIG>true</XLREF_XBLCONFIG>
+    <XLREF_SECURITY>true</XLREF_SECURITY>
+    <XLREF_COMMUNITY>true</XLREF_COMMUNITY>
+    <XLREF_MARKETPLACE>true</XLREF_MARKETPLACE>
+    <XLREF_WEBSTORE>true</XLREF_WEBSTORE>
+    <XLREF_AZURE>true</XLREF_AZURE>
+    <XLREF_XBLAUTH>true</XLREF_XBLAUTH>
+    <XLUSE_IDCRL>true</XLUSE_IDCRL>
+    <XLINC_TESTFD>true</XLINC_TESTFD>
+    <XLREF_PRIVACY>true</XLREF_PRIVACY>
+  </PropertyGroup>
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.CSharp.targets" />
+</Project>

@@ -1,0 +1,953 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>STFLiveConfig</name>
+    </assembly>
+    <members>
+        <member name="T:ServerTestFramework.LiveService.AppLogReader">
+            <summary>
+            This class, given a component, and a call to GetLogs, will provide server applogs for a given time range. 
+            If you want to add additional folders to pull from for a component, check out the GetComponentFolderNames method.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.AppLogReader.#ctor(System.String)">
+            <summary>
+            Standard constructor, takes a component name.
+            </summary>
+            <param name="componentName"></param>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.AppLogReader.GetLogs(System.DateTime,System.DateTime)">
+            <summary>
+            After the object has been initialized against a specific component, this method grabs logs from the servers 
+            associated with that component, filtering only the files and lines beginning with sTime and ending with eTime.
+            Times should be in UTC to match the server log times. If not, they will be converted to UTC using DateTime.ToUniversalTime
+            </summary>
+            <param name="sTimeUtc"></param>
+            <param name="eTimeUtc"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.AppLogReader.GetLogFiles(System.Net.IPEndPoint)">
+            <summary>
+            Gets the log files that we need to go over for a given component.
+            </summary>
+            <param name="ipEp"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.AppLogReader.GetComponentFolderNames">
+            <summary>
+            Maps a component to a folder name(s)
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.AppLogReader.ReadAllLines(System.String,System.DateTime,System.DateTime)">
+            <summary>
+            File.ReadAllLines yells when XomLogging is actively still writing to a file (a common case).
+            Plus we want to filter on the timestamp.
+            </summary>
+            <param name="path"></param>
+            <param name="sTime"></param>
+            <param name="eTime"></param>
+            <returns></returns>
+        </member>
+        <member name="T:ServerTestFramework.LiveService.ServerAppLogs">
+            <summary>
+            Server applog data for a single machine.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.DVTAttribute">
+            <summary>
+            This attribute can be applied to TestGroup or TestCase
+            it stands for "Developer Verfication Test"
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.BVTAttribute">
+            <summary>
+            This attribute can be applied to TestGroup or TestCase
+            it stands for "Build Verfication Test"
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.LocaleAgnosticAttribute">
+            <summary>
+            This attribute controls if the test node and all its child nodes are locale Agnostic.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.AllCountryLanguageAttribute">
+            <summary>
+            This attribute controls if the test node and all its child notes will be run against
+            all supported Live Countries and language
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.HResultException">
+            <summary>
+            Custom Exception class to carry and identify failures with an HResult
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.XErrException">
+            <summary>
+            Custom Exception class to carry and identify failures with an X-Err
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.ReloadOnEnvironmentChangeAttribute">
+            <summary> Indicates that the test tree should be regenerated if the current environment changes.  Only applicable to the top-level node of a tree. </summary>
+        </member>
+        <member name="T:ServerTestFramework.CountryLanguage">
+            <summary>
+            The class is used for Local Agnostic testing
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.Global">
+            <summary>
+            Provides various statics for the entire framework.
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.Global._SGIPMatchAddr">
+            Instruction for adding new members to Global:
+            (this is old... is it still relevant?)
+            Members should inherit from InfiniteLifetimeMarshalByRefObject so they can be accessed across app domain.
+            Fields should be and public. And Avoid static fields. Declare a static property to return its value
+            from the singleton. If you must use MBV values, make sure they're copied into new app domains (see 
+            RemoteTestSuiteLoader).
+        </member>
+        <member name="M:ServerTestFramework.Global.BlockUntilEnvironmentIsReady">
+            <summary> This call will block until an environment is initially set in STFLiveConfig, or until the environment reset finishes if in the middle of a reset. </summary>
+        </member>
+        <member name="M:ServerTestFramework.Global.GetUserSet">
+            <summary>
+            Returns the BulkUserSet, if specified in the XML file. Grabs either the
+            userset with tag "" or the first user set, if "" is not found.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:ServerTestFramework.Global.GetUserSet(System.String)">
+            <summary>
+            Returns the BulkUserSet, if specified in the XML file, for the given tag. This is
+            user-settable, in the XML file, and allows for distinct user sets. You may want
+            to create some Xenon and Xbox users, or partition them manually, etc.
+            </summary>
+            <param name="tag"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ServerTestFramework.Global.GetEnvironmentSettingsGroup">
+            <summary>
+            Returns an XML node for the "settingsgroup" node matching the current environment choice
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:ServerTestFramework.Global.GetSettingsGroup(System.String)">
+            <summary>
+            Returns an XML node for the "settingsgroup" node with the given name
+            </summary>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ServerTestFramework.Global.XErrToString(System.UInt32)">
+            <summary>
+            Converts an XErr returned by the server to a string (long live reflection!)
+            </summary>
+            <param name="XErr">Error code returned by the XOnline servers</param>
+            <returns>A human readable string</returns>
+        </member>
+        <member name="T:ServerTestFramework.LiveService.ManagementConsole">
+            <summary>
+            Summary description for ManagementConsole.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementConsole.GetProcessIDs(System.Net.IPEndPoint,System.String,System.String)">
+            <summary>
+            Returns a list of all process IDs in of the specified process name for a specific subProcess.
+            </summary>
+            <param name="target">The endpoint to query.</param>
+            <param name="process">The process name, or null for no limitation.</param>
+            <param name="subProcess">The component name.</param>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementConsole.GetIISProcessIDs(System.Net.IPEndPoint,System.String)">
+            <summary>
+            Returns a list of all process IDs in w3wp for a specific subProcess.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementConsole.ExecuteOnProcess(System.Net.IPEndPoint,System.String,System.String,System.String,System.String@)">
+            <summary>
+            Executes a management command on every machine of a specific type, for a specific process.  This will
+              prepend the subCommand you provide with "e processid:", where processid is the process id of subProcess.
+            For example, target might be the ip for xtou_int to get you the pool box that xtou lives on, subProcess
+              might be "xtou" to get you the w3wp process id for xtou, and subCommand might be "xrlscan reload".  The
+              final command that gets executed then would be something like: "e 12345:xrlscan reload".
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementConsole.ExecuteOnIISProcess(System.Net.IPEndPoint,System.String,System.String,System.String@)">
+            <summary>
+            Executes a management command on every machine of a specific type, for a specific IIS process.  This will
+              prepend the subCommand you provide with "e processid:", where processid is the process id of subProcess.
+            For example, target might be the ip for xtou_int to get you the pool box that xtou lives on, subProcess
+              might be "xtou" to get you the w3wp process id for xtou, and subCommand might be "xrlscan reload".  The
+              final command that gets executed then would be something like: "e 12345:xrlscan reload".
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementConsole.ExecuteOnAllProcess(System.String,System.String,System.String,System.String,System.String@)">
+            <summary>
+            Executes a management command against all servers of a given interface for a specific process
+            </summary>
+            <param name="interfaceName">The interface upon which to execute the command</param>
+            <param name="process">The process to search for to determine the PID</param>
+            <param name="subProcess">The sub-process to search for to determine the PID</param>
+            <param name="subCommand">The command to execute</param>
+            <param name="text">A list of all of the output generated by the commands</param>
+            <returns>The boolean AND of the result of all the executions</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementConsole.ExecuteOnAllIISProcess(System.String,System.String,System.String,System.String@)">
+            <summary>
+            Executes a management command against all servers of a given interface for a specific IIS Process
+            </summary>
+            <param name="interfaceName">The interface upon which to execute the command</param>
+            <param name="subProcess">The process to search for to determine the PID</param>
+            <param name="subCommand">The command to execute</param>
+            <param name="text">A list of all of the output generated by the commands</param>
+            <returns>The boolean AND of the result of all the executions</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementConsole.OpenManagementConnection(System.Net.IPEndPoint)">
+            <summary>
+            Opens a connection to the specified management server.
+            </summary>
+            <param name="target">The ip address to execute against.</param>
+            <returns>A TcpClient that is connected to the management server.</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementConsole.Execute(System.Net.IPEndPoint,System.String,System.String@)">
+            <summary>
+            Executes a management command against the given endpoint's ip address.  Does not actually use the port
+            specified by the endpoint.
+            </summary>
+            <param name="target">The ip address to execute against.</param>
+            <param name="command">The command to execute.</param>
+            <param name="text">The response from executing the command.</param>
+            <returns>True if the command executed successfully, false if it did not.</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementConsole.Execute(System.Net.Sockets.TcpClient,System.String,System.String@)">
+            <summary>
+            Executes a management command against the given connection, which must already be established.
+            </summary>
+            <param name="client">The connection to execute against.</param>
+            <param name="command">The command to execute.</param>
+            <param name="text">The response from executing the command.</param>
+            <returns>The result of executing the command.</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementConsole.ExecuteOnAll(System.String,System.String,System.String@)">
+            <summary>
+            Executes a management command against all servers of a given interface.
+            </summary>
+            <param name="interfaceName">The interface upon which to execute the command</param>
+            <param name="command">The command to execute</param>
+            <returns>The boolean AND of the result of all the executions</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementConsole.ExecuteOnAll(System.String,System.String)">
+            <summary>
+            Executes a management command against all servers of a given interface.
+            Yields results, thus requiring the entire list to be enumerated in order to be fully executed.
+            </summary>
+            <param name="interfaceName">The interface upon which to execute the command</param>
+            <param name="command">The command to execute</param>
+            <returns>An IEnumerable&lt;XmgmtResponse&gt; that contains the results of the execution.</returns>
+        </member>
+        <member name="T:ServerTestFramework.LiveService.ManagementConsole.XmgmtResponse">
+            <summary>
+            A container for a response from an xmgmt command.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.LiveService.ManagementListener">
+            <summary>
+            Attaches to a remote management console and receives trace/logs from it.
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.ManagementListener._sockets">
+            <summary>The sockets used for all connections.</summary>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.GetConnectionForEndpoint(System.Net.IPEndPoint)">
+            <summary>
+            Gets the Connection for a given endpoint.
+            </summary>
+            <param name="endpoint">The remote endpoint of the connection.</param>
+            <returns>The Connection object for the endpoint.</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.AcquireConnection(ServerTestFramework.LiveService.ManagementListener.Connection)">
+            <summary>
+            Increments the ref count on the connection.
+            </summary>
+            <param name="conn">The connection to acquire.</param>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.BeginReceiveCallback(System.IAsyncResult)">
+            <summary>
+            Receives datagrams from the socket, parses them, and passes them along to the listeners.
+            </summary>
+            <param name="result">The async result object.</param>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.ReleaseConnection(ServerTestFramework.LiveService.ManagementListener.Connection)">
+            <summary>
+            Decrements the ref count on the connection.
+            </summary>
+            <param name="conn">The connection to release.</param>
+            <returns>True if the connection was destroyed, false if not.</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.DestroyConnection(ServerTestFramework.LiveService.ManagementListener.Connection)">
+            <summary>
+            Destroys the given connection.
+            </summary>
+            <param name="conn">The connection to destroy.</param>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.ConstructTargetString(System.Net.IPEndPoint,System.Net.IPEndPoint)">
+            <summary>
+            Constructs the target string given the two endpoints.
+            </summary>
+            <param name="remote">The management server endpoint.</param>
+            <param name="local">The local listener endpoint.</param>
+            <returns>A string that should be unique to the connection.</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.ConstructListenerID(System.String,System.String)">
+            <summary>
+            Constructs an ID that should be unique to component and area.
+            </summary>
+            <param name="component">The component.</param>
+            <param name="area">The area.</param>
+            <returns>A string that should be unique to component and area.</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.CheckForTarget(System.Net.Sockets.TcpClient,System.String,System.String)">
+            <summary>
+            Checks for the target under the component on the server.
+            </summary>
+            <param name="client">The connection to the management server to check.</param>
+            <param name="component">The component to check.</param>
+            <param name="target">The target to check for.</param>
+            <returns>True if the target is found, false if not.</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.CheckForTargetAreas(System.Net.Sockets.TcpClient,System.String,System.String)">
+            <summary>
+            Checks if the target is assigned to any areas under the component on the server.
+            </summary>
+            <param name="client">The connection to the management server to check.</param>
+            <param name="component">The component to check.</param>
+            <param name="target">The target to check for.</param>
+            <returns>True if the target is assigned, false if not.</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.CheckForArea(System.Net.Sockets.TcpClient,System.String,System.String)">
+            <summary>
+            Checks if the area is assigned to a component
+            </summary>
+            <param name="client">The connection to the management server to check.</param>
+            <param name="component">The component to check.</param>
+            <param name="area">The area to check for.</param>
+            <returns>True if the area is assigned, false if not.</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.IsComponentManaged(System.Net.Sockets.TcpClient,System.String)">
+            <summary>
+            Checks whether the component is managed or unmanaged.
+            </summary>
+            <param name="client">The connection to the management server to check.</param>
+            <param name="component">The component to check.</param>
+            <returns>True if the component is managed, false if not.</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.CreateTarget(System.Net.IPEndPoint,System.String,System.String,System.String,System.String,ServerTestFramework.LiveService.ManagementListener.ListenerCallback)">
+            <summary>
+            Create a new Target
+            </summary>
+            <param name="endpoint">The remote management server.</param>
+            <param name="target">The name of the target.</param>
+            <param name="targetParameters">The parameters assoicated with the target.</param>
+            <param name="component">The component to listen to.</param>
+            <param name="area">The area to listen to.</param>
+            <param name="callback">The location to send received datagrams.</param>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.RemoveTarget(System.Net.IPEndPoint,System.String,System.String,System.String,ServerTestFramework.LiveService.ManagementListener.ListenerCallback)">
+            <summary>
+            Remove the target.  This does not delete the target, just removes it
+            </summary>
+            <param name="endpoint">The remote management server.</param>
+            <param name="target">The targetname.</param>
+            <param name="component">The component to stop.</param>
+            <param name="area">The area to stop.</param>
+            <param name="callback">The location passed in to Listen.</param>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.DeleteTargetIfNotUsed(System.Net.IPEndPoint,System.String,System.String,System.String,ServerTestFramework.LiveService.ManagementListener.ListenerCallback)">
+            <summary>
+            Stops listening on a remote management server.
+            </summary>
+            <param name="endpoint">The remote management server.</param>
+            <param name="target">The name of the target.</param>
+            <param name="component">The component to stop.</param>
+            <param name="area">The area to stop.</param>
+            <param name="callback">The location passed in to Listen.</param>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.CreateArea(System.Net.IPEndPoint,System.String,System.String,System.String,ServerTestFramework.LiveService.ManagementListener.ListenerCallback)">
+            <summary>
+            Create a new Area
+            </summary>
+            <param name="endpoint">The remote management server.</param>
+            <param name="area">The name of the target.</param>
+            <param name="areaSettings">The parameters assoicated with the target.</param>
+            <param name="component">The component to add to.</param>
+            <param name="callback">The location to send received datagrams.</param>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.DeleteArea(System.Net.IPEndPoint,System.String,System.String,ServerTestFramework.LiveService.ManagementListener.ListenerCallback)">
+            <summary>
+            Delete area.
+            </summary>
+            <param name="endpoint">The remote management server.</param>
+            <param name="area">The area.</param>
+            <param name="component">The component containing area.</param>
+            <param name="callback">The location passed in to Listen.</param>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.Listen(System.Net.IPEndPoint,System.String,System.String,ServerTestFramework.LiveService.ManagementListener.ListenerCallback)">
+            <summary>
+            Initiate listening on a remote management server.
+            </summary>
+            <param name="endpoint">The remote management server.</param>
+            <param name="component">The component to listen to.</param>
+            <param name="area">The area to listen to.</param>
+            <param name="callback">The location to send received datagrams.</param>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.Stop(System.Net.IPEndPoint,System.String,System.String,ServerTestFramework.LiveService.ManagementListener.ListenerCallback)">
+            <summary>
+            Stops listening on a remote management server.
+            </summary>
+            <param name="endpoint">The remote management server.</param>
+            <param name="component">The component to stop.</param>
+            <param name="area">The area to stop.</param>
+            <param name="callback">The location passed in to Listen.</param>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.GetXmgmtEndPoints(System.String)">
+            <summary>
+            Retrieves a list of endpoints for xmgmt for all servers of a specific interface.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.CheckForTarget(System.Net.IPEndPoint,System.String,System.String)">
+            <summary>
+            Checks for the target under the component on the server.
+            </summary>
+            <param name="endpoint">The remote management server.</param>
+            <param name="component">The component to check.</param>
+            <param name="target">The target to check for.</param>
+            <returns>True if the target is found, false if not.</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.CheckForTargetAreas(System.Net.IPEndPoint,System.String,System.String)">
+            <summary>
+            Checks if the target is assigned to any areas under the component on the server.
+            </summary>
+            <param name="endpoint">The remote management server.</param>
+            <param name="component">The component to check.</param>
+            <param name="target">The target to check for.</param>
+            <returns>True if the target is assigned, false if not.</returns>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.ManagementListener.CheckForArea(System.Net.IPEndPoint,System.String,System.String)">
+            <summary>
+            Checks for area
+            </summary>
+            <param name="endpoint">The remote management server.</param>
+            <param name="component">The component to check.</param>
+            <param name="area">The area to check for.</param>
+            <returns>True if the area is assigned, false if not.</returns>
+        </member>
+        <member name="T:ServerTestFramework.LiveService.ManagementListener.Connection">
+            <summary>A 'connection' to a management server.</summary>
+        </member>
+        <member name="T:ServerTestFramework.LiveService.ManagementListener.Datagram">
+            <summary>A packet of data received from the management server.</summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.ManagementListener.Datagram.UserData">
+            <summary>Can be used to store data useful to a consumer of the service.</summary>
+        </member>
+        <member name="T:ServerTestFramework.LiveService.ManagementListener.ListenerCallback">
+            <summary>
+            A callback for the Listener, called every time a datagram is received.
+            Done on .Net worker threads, please be quick in consuming them and realize that multiple callbacks
+            can occur at once on different threads.  Receiving a null datagram means that no more will be received.
+            </summary>
+            <param name="datagram">The packet of data received.</param>
+        </member>
+        <member name="T:ServerTestFramework.LiveService.ManagementConsoleException">
+            <summary>
+            An exception in the ManagementConsole class.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.LiveService.ManagementListenerException">
+            <summary>
+            An exception in the ManagementListener class.
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.ManagementListenerException.XmgmtResponse">
+            <summary>The xmgmt response associated with this exception, if any.</summary>
+        </member>
+        <member name="T:ServerTestFramework.TestRunInfo">
+            <summary>
+            A small class contains test runtime data.
+            For now we have country id and language id only
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.NodeTaggingDataHelper">
+            <summary>
+            A static helper class to retrieve attribute values from NodeTaggingData
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.TestNodeLive">
+            <summary>
+            The fundamental unit that makes up test groups and test cases for Xbox Live.
+            A node can be either be executed or can contain any number of other nodes as children.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.TestNodeLive.Run(ServerTestFramework.RUN_TYPE)">
+            <summary>
+            Called to execute the test.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.TestNodeLive.Run(ServerTestFramework.TestRunInfo)">
+            <summary>
+            This one is executed for locale agnostic tests 
+            and AllCountryLanguage tests (tests are run against all supported countries and languages)
+            </summary>
+            <returns>test result</returns>
+        </member>
+        <member name="T:ServerTestFramework.LiveService.XConfig">
+            <summary>
+            Summary description for XConfig.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.XConfig.CheckNpdbAccessibility">
+            <summary>
+            Does a relatively quick check for whether we can talk to the NPDB machine or not.
+            The timeout period for making an NPDB call (via SQL) when the server is not available
+            is over 1 minute on my machine. This should time out in a couple of seconds. That is
+            oh-so-much more tolerable.
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.XConfig._virtualInterfaceRedirections">
+            <summary>
+            A separate list of virtual interface overrides that can be changed programmatically.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.XConfig.RedirectVirtualInterfaces(System.Collections.Generic.Dictionary{System.String,System.Net.IPEndPoint})">
+            <summary>
+            Will override all GetVirtualInterface calls for the given vinterface names to the specified IP endpoints.
+            The port will be changed only if it isn't IPEndPoint.MinPort (0).
+            
+            The Dictionary is assumed to be invariant; making changes to it after passing it in can result in
+            thread safety issues.  To change the redirections, create a new Dictionary.
+            </summary>
+            <param name="destinations">The pairs of vinterface names and their new address.</param>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.XConfig.RestoreOverrideSettingState(ServerTestFramework.LiveService.SettingState)">
+            <summary>
+            Restores the overridden setting to the state that it was before.
+            </summary>
+            <param name="state">The state before the override.</param>
+        </member>
+        <member name="M:ServerTestFramework.LiveService.XConfig.MultiSettingAdd(System.String,System.String,System.String,System.String,System.String,System.String)">
+             MultiSettingAdd:
+             Add a given multisetting to t_multisetting_overrides
+            
+             Parameters:
+                environment - vc_environment of Live Server environment
+                component - vc_component of Live Server component
+                site - i_site_id of Live Server site id
+                server - vc_server of Live Server server
+                multisetting - vc_multisetting to add
+                value - vc_value for the multisetting
+            
+             Returns n/a
+        </member>
+        <member name="M:ServerTestFramework.LiveService.XConfig.MultiSettingAddBase(System.String,System.String)">
+            MultiSettingAddBase:  Add a given multisetting to t_multisettings
+        </member>
+        <member name="M:ServerTestFramework.LiveService.XConfig.MultiSettingDelete(System.String,System.String,System.String,System.String,System.String)">
+             MultiSettingDelete: 
+             Delete a given multisetting from t_multisetting_overrides (for a given environment)      
+            
+             Parameters:
+                environment - vc_environment of Live Server environment
+                component - vc_component of Live Server component
+                site - i_site_id of Live Server site id
+                server - vc_server of Live Server server
+                multisetting - vc_multisetting to delete
+            
+             Returns n/a
+        </member>
+        <member name="M:ServerTestFramework.LiveService.XConfig.MultiSettingDeleteValue(System.String,System.String,System.String,System.String,System.String,System.String)">
+             MultiSettingDelete: 
+             Delete a specific multisetting from t_multisetting_overrides (for a given environment)      
+            
+             Parameters:
+                environment - vc_environment of Live Server environment
+                component - vc_component of Live Server component
+                site - i_site_id of Live Server site id
+                server - vc_server of Live Server server
+                multisetting - vc_multisetting to delete
+                value - vc_value to delete
+            
+             Returns n/a
+        </member>
+        <member name="M:ServerTestFramework.LiveService.XConfig.ForceConfigReload(System.String)">
+            <summary>
+            Uses xmgmt to force a config reload on all servers that expose the given interface.
+            </summary>
+            <param name="targetInterface">The interface that needs to reload its config.</param>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.HResult.XONLINE_E_CATALOGWATCHER_INVALID_ID">
+            <summary>
+            Catalog Watcher Events                                                      = 0x80175xxx
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.HResult.XONLINE_E_MIX_UNKNOWNERROR">
+            <summary>
+            Mix Common HResults                                                          = 0x80176xxx
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "F:ServerTestFramework.LiveService.HResult.XONLINE_E_FML_UNKNOWN_ERROR" -->
+        <member name="F:ServerTestFramework.LiveService.HResult.XONLINE_E_ESP_ENGINE_UNKNOWN_ERROR">
+            <summary>
+            FAST ESP Engine Events                                                      = 0x80178xxx
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.HResult.XONLINE_E_MARKETPLACECATALOG_UNKNOWN_ERROR">
+            <summary>
+            Marketplace Catalog Events                                                  = 0x80179xxx
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.LiveService.XOn">
+            <summary>
+            This XOn derived class is provided here exclusively so that
+            anyone that imports ServerTestFramework.LiveService is able
+            to access the XOn class without having to add an additional
+            using statement.  This should eventually be removed.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.LiveService.UserFlagsUtil">
+            <summary>
+            Provides methods to query and update the userflags array in
+            a user object.
+            </summary>
+            <remarks>
+            The user flags are layed out as follows
+              BitArray: XXLLLLLP TTTTSNBV CCCCCCCC DDDOOOGG 
+                L - User Language
+                P - Parentally Controlled
+                T - TierId
+                S - Shared Content
+                N - Nickname
+                B - Purchase
+                V - User Voice
+                C - CountryId
+                D - Disconnect Rating
+                O - nO show rating
+                G - Guest Number
+                X - Unused (should be zero)
+            </remarks>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.UserFlagsUtil.XONLINE_USER_GUEST_MASK">
+            <summary>
+            The mask for the user flag which indicates if the user is a guest
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.UserFlagsUtil.XONLINE_USER_NOSHOW_RATING_MASK">
+            <summary>
+            The mask for the user flag which indicates the UserNoShowRating
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.UserFlagsUtil.XONLINE_USER_DISCONNECT_RATING_MASK">
+            <summary>
+            The mask for the user flag which indicates the UserDisconnectRating
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.UserFlagsUtil.XONLINE_USER_COUNTRY_MASK">
+            <summary>
+            The mask for the user country id in the user flags
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.UserFlagsUtil.XONLINE_USER_VOICE_MASK">
+            <summary>
+            The mask for the user flag which indicates if user voice is disabled
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.UserFlagsUtil.XONLINE_USER_PURCHASE_MASK">
+            <summary>
+            The mask for the user flag which indicates if user purchase is disabled
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.UserFlagsUtil.XONLINE_USER_NICKNAME_MASK">
+            <summary>
+            The mask for the user flag which indicates if user nickname is disabled
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.UserFlagsUtil.XONLINE_USER_SHARED_CONTENT_MASK">
+            <summary>
+            The mask for the user flag which indicates if shared content is disabled
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.UserFlagsUtil.XONLINE_USER_TIERID_MASK">
+            <summary>
+            The mask for the user TierId in the user flags
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.UserFlagsUtil.XONLINE_USER_PARENTAL_CONTROLLED">
+            <summary>
+            The mask for the user flag which indicates if the account is parentally controlled
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.LiveService.UserFlagsUtil.XONLINE_USER_LANGUAGE_MASK">
+            <summary>
+            The mask for the user langage in the user flags
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFLive.Utilities.DeterministicRandom">
+            <summary>
+            Generates random numbers, but keeps track of enough information to recreate any specific event.
+            </summary>
+        </member>
+        <member name="F:ServerTestFramework.STFLive.Utilities.DeterministicRandom._rand">
+            <summary>The random number generator.</summary>
+        </member>
+        <member name="F:ServerTestFramework.STFLive.Utilities.DeterministicRandom._seed">
+            <summary>The value used to seed the generator.</summary>
+        </member>
+        <member name="F:ServerTestFramework.STFLive.Utilities.DeterministicRandom._iterations">
+            <summary>The number of times a function was called on the generator.</summary>
+        </member>
+        <member name="M:ServerTestFramework.STFLive.Utilities.DeterministicRandom.#ctor">
+            <summary>
+            Creates a new DeterministicRandom using the current time as a seed value.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFLive.Utilities.DeterministicRandom.#ctor(System.Int32)">
+            <summary>
+            Creates a new DeterministicRandom using the given value as a seed.
+            </summary>
+            <param name="seed">The value to use as a seed.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFLive.Utilities.DeterministicRandom.Reset">
+            <summary>
+            Resets the state of the DeterministicRandom.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFLive.Utilities.DeterministicRandom.Next(System.Int32,System.Int32)">
+            <summary>
+            Gets a random int in the range [minValue, maxValue).
+            </summary>
+            <param name="minValue">The inclusive minimum value to generate.</param>
+            <param name="maxValue">The exclusive maximum value to generate.</param>
+            <returns>An integer in the range [minValue, maxValue).</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFLive.Utilities.DeterministicRandom.Next(System.Int32)">
+            <summary>
+            Gets a random int in the range [0, maxValue).
+            </summary>
+            <param name="maxValue">The exclusive maximum value to generate.</param>
+            <returns>An integer in the range [0, maxValue).</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFLive.Utilities.DeterministicRandom.Next">
+            <summary>
+            Gets a random int.
+            </summary>
+            <returns>An int in the range [0, int.MaxValue).</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFLive.Utilities.DeterministicRandom.NextByte">
+            <summary>
+            Gets a random byte.
+            </summary>
+            <returns>A random byte in the range [0, 255].</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFLive.Utilities.DeterministicRandom.NextLong">
+            <summary>
+            Gets a random long.
+            </summary>
+            <returns>A random long in the range [0, long.MaxValue).</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFLive.Utilities.DeterministicRandom.NextDouble">
+            <summary>
+            Gets a random double.
+            </summary>
+            <returns>A double in the range [0, 1)</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFLive.Utilities.DeterministicRandom.NextBytes(System.Byte[])">
+            <summary>
+            Fills the given array with random bytes.
+            </summary>
+            <param name="bytes">The array to fill with random bytes.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFLive.Utilities.DeterministicRandom.MutateBytes(System.Byte[],System.Int32)">
+            <summary>
+            Changes random bytes in an array to random values.
+            </summary>
+            <param name="data">The array of bytes to change.</param>
+            <param name="iterations">The number of times to change a random byte.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFLive.Utilities.DeterministicRandom.MutateBytes(System.Byte[],System.Int32,System.Int32)">
+            <summary>
+            Changes random bytes in an array to random values.
+            </summary>
+            <param name="data">The array of bytes to change.</param>
+            <param name="length">The number of bytes after offset to consider for change.</param>
+            <param name="iterations">The number of times to change a random byte.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFLive.Utilities.DeterministicRandom.MutateBytes(System.Byte[],System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Changes random bytes in an array to random values.
+            </summary>
+            <param name="data">The array of bytes to change.</param>
+            <param name="offset">The offset from the beginning of the array to start from.</param>
+            <param name="length">The number of bytes after offset to consider for change.</param>
+            <param name="iterations">The number of times to change a random byte.</param>
+        </member>
+        <member name="P:ServerTestFramework.STFLive.Utilities.DeterministicRandom.Seed">
+            <summary>
+            Gets or sets the seed value.  Setting the value to -1 causes a time based number to be chosen.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFLive.Utilities.DeterministicRandom.Iterations">
+            <summary>
+            Gets the number of times a function was called on the generator.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.Utilities.FakeLogVault">
+            <summary> Uses xmgmt remote output to generate a log-vault like directory for a component. </summary>
+        </member>
+        <member name="M:ServerTestFramework.Utilities.FakeLogVault.#ctor(System.String,System.String,System.String[],System.String,System.UInt32)">
+            <summary> Sets up creation of local files from xmgmtc output for a set of areas on all servers for an (xmgmt accessible) list of IPs.  If flushIntervalInSeconds is 0, flushing must be called manually. </summary>
+        </member>
+        <member name="M:ServerTestFramework.Utilities.FakeLogVault.#ctor(System.Net.IPEndPoint[],System.String,System.String[],System.String,System.UInt32)">
+            <summary> Sets up creation of local files from xmgmtc output for a set of areas on all servers for an (xmgmt accessible) interface.  If flushIntervalInSeconds is 0, flushing must be called manually. </summary>
+        </member>
+        <member name="M:ServerTestFramework.Utilities.FakeLogVault.Dispose">
+            <summary> Stops collecting output and flushes anything remaining. </summary>
+        </member>
+        <member name="M:ServerTestFramework.Utilities.FakeLogVault.FlushLogs">
+            <summary> Flushes all collected logs to files.  Returns the list of files that were written to.  </summary>
+        </member>
+        <member name="T:ServerTestFramework.Utilities.ValueCheck">
+            <summary>
+            Class containing overloaded Test methods that compare a value with another taht was expected 
+            and throw descriptive ExpectedValueCheckExceptions when they don't match.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.Database.BulkUserSetBase">
+            
+             Class to represent a set of bulk users. These users a represented as a base
+             ID and are gauranteed to have a few useful properties:
+             
+             1: PUIDs in the range Base + [0,n) offset where Base is the base offset of the set
+                 and n is the count of users in the set.
+             2: Web Puids in the range 0x0001ffffffffffff + BaseLow + [0,n] where BaseLow is the lo 32 bit
+                 value of the PUID. This is done to gaurantee unique web IDs that are distiguishable from
+                 normal user PUIDs.
+             3: Gamertags where the first 2 bytes are the passed in prefix, and the last 13 bytes are a base
+                 32 encoding of the PUID. This is done to allow username/puid calculation from the PUID/gamertag 
+                 without database reads. Use the built-in methods this class for help in doing this.
+            
+        </member>
+        <member name="T:ServerTestFramework.Database.DatabaseException">
+            <summary>
+            Helper exception for database related errors
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.Database.DatabaseException.#ctor(System.Data.SqlClient.SqlConnection,System.Data.SqlClient.SqlException)">
+            <summary>
+            Construct a new database exception describing all of the errors
+            </summary>
+            <param name="conn">Database connection that threw the error</param>
+            <param name="ex">Sql exception object to be described</param>
+        </member>
+        <member name="M:ServerTestFramework.Database.DatabaseException.#ctor(System.Data.SqlClient.SqlConnection,System.String)">
+            <summary>
+            Construct a new database exception for the given connection.
+            </summary>
+            <param name="conn">Database connection that threw the error</param>
+            <param name="message">Specific message to attach to the exception</param>
+        </member>
+        <member name="M:ServerTestFramework.Database.DatabaseException.#ctor(System.String)">
+            <summary>
+            Construct a new database exception.
+            </summary>
+            <param name="message">Specific message to attach to the exception</param>
+        </member>
+        <member name="T:ServerTestFramework.Database.ServerNames">
+            <summary>
+            Collection of strings, each representing the name of a server.  This enforces a type on the collection.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.Database.Npdb">
+            <summary>
+            This is a wrapper class for talking to the NPDB.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.Database.Npdb.GetServerListByInterface(System.String,System.String)">
+            <summary>
+            Retrieves all servers that exist for a specified environment and interface.
+            </summary>
+            <param name="environment">Environment to query for.</param>
+            <param name="interface">Interface to query for.</param>
+            <returns>A Collection of strings, each containing the name of a server exposing the interface.</returns>
+        </member>
+        <member name="M:ServerTestFramework.Database.Npdb.GetInterfaceBuckets(System.UInt32)">
+            <summary>
+            Retrieves all interface buckets for a specified Title ID
+            </summary>
+            <param name="titleId">Title Id</param>
+            <returns>A collection of InterfaceBucket objects.</returns>
+        </member>
+        <member name="M:ServerTestFramework.Database.Npdb.GetInterfaceBuckets(System.UInt32,System.String)">
+            <summary>
+            Retrieves interface buckets for a specific Title id in a specific environment.
+            </summary>
+            <param name="titleId">Title Id</param>
+            <param name="environment">Environment name (eg: "testnet")</param>
+            <returns>A collection of InterfaceBucket objects</returns>
+        </member>
+        <member name="M:ServerTestFramework.Database.Npdb.GetInterfaceBuckets(System.String)">
+            <summary>
+            Retrieves all interface buckets for a specified environment
+            </summary>
+            <param name="environment">Environment name (eg: "testnet")</param>
+            <returns>A collection of InterfaceBucket objects</returns>
+        </member>
+        <member name="M:ServerTestFramework.Database.Npdb.GetInterfaceBuckets(System.String,System.String)">
+            <summary>
+            Retrieves interface buckets based on the environment name and interface
+            </summary>
+            <param name="environment">Environment name (eg: "testnet")</param>
+            <param name="interfaceName">Interface name (eg: "libsvr")</param>
+            <returns>A collection of InterfaceBucket objects</returns>
+        </member>
+        <member name="M:ServerTestFramework.Database.Npdb.GetInterfaceBuckets(System.Data.SqlClient.SqlCommand)">
+            <summary>
+            Private method that does the actual work to retrieve the interface buckets based on the given command.
+            </summary>
+            <param name="command">An SqlCommand object that defines a query for interface retrieval</param>
+            <returns>
+            If successful, a collection of InterfaceBucket objects. NULL if an error occurs or if the given
+            command produced no results.
+            </returns>
+        </member>
+        <member name="T:ServerTestFramework.Database.NpdbHealthchecks">
+            <summary> This is a wrapper class for talking to the NPDB healthchecks. </summary>
+        </member>
+        <member name="M:ServerTestFramework.Database.NpdbHealthchecks.GetServerHealthchecks">
+            <summary>
+            Retreive a list of healthcheck URLs for all server and components
+            </summary>
+            <returns>A list of healthcheck URLs</returns>
+        </member>
+        <member name="M:ServerTestFramework.Database.NpdbHealthchecks.GetServerHealthchecks(System.String)">
+            <summary>
+            Retreive a list of healthcheck URLs for all components on a specific
+            server
+            </summary>
+            <param name="server">The server to check</param>
+            <returns>A list of healthchek URLs for the given server</returns>
+        </member>
+        <member name="M:ServerTestFramework.Database.NpdbHealthchecks.GetServerHealthchecks(System.String,System.String)">
+            <summary>
+            Retreive a list of healthcheck URLs for all components on a specific
+            server
+            </summary>
+            <param name="server">The server to check</param>
+            <param name="component">The component to check</param>
+            <returns>A list of healthchek URLs for the given server/component</returns>
+        </member>
+        <member name="T:ServerTestFramework.Database.StaticNpdb">
+            <summary> This is a wrapper for the Npdb class, with static methods that can be directly called to get results. </summary>
+        </member>
+    </members>
+</doc>

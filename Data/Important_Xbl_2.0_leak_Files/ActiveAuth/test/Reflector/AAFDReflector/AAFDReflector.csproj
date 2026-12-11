@@ -1,0 +1,102 @@
+<Project ToolsVersion="3.5" InitialTargets="XOnlineFirst" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.settings" />
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>AAFDReflector</AssemblyName>
+    <ProjectGuid>{460A5431-BECC-4D58-870D-5B0294AB7458}</ProjectGuid>
+    <BinPlacefileLinked>placefile</BinPlacefileLinked>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <DefineConstants>$(DefineConstants);MIDDLE_TIER_AAINFO</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <!--Source C# files-->
+    <Compile Include="..\AssemblyInfo.cs" />
+    <Compile Include="..\GatewayRequest.cs" />
+    <Compile Include="..\..\common\Reflector.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--Binplace the generated assemblies-->
+    <BinplaceLinked Include="$(IntermediateOutputPath)$(AssemblyName).dll" />
+    <!--Source Misc files-->
+    <BinplaceLinked Include="web.config" />
+    <BinplaceLinked Include="global.asax" />
+    <!--Misc files for XLMISC_WEBSTORE-->
+    <BinplaceLinked Include="$(XOnlineExtPath)\webstore\$(WebstoreReference)\wstclient.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Default References -->
+    <Reference Include="Accessibility">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Configuration.Install">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Data">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Design">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.DirectoryServices">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.EnterpriseServices">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.IdentityModel">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Management">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Messaging">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Runtime.Remoting">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization.Formatters.Soap">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Security">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.ServiceModel">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.ServiceProcess">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Web">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Web.Services">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Windows.Forms">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.XML">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+  </ItemGroup>
+  <PropertyGroup>
+    <XLREF_XBLCONFIG>true</XLREF_XBLCONFIG>
+    <XLUSE_XMGMT>true</XLUSE_XMGMT>
+    <XLUSE_SERVICE>true</XLUSE_SERVICE>
+    <XLUSE_UTILITIES>true</XLUSE_UTILITIES>
+    <XLUSE_INSTALLER>true</XLUSE_INSTALLER>
+    <XLUSE_DIAGNOSTICS>true</XLUSE_DIAGNOSTICS>
+    <XLUSE_FEAPP>true</XLUSE_FEAPP>
+    <XLUSE_PROTOCOL>true</XLUSE_PROTOCOL>
+    <XLUSE_WEBSTORE>true</XLUSE_WEBSTORE>
+    <XLUSE_AAINFO_MIDDLE_TIER>true</XLUSE_AAINFO_MIDDLE_TIER>
+  </PropertyGroup>
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.CSharp.targets" />
+</Project>

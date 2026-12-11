@@ -1,0 +1,5 @@
+<appSettings>
+  <add key="AuthSGInstance" value="asyncservices" />
+  <add key="EnableRequestPipelining" value="false" />
+  <add key="MaxConcurrentConnections" value="50000" />
+</appSettings>

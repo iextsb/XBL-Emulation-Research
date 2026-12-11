@@ -1,0 +1,13 @@
+TEST_CODE=1
+
+TARGETNAME          = NetworkAuthorization
+TARGETTYPE          = NOTARGET
+MSBUILDPROJECTFILE  = NetworkAuthorization.csproj
+SOURCES             =
+NTTARGETFILES       =
+
+PRECOMPILED_OPTION=1
+
+BUILD_PASS1_CONSUMES=\
+    XblConfig \
+    XblCore \

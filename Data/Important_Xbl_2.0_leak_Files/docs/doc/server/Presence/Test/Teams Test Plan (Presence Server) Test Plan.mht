@@ -1,0 +1,4224 @@
+From: <Saved by Microsoft Internet Explorer 5>
+Subject: Teams Test Plan (Presence Server) Test Plan
+Date: Wed, 23 Mar 2005 18:20:12 -0800
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----=_NextPart_000_000A_01C52FD4.F44BFCC0"
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180
+
+This is a multi-part message in MIME format.
+
+------=_NextPart_000_000A_01C52FD4.F44BFCC0
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Location: http://jacobr1/docgen/teamstest.html
+
+=EF=BB=BF<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML xmlns:msxsl =3D "urn:schemas-microsoft-com:xslt" xmlns:docgen =3D=20
+"http://xbox_stf_doc_gen"><HEAD><TITLE>Teams Test Plan (Presence Server) =
+Test Plan</TITLE>
+<META http-equiv=3DContent-Type content=3D"text/html; =
+charset=3Dutf-8"><LINK=20
+href=3D"http://jacobr1/docgen/default.css" type=3Dtext/css =
+rel=3Dstylesheet>
+<META content=3D"MSHTML 6.00.2900.2604" name=3DGENERATOR></HEAD>
+<BODY class=3Dtest_plan>
+<DIV class=3Dtest_plan_top_box>
+<DIV class=3Dtest_plan_title>Teams Test Plan (Presence Server)</DIV>
+<DIV class=3Dtest_plan_copyright>Microsoft Confidential. Unpublished =
+work. (c)=20
+2004 Microsoft Corporation. All rights reserved. </DIV>
+<DIV class=3Dtest_plan_sub_heading>Test</DIV>
+<DIV class=3Dtest_plan_owner>Jacob Repp</DIV>
+<DIV class=3Dtest_plan_sub_heading>Development</DIV>
+<DIV class=3Dtest_plan_owner>Matt Childerston</DIV>
+<DIV class=3Dtest_plan_owner>Peter Hansen</DIV>
+<DIV class=3Dtest_plan_sub_heading>Program Management</DIV>
+<DIV class=3Dtest_plan_owner>James Jen</DIV>
+<DIV class=3Dtest_plan_sub_heading>Test Plan Status: Draft</DIV></DIV>
+<DIV class=3Dtest_plan_heading>2. Summary</DIV>
+<DIV class=3Dtest_plan_description><DESCRIPTION>
+<P>Teams functional tests cover all of the 'PMSG_TEAM' messages that are =
+exposed=20
+on the presence front door. These are as follows: </P>
+<P>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>TeamListTeams </TD>
+    <TD>List all teams for user in a given title</TD></TR>
+  <TR>
+    <TD>TeamListMembers </TD>
+    <TD>List all members for a team</TD></TR>
+  <TR>
+    <TD>TeamCreate </TD>
+    <TD>Create a new team for a specific title</TD></TR>
+  <TR>
+    <TD>TeamDelete </TD>
+    <TD>Delete a specific team</TD></TR>
+  <TR>
+    <TD>TeamRemove </TD>
+    <TD>Remove a member from a team</TD></TR>
+  <TR>
+    <TD>TeamManageTeam </TD>
+    <TD>Change some mutable properties of a team</TD></TR>
+  <TR>
+    <TD>TeamManageMember </TD>
+    <TD>Change some mutable properties of a team member</TD></TR>
+  <TR>
+    <TD>TeamRecruit </TD>
+    <TD>Request a user be recruited to a team</TD></TR>
+  <TR>
+    <TD>TeamJoin </TD>
+    <TD>Acknoledge an outstanding team recruit</TD></TR>
+  <TR>
+    <TD>TeamGetTicket </TD>
+    <TD>Get a blob of data with per user member data for integration=20
+  sanity</TD></TR>
+  <TR>
+    <TD>TeamCreateXe </TD>
+    <TD>(Deprecated) Create a cross-title team</TD></TR>
+  <TR>
+    <TD>TeamManageXe </TD>
+    <TD>(Deprecated) Change some mutable cross-title team =
+properties</TD></TR>
+  <TR>
+    <TD>TeamListUserTeams </TD>
+    <TD>List all teams and outstanding team recruits for a=20
+user</TD></TR></TBODY></TABLE></P></DESCRIPTION></DIV>
+<DIV class=3Dtest_plan_heading>3. Goals</DIV>
+<DIV class=3Dtest_plan_goal>Functional positive and negative test cases =
+covering=20
+V2 and V3 teams features.</DIV>
+<DIV class=3Dtest_plan_goal>Test code validation of Profile-UODB=20
+partitioning.</DIV>
+<DIV class=3Dtest_plan_goal>Test code validation of Profile-UODB table =
+data.</DIV>
+<DIV class=3Dtest_plan_heading>4. Non-Goals</DIV>
+<DIV class=3Dtest_plan_non_goal>Test of container environment (.NET, =
+ASP.NET, IIS,=20
+Windows).</DIV>
+<DIV class=3Dtest_plan_non_goal>Test of NT service =
+startup/shutdown</DIV>
+<DIV class=3Dtest_plan_non_goal>Test of internal INH only messages that =
+are not=20
+exposed on the front-door</DIV>
+<DIV class=3Dtest_plan_heading>5. Table of Contents</DIV>
+<TABLE class=3Dtest_plan_toc>
+  <TBODY>
+  <TR class=3Dtest_plan_toc_heading>
+    <TD class=3Dtest_plan_toc_heading_index>6.</TD>
+    <TD class=3Dtest_plan_toc_heading_name><A=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6">Test =
+Cases</A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.1</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.1">Functional Tests =
+for=20
+      TeamCreate (74 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.1">Simple</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.2">MaxTeams_AllCreated</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.3">MaxTeams_AllButLastJo=
+ined</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.4">MaxTeams_AllButLastRe=
+cruits</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.5">MaxTeams_AllButLastMi=
+xed</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.6">MaxTeams_IsPerTitle</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.7">MaxMembers_Min</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.8">MaxMembers_Max</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.9">Name_Min</A></TD></TR=
+>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.10">Name_Max</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.11</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.11">Name_JustDeleted_Sel=
+f</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.12</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.12">Name_JustDeleted_Oth=
+erUser</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.13</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.13">Name_JustChanged_Sel=
+f</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.14</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.14">Name_JustChanged_Oth=
+erUser</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.15</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.15">Name_UsedByOtherTitl=
+e</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.16</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.16">Desc_None</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.17</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.17">Desc_Max</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.18</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.18">Motto_None</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.19</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.19">Motto_Max</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.20</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.20">Url_None</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.21</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.21">Url_Max</A></TD></TR=
+>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.22</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.22">Data_None</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.23</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.23">Data_Max</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.24</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.24">CreatorData_None</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.25</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.25">CreatorData_Max</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.26</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.26">CreatorPermisionsChe=
+ck</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.27</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.27">AltTitle</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.28</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.28">User_AllSpi</A></TD>=
+</TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.29</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.29">NoSpiOKOnDCPort</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.30</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.30">OfflineUserOKOnDCPor=
+t</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.31</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.31">XDelayCheck</A></TD>=
+</TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.32</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.32">Url_Notification</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.33</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.33">Url_Presence</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.34</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.34">Url_Messaging</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.35</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.35">UserAgent_WrongVersi=
+on</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.36</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.36">NoSpiData</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.37</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.37">User_DoesNotExist</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.38</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.38">User_DoesNotExist_DC=
+Port</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.39</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.39">User_NotAlive</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.40</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.40">User_Zero</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.41</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.41">User_Zero_DCPort</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.42</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.42">User_Invalid</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.43</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.43">TitleId_Zero</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.44</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.44">TitleId_Invalid</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.45</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.45">TooManyTeams_AllCrea=
+ted</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.46</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.46">TooManyTeams_AllJoin=
+ed</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.47</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.47">MaxMembers_Zero</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.48</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.48">MaxMembers_TooLow</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.49</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.49">MaxMembers_TooHigh</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.50</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.50">Name_None</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.51</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.51">Name_InUse_SameUser<=
+/A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.52</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.52">Name_InUse_OtherUser=
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.53</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.53">Name_InUse_Case</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.54</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.54">Name_InUse_Case_ASCI=
+IOnly</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.55</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.55">Name_InUse_Spaces</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.56</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.56">Name_InUse_Spaces_AS=
+CIIOnly</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.57</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.57">Name_Null</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.58</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.58">Name_TooLong</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.59</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.59">Name_NoNullTerm</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.60</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.60">Desc_Null</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.61</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.61">Desc_TooLong</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.62</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.62">Desc_NoNullTerm</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.63</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.63">Motto_Null</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.64</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.64">Motto_TooLong</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.65</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.65">Motto_NoNullTerm</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.66</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.66">Url_Null</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.67</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.67">Url_TooLong</A></TD>=
+</TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.68</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.68">Url_NoNullTerm</A></=
+TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.69</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.69">Data_TooLong</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.70</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.70">Data_CountTooLow</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.71</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.71">Data_CountTooHigh</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.72</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.72">CreatorData_TooLong<=
+/A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.73</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.73">CreatorData_CountToo=
+Low</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.74</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.1.74">CreatorData_CountToo=
+High</A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.2</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.2">Functional Tests =
+for=20
+      TeamCreateXe (3 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.2.1">P_Mainline</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.2.2">N_Diff_User_Validate_=
+Global_Namespace</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.2.3">N_Same_User_Validate_=
+Global_Namespace</A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.3</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.3">Functional Tests =
+for=20
+      TeamDelete (30 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.1">OneMember_Creator</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.2">OneMember_NotCreator<=
+/A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.3">MaxMembers_Joined</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.4">MaxMembers_Recruits</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.5">MaxMembers_Mixed</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.6">AltTitle</A></TD></TR=
+>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.7">User_AllSpi</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.8">NoSpiOKOnDCPort</A></=
+TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.9">OfflineUserOKOnDCPort=
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.10">XDelayCheck</A></TD>=
+</TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.11</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.11">Url_Notification</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.12</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.12">Url_Presence</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.13</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.13">Url_Messaging</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.14</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.14">UserAgent_WrongVersi=
+on</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.15</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.15">NoSpiData</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.16</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.16">User_DoesNotExist</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.17</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.17">User_DoesNotExist_DC=
+Port</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.18</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.18">User_NotAlive</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.19</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.19">User_Zero</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.20</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.20">User_Zero_DCPort</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.21</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.21">User_Invalid</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.22</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.22">User_NoPermision</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.23</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.23">User_NotOnTeam</A></=
+TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.24</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.24">TitleId_Zero</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.25</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.25">TitleId_Invalid</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.26</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.26">TeamId_Zero</A></TD>=
+</TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.27</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.27">TeamId_DoesNotExist<=
+/A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.28</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.28">TeamId_WrongTitle</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.29</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.29">TeamId_WrongTitle_Me=
+mber</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.30</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.3.30">DoubleDelete</A></TD=
+></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.4</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.4">Functional Tests =
+for=20
+      TeamGetTicket (23 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.1">NoTeams</A></TD></TR>=
+
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.2">OneTeam</A></TD></TR>=
+
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.3">SomeTeams</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.4">MaxTeams</A></TD></TR=
+>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.5">SomeRecruits</A></TD>=
+</TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.6">MaxMixedTeams</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.7">TeamInOtherTitle</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.8">ChangeKey</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.9">AltTitle</A></TD></TR=
+>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.10">User_AllSpi</A></TD>=
+</TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.11</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.11">FDPort_Datacenter</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.12</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.12">XDelayCheck</A></TD>=
+</TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.13</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.13">Url_Notification</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.14</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.14">Url_Presence</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.15</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.15">Url_Messaging</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.16</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.16">UserAgent_WrongVersi=
+on</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.17</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.17">NoSpiData</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.18</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.18">User_DoesNotExist</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.19</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.19">User_NotAlive</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.20</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.20">User_Zero</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.21</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.21">User_Invalid</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.22</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.22">TitleId_Zero</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.23</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.4.23">TitleId_Invalid</A><=
+/TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.5</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.5">Integration =
+Tests for Team=20
+      XRLs (1 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.5.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.5.1">XrlScan_InvalidUrl</A=
+></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.6</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.6">Functional Tests =
+for=20
+      TeamJoin (10 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.6.1">Yes_LastOnTeam</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.6.2">Yes_LastTeamForMe</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.6.3">Yes_LastTeam_IsTitleS=
+pecific</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.6.4">No</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.6.5">Never</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.6.6">Url_Notification</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.6.7">Url_Presence</A></TD>=
+</TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.6.8">Url_Messaging</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.6.9">UserAgent_WrongVersio=
+n</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.6.10">NoSpiData</A></TD></=
+TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.7</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.7">Functional Tests =
+for=20
+      TeamListTeams (22 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.1">MaxTeams_Mine_Explici=
+t_Creates</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.2">MaxTeams_Mine_Explici=
+t_Joins</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.3">MaxTeams_Mine_Explici=
+t_Recruits</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.4">MaxTeams_Mine_Explici=
+t_Mixed</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.5">MaxTeams_Mine_Creates=
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.6">MaxTeams_Mine_Joins</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.7">MaxTeams_Mine_Recruit=
+s</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.8">MaxTeams_Mine_Mixed</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.9">MaxTeams_NotMine</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.10">LargestReply</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.11</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.11">OneBad_FirstOfMax</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.12</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.12">OneBad_OfMax</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.13</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.13">OneBad_LastOfMax</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.14</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.14">SomeBad_OfMax</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.15</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.15">SomeBad</A></TD></TR=
+>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.16</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.16">AllBad</A></TD></TR>=
+
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.17</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.17">AllBad_Max</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.18</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.18">Url_Notification</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.19</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.19">Url_Presence</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.20</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.20">Url_Messaging</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.21</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.21">UserAgent_WrongVersi=
+on</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.22</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.7.22">NoSpiData</A></TD></=
+TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.8</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.8">Functional Tests =
+for=20
+      TeamListMembers (5 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.8.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.8.1">Url_Notification</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.8.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.8.2">Url_Presence</A></TD>=
+</TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.8.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.8.3">Url_Messaging</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.8.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.8.4">UserAgent_WrongVersio=
+n</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.8.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.8.5">NoSpiData</A></TD></T=
+R>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.9</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.9">Test Cases for=20
+      TeamListUserTeams (8 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.9.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.9.1">Enumerate one =
+created=20
+      team </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.9.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.9.2">Enumerate one =
+recruited=20
+      team, already joined </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.9.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.9.3">Enumerate one =
+recruited=20
+      team, not joined </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.9.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.9.4">Enumerate one =
+recruited=20
+      team, negative join response </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.9.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.9.5">Enumerate the =
+max number=20
+      of teams that single user can create </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.9.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.9.6">Enumerate the =
+max number=20
+      of teams that single user can join </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.9.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.9.7">Enumerate the =
+max number=20
+      of outstanding recruits for a single user </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.9.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.9.8">Xenon =
+Scenario: Run a=20
+      xenon teams scenario </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.10</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.10">Functional =
+Tests for=20
+      TeamManageTeam (56 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.1">Name_Min</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.2">Name_Max</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.3">Name_JustDeleted_Sel=
+f</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.4">Name_JustDeleted_Oth=
+erUser</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.5">Name_JustChanged_Sel=
+f</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.6">Name_JustChanged_Oth=
+erUser</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.7">Name_UsedByOtherTitl=
+e</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.8">Desc_None</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.9">Desc_Max</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.10">Motto_None</A></TD>=
+</TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.11</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.11">Motto_Max</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.12</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.12">Url_None</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.13</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.13">Url_Max</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.14</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.14">Data_None</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.15</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.15">Data_Max</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.16</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.16">AltTitle</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.17</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.17">User_AllSpi</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.18</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.18">NoSpiOKOnDCPort</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.19</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.19">OfflineUserOKOnDCPo=
+rt</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.20</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.20">XDelayCheck</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.21</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.21">Url_Notification</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.22</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.22">Url_Presence</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.23</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.23">Url_Messaging</A></=
+TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.24</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.24">UserAgent_WrongVers=
+ion</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.25</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.25">NoSpiData</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.26</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.26">User_DoesNotExist</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.27</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.27">User_DoesNotExist_D=
+CPort</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.28</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.28">User_NotAlive</A></=
+TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.29</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.29">User_Zero</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.30</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.30">User_Zero_DCPort</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.31</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.31">User_Invalid</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.32</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.32">User_NoPermision</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.33</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.33">User_NotOnTeam</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.34</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.34">TitleId_Zero</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.35</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.35">TitleId_Max</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.36</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.36">TitleId_Invalid</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.37</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.37">TeamId_Zero</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.38</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.38">TeamId_DoesNotExist=
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.39</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.39">TeamId_WrongTitle</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.40</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.40">TeamId_WrongTitle_M=
+ember</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.41</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.41">Name_None</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.42</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.42">Name_InUse_SameUser=
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.43</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.43">Name_InUse_OtherUse=
+r</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.44</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.44">Name_InUse_Case</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.45</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.45">Name_InUse_Spaces</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.46</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.46">Name_TooLong</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.47</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.47">Name_NoNullTerm</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.48</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.48">Desc_TooLong</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.49</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.49">Desc_NoNullTerm</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.50</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.50">Motto_TooLong</A></=
+TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.51</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.51">Motto_NoNullTerm</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.52</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.52">Url_TooLong</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.53</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.53">Url_NoNullTerm</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.54</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.54">Data_TooLong</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.55</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.55">Data_CountTooLow</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.56</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.10.56">Data_CountTooHigh</=
+A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.11</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.11">Functional =
+Tests for=20
+      TeamManageMember (45 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.1">SetAllPriv_Self</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.2">SetAllPriv</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.3">ClearAllPriv_Self</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.4">ClearAllPriv</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.5">ChangeLivePriv_Self<=
+/A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.6">ChangeLivePriv</A></=
+TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.7">ChangeTitlePriv_Self=
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.8">ChangeTitlePriv</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.9">Data_None</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.10">Data_Max</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.11</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.11">AltTitle</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.12</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.12">User_AllSpi</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.13</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.13">NoSpiOKOnDCPort</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.14</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.14">OfflineUserOKOnDCPo=
+rt</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.15</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.15">XDelayCheck</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.16</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.16">Url_Notification</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.17</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.17">Url_Presence</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.18</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.18">Url_Messaging</A></=
+TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.19</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.19">UserAgent_WrongVers=
+ion</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.20</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.20">NoSpiData</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.21</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.21">User_DoesNotExist</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.22</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.22">User_DoesNotExist_D=
+CPort</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.23</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.23">User_NotAlive</A></=
+TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.24</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.24">User_Zero</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.25</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.25">User_Zero_DCPort</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.26</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.26">User_Invalid</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.27</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.27">User_NoPermision</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.28</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.28">User_NotOnTeam</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.29</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.29">TitleId_Zero</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.30</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.30">TitleId_Invalid</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.31</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.31">Data_TooLong</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.32</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.32">Data_CountTooLow</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.33</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.33">Data_CountTooHigh</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.34</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.34">TeamId_Zero</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.35</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.35">TeamId_DoesNotExist=
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.36</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.36">TeamId_WrongTitle</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.37</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.37">TeamId_WrongTitle_M=
+ember</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.38</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.38">TeamId_WrongTitle_U=
+serAndMember</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.39</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.39">N_ModifyMember_NoLo=
+ngerOnTeam</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.40</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.40">MemberId_Zero</A></=
+TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.41</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.41">MemberId_Invalid</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.42</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.42">MemberId_Last</A></=
+TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.43</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.43">MemberId_Last_Self<=
+/A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.44</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.44">Self_NoPermision</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.45</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.11.45">LastMember_Race</A>=
+</TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.12</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.12">Functional =
+Tests for=20
+      TeamManageTeamXe (58 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.1">P_Mainline</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.2">P_DupName_SameTitle<=
+/A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.3">P_DupName_DiffTitle<=
+/A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.4">P_XboxManage_XenonTe=
+am</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.5">Name_Min</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.6">Name_Max</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.7">Name_JustDeleted_Sel=
+f</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.8">Name_JustDeleted_Oth=
+erUser</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.9">Name_JustChanged_Sel=
+f</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.10">Name_JustChanged_Ot=
+herUser</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.11</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.11">Desc_None</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.12</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.12">Desc_Max</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.13</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.13">Motto_None</A></TD>=
+</TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.14</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.14">Motto_Max</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.15</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.15">Url_None</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.16</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.16">Url_Max</A></TD></T=
+R>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.17</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.17">Data_None</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.18</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.18">Data_Max</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.19</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.19">User_AllSpi</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.20</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.20">NoSpiOKOnDCPort</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.21</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.21">OfflineUserOKOnDCPo=
+rt</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.22</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.22">XDelayCheck</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.23</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.23">Url_Notification</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.24</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.24">Url_Presence</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.25</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.25">Url_Messaging</A></=
+TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.26</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.26">UserAgent_WrongVers=
+ion</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.27</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.27">NoSpiData</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.28</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.28">User_DoesNotExist</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.29</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.29">User_DoesNotExist_D=
+CPort</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.30</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.30">User_NotAlive</A></=
+TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.31</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.31">User_Zero</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.32</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.32">User_Zero_DCPort</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.33</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.33">User_Invalid</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.34</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.34">User_NoPermision</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.35</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.35">User_NotOnTeam</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.36</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.36">TitleId_Zero</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.37</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.37">TitleId_Max</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.38</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.38">TitleId_Invalid</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.39</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.39">TeamId_Zero</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.40</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.40">TeamId_DoesNotExist=
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.41</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.41">TeamId_WrongTitle</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.42</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.42">TeamId_WrongTitle_M=
+ember</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.43</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.43">Name_None</A></TD><=
+/TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.44</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.44">Name_InUse_SameUser=
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.45</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.45">Name_InUse_OtherUse=
+r</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.46</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.46">Name_InUse_Case</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.47</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.47">Name_InUse_Spaces</=
+A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.48</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.48">Name_TooLong</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.49</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.49">Name_NoNullTerm</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.50</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.50">Desc_TooLong</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.51</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.51">Desc_NoNullTerm</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.52</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.52">Motto_TooLong</A></=
+TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.53</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.53">Motto_NoNullTerm</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.54</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.54">Url_TooLong</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.55</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.55">Url_NoNullTerm</A><=
+/TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.56</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.56">Data_TooLong</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.57</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.57">Data_CountTooLow</A=
+></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.58</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.12.58">Data_CountTooHigh</=
+A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.13</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.13">Functional =
+Tests for=20
+      TeamRecruit (11 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.13.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.13.1">OfflineUserOKOnDCPor=
+t</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.13.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.13.2">Url_Notification</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.13.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.13.3">Url_Presence</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.13.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.13.4">Url_Messaging</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.13.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.13.5">UserAgent_WrongVersi=
+on</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.13.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.13.6">NoSpiData</A></TD></=
+TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.13.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.13.7">MemberName_AlreadyRe=
+cruited</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.13.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.13.8">MemberName_AlreadyRe=
+cruited_ByDifferentUsers</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.13.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.13.9">MemberName_AlreadyJo=
+ined</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.13.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.13.10">MemberName_DoesNotE=
+xist</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.13.11</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.13.11">SenderOnNeverList</=
+A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.14</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/teamstest.html#6.14">Functional =
+Tests for=20
+      TeamRemove (5 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.14.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.14.1">Url_Notification</A>=
+</TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.14.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.14.2">Url_Presence</A></TD=
+></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.14.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.14.3">Url_Messaging</A></T=
+D></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.14.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.14.4">UserAgent_WrongVersi=
+on</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.14.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/teamstest.html#6.14.5">NoSpiData</A></TD></=
+TR></TBODY></TABLE>
+<DIV class=3Dtest_plan_heading>Test Cases</DIV>
+<DIV class=3Dtest_plan_heading><A name=3D6>6. Test Cases</A></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.1>6.1 Functional Tests for =
+TeamCreate=20
+(74 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>All positive cases check for success hr, valid team PUID, and =
+reasonable=20
+create time. Also team and creator data are verified using =
+PMSG_TEAM_LIST_TEAMS=20
+and PMSG_TEAM_LIST_MEMBERS. </P>
+<P>All negative cases check for failure hr that makes sense and is =
+consistent,=20
+and zero PUID is returned </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.1><SPAN=20
+class=3Dtest_case_heading_number>6.1.1</SPAN><SPAN=20
+class=3Dtest_case_name>Simple</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.2><SPAN=20
+class=3Dtest_case_heading_number>6.1.2</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams_AllCreated</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.3><SPAN=20
+class=3Dtest_case_heading_number>6.1.3</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams_AllButLastJoined</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.4><SPAN=20
+class=3Dtest_case_heading_number>6.1.4</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams_AllButLastRecruits</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.5><SPAN=20
+class=3Dtest_case_heading_number>6.1.5</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams_AllButLastMixed</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.6><SPAN=20
+class=3Dtest_case_heading_number>6.1.6</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams_IsPerTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.7><SPAN=20
+class=3Dtest_case_heading_number>6.1.7</SPAN><SPAN=20
+class=3Dtest_case_name>MaxMembers_Min</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.8><SPAN=20
+class=3Dtest_case_heading_number>6.1.8</SPAN><SPAN=20
+class=3Dtest_case_name>MaxMembers_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.9><SPAN=20
+class=3Dtest_case_heading_number>6.1.9</SPAN><SPAN=20
+class=3Dtest_case_name>Name_Min</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.10><SPAN=20
+class=3Dtest_case_heading_number>6.1.10</SPAN><SPAN=20
+class=3Dtest_case_name>Name_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.11><SPAN=20
+class=3Dtest_case_heading_number>6.1.11</SPAN><SPAN=20
+class=3Dtest_case_name>Name_JustDeleted_Self</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.12><SPAN=20
+class=3Dtest_case_heading_number>6.1.12</SPAN><SPAN=20
+class=3Dtest_case_name>Name_JustDeleted_OtherUser</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.13><SPAN=20
+class=3Dtest_case_heading_number>6.1.13</SPAN><SPAN=20
+class=3Dtest_case_name>Name_JustChanged_Self</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.14><SPAN=20
+class=3Dtest_case_heading_number>6.1.14</SPAN><SPAN=20
+class=3Dtest_case_name>Name_JustChanged_OtherUser</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.15><SPAN=20
+class=3Dtest_case_heading_number>6.1.15</SPAN><SPAN=20
+class=3Dtest_case_name>Name_UsedByOtherTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.16><SPAN=20
+class=3Dtest_case_heading_number>6.1.16</SPAN><SPAN=20
+class=3Dtest_case_name>Desc_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.17><SPAN=20
+class=3Dtest_case_heading_number>6.1.17</SPAN><SPAN=20
+class=3Dtest_case_name>Desc_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.18><SPAN=20
+class=3Dtest_case_heading_number>6.1.18</SPAN><SPAN=20
+class=3Dtest_case_name>Motto_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.19><SPAN=20
+class=3Dtest_case_heading_number>6.1.19</SPAN><SPAN=20
+class=3Dtest_case_name>Motto_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.20><SPAN=20
+class=3Dtest_case_heading_number>6.1.20</SPAN><SPAN=20
+class=3Dtest_case_name>Url_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.21><SPAN=20
+class=3Dtest_case_heading_number>6.1.21</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.22><SPAN=20
+class=3Dtest_case_heading_number>6.1.22</SPAN><SPAN=20
+class=3Dtest_case_name>Data_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.23><SPAN=20
+class=3Dtest_case_heading_number>6.1.23</SPAN><SPAN=20
+class=3Dtest_case_name>Data_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.24><SPAN=20
+class=3Dtest_case_heading_number>6.1.24</SPAN><SPAN=20
+class=3Dtest_case_name>CreatorData_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.25><SPAN=20
+class=3Dtest_case_heading_number>6.1.25</SPAN><SPAN=20
+class=3Dtest_case_name>CreatorData_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.26><SPAN=20
+class=3Dtest_case_heading_number>6.1.26</SPAN><SPAN=20
+class=3Dtest_case_name>CreatorPermisionsCheck</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.27><SPAN=20
+class=3Dtest_case_heading_number>6.1.27</SPAN><SPAN=20
+class=3Dtest_case_name>AltTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.28><SPAN=20
+class=3Dtest_case_heading_number>6.1.28</SPAN><SPAN=20
+class=3Dtest_case_name>User_AllSpi</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.29><SPAN=20
+class=3Dtest_case_heading_number>6.1.29</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiOKOnDCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.30><SPAN=20
+class=3Dtest_case_heading_number>6.1.30</SPAN><SPAN=20
+class=3Dtest_case_name>OfflineUserOKOnDCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.31><SPAN=20
+class=3Dtest_case_heading_number>6.1.31</SPAN><SPAN=20
+class=3Dtest_case_name>XDelayCheck</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.32><SPAN=20
+class=3Dtest_case_heading_number>6.1.32</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Notification</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.33><SPAN=20
+class=3Dtest_case_heading_number>6.1.33</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Presence</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.34><SPAN=20
+class=3Dtest_case_heading_number>6.1.34</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Messaging</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.35><SPAN=20
+class=3Dtest_case_heading_number>6.1.35</SPAN><SPAN=20
+class=3Dtest_case_name>UserAgent_WrongVersion</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.36><SPAN=20
+class=3Dtest_case_heading_number>6.1.36</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiData</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.37><SPAN=20
+class=3Dtest_case_heading_number>6.1.37</SPAN><SPAN=20
+class=3Dtest_case_name>User_DoesNotExist</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.38><SPAN=20
+class=3Dtest_case_heading_number>6.1.38</SPAN><SPAN=20
+class=3Dtest_case_name>User_DoesNotExist_DCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.39><SPAN=20
+class=3Dtest_case_heading_number>6.1.39</SPAN><SPAN=20
+class=3Dtest_case_name>User_NotAlive</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.40><SPAN=20
+class=3Dtest_case_heading_number>6.1.40</SPAN><SPAN=20
+class=3Dtest_case_name>User_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.41><SPAN=20
+class=3Dtest_case_heading_number>6.1.41</SPAN><SPAN=20
+class=3Dtest_case_name>User_Zero_DCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.42><SPAN=20
+class=3Dtest_case_heading_number>6.1.42</SPAN><SPAN=20
+class=3Dtest_case_name>User_Invalid</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.43><SPAN=20
+class=3Dtest_case_heading_number>6.1.43</SPAN><SPAN=20
+class=3Dtest_case_name>TitleId_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.44><SPAN=20
+class=3Dtest_case_heading_number>6.1.44</SPAN><SPAN=20
+class=3Dtest_case_name>TitleId_Invalid</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.45><SPAN=20
+class=3Dtest_case_heading_number>6.1.45</SPAN><SPAN=20
+class=3Dtest_case_name>TooManyTeams_AllCreated</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.46><SPAN=20
+class=3Dtest_case_heading_number>6.1.46</SPAN><SPAN=20
+class=3Dtest_case_name>TooManyTeams_AllJoined</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.47><SPAN=20
+class=3Dtest_case_heading_number>6.1.47</SPAN><SPAN=20
+class=3Dtest_case_name>MaxMembers_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.48><SPAN=20
+class=3Dtest_case_heading_number>6.1.48</SPAN><SPAN=20
+class=3Dtest_case_name>MaxMembers_TooLow</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.49><SPAN=20
+class=3Dtest_case_heading_number>6.1.49</SPAN><SPAN=20
+class=3Dtest_case_name>MaxMembers_TooHigh</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.50><SPAN=20
+class=3Dtest_case_heading_number>6.1.50</SPAN><SPAN=20
+class=3Dtest_case_name>Name_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.51><SPAN=20
+class=3Dtest_case_heading_number>6.1.51</SPAN><SPAN=20
+class=3Dtest_case_name>Name_InUse_SameUser</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.52><SPAN=20
+class=3Dtest_case_heading_number>6.1.52</SPAN><SPAN=20
+class=3Dtest_case_name>Name_InUse_OtherUser</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.53><SPAN=20
+class=3Dtest_case_heading_number>6.1.53</SPAN><SPAN=20
+class=3Dtest_case_name>Name_InUse_Case</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.54><SPAN=20
+class=3Dtest_case_heading_number>6.1.54</SPAN><SPAN=20
+class=3Dtest_case_name>Name_InUse_Case_ASCIIOnly</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.55><SPAN=20
+class=3Dtest_case_heading_number>6.1.55</SPAN><SPAN=20
+class=3Dtest_case_name>Name_InUse_Spaces</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.56><SPAN=20
+class=3Dtest_case_heading_number>6.1.56</SPAN><SPAN=20
+class=3Dtest_case_name>Name_InUse_Spaces_ASCIIOnly</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.57><SPAN=20
+class=3Dtest_case_heading_number>6.1.57</SPAN><SPAN=20
+class=3Dtest_case_name>Name_Null</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.58><SPAN=20
+class=3Dtest_case_heading_number>6.1.58</SPAN><SPAN=20
+class=3Dtest_case_name>Name_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.59><SPAN=20
+class=3Dtest_case_heading_number>6.1.59</SPAN><SPAN=20
+class=3Dtest_case_name>Name_NoNullTerm</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.60><SPAN=20
+class=3Dtest_case_heading_number>6.1.60</SPAN><SPAN=20
+class=3Dtest_case_name>Desc_Null</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.61><SPAN=20
+class=3Dtest_case_heading_number>6.1.61</SPAN><SPAN=20
+class=3Dtest_case_name>Desc_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.62><SPAN=20
+class=3Dtest_case_heading_number>6.1.62</SPAN><SPAN=20
+class=3Dtest_case_name>Desc_NoNullTerm</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.63><SPAN=20
+class=3Dtest_case_heading_number>6.1.63</SPAN><SPAN=20
+class=3Dtest_case_name>Motto_Null</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.64><SPAN=20
+class=3Dtest_case_heading_number>6.1.64</SPAN><SPAN=20
+class=3Dtest_case_name>Motto_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.65><SPAN=20
+class=3Dtest_case_heading_number>6.1.65</SPAN><SPAN=20
+class=3Dtest_case_name>Motto_NoNullTerm</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.66><SPAN=20
+class=3Dtest_case_heading_number>6.1.66</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Null</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.67><SPAN=20
+class=3Dtest_case_heading_number>6.1.67</SPAN><SPAN=20
+class=3Dtest_case_name>Url_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.68><SPAN=20
+class=3Dtest_case_heading_number>6.1.68</SPAN><SPAN=20
+class=3Dtest_case_name>Url_NoNullTerm</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.69><SPAN=20
+class=3Dtest_case_heading_number>6.1.69</SPAN><SPAN=20
+class=3Dtest_case_name>Data_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.70><SPAN=20
+class=3Dtest_case_heading_number>6.1.70</SPAN><SPAN=20
+class=3Dtest_case_name>Data_CountTooLow</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.71><SPAN=20
+class=3Dtest_case_heading_number>6.1.71</SPAN><SPAN=20
+class=3Dtest_case_name>Data_CountTooHigh</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.72><SPAN=20
+class=3Dtest_case_heading_number>6.1.72</SPAN><SPAN=20
+class=3Dtest_case_name>CreatorData_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.73><SPAN=20
+class=3Dtest_case_heading_number>6.1.73</SPAN><SPAN=20
+class=3Dtest_case_name>CreatorData_CountTooLow</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.74><SPAN=20
+class=3Dtest_case_heading_number>6.1.74</SPAN><SPAN=20
+class=3Dtest_case_name>CreatorData_CountTooHigh</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.2>6.2 Functional Tests for =
+TeamCreateXe=20
+(3 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.1><SPAN=20
+class=3Dtest_case_heading_number>6.2.1</SPAN><SPAN=20
+class=3Dtest_case_name>P_Mainline</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.2><SPAN=20
+class=3Dtest_case_heading_number>6.2.2</SPAN><SPAN=20
+class=3Dtest_case_name>N_Diff_User_Validate_Global_Namespace</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.3><SPAN=20
+class=3Dtest_case_heading_number>6.2.3</SPAN><SPAN=20
+class=3Dtest_case_name>N_Same_User_Validate_Global_Namespace</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.3>6.3 Functional Tests for =
+TeamDelete=20
+(30 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>All positive cases check for success hr, and team is no longer listed =
+by any=20
+former members using PMSG_TEAM_LIST_TEAMS. </P>
+<P>All positive cases check for failure hr that makes sense and is =
+consistent,=20
+and if applicable team is not deleted </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.1><SPAN=20
+class=3Dtest_case_heading_number>6.3.1</SPAN><SPAN=20
+class=3Dtest_case_name>OneMember_Creator</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.2><SPAN=20
+class=3Dtest_case_heading_number>6.3.2</SPAN><SPAN=20
+class=3Dtest_case_name>OneMember_NotCreator</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.3><SPAN=20
+class=3Dtest_case_heading_number>6.3.3</SPAN><SPAN=20
+class=3Dtest_case_name>MaxMembers_Joined</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.4><SPAN=20
+class=3Dtest_case_heading_number>6.3.4</SPAN><SPAN=20
+class=3Dtest_case_name>MaxMembers_Recruits</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.5><SPAN=20
+class=3Dtest_case_heading_number>6.3.5</SPAN><SPAN=20
+class=3Dtest_case_name>MaxMembers_Mixed</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.6><SPAN=20
+class=3Dtest_case_heading_number>6.3.6</SPAN><SPAN=20
+class=3Dtest_case_name>AltTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.7><SPAN=20
+class=3Dtest_case_heading_number>6.3.7</SPAN><SPAN=20
+class=3Dtest_case_name>User_AllSpi</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.8><SPAN=20
+class=3Dtest_case_heading_number>6.3.8</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiOKOnDCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.9><SPAN=20
+class=3Dtest_case_heading_number>6.3.9</SPAN><SPAN=20
+class=3Dtest_case_name>OfflineUserOKOnDCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.10><SPAN=20
+class=3Dtest_case_heading_number>6.3.10</SPAN><SPAN=20
+class=3Dtest_case_name>XDelayCheck</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.11><SPAN=20
+class=3Dtest_case_heading_number>6.3.11</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Notification</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.12><SPAN=20
+class=3Dtest_case_heading_number>6.3.12</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Presence</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.13><SPAN=20
+class=3Dtest_case_heading_number>6.3.13</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Messaging</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.14><SPAN=20
+class=3Dtest_case_heading_number>6.3.14</SPAN><SPAN=20
+class=3Dtest_case_name>UserAgent_WrongVersion</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.15><SPAN=20
+class=3Dtest_case_heading_number>6.3.15</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiData</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.16><SPAN=20
+class=3Dtest_case_heading_number>6.3.16</SPAN><SPAN=20
+class=3Dtest_case_name>User_DoesNotExist</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.17><SPAN=20
+class=3Dtest_case_heading_number>6.3.17</SPAN><SPAN=20
+class=3Dtest_case_name>User_DoesNotExist_DCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.18><SPAN=20
+class=3Dtest_case_heading_number>6.3.18</SPAN><SPAN=20
+class=3Dtest_case_name>User_NotAlive</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.19><SPAN=20
+class=3Dtest_case_heading_number>6.3.19</SPAN><SPAN=20
+class=3Dtest_case_name>User_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.20><SPAN=20
+class=3Dtest_case_heading_number>6.3.20</SPAN><SPAN=20
+class=3Dtest_case_name>User_Zero_DCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.21><SPAN=20
+class=3Dtest_case_heading_number>6.3.21</SPAN><SPAN=20
+class=3Dtest_case_name>User_Invalid</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.22><SPAN=20
+class=3Dtest_case_heading_number>6.3.22</SPAN><SPAN=20
+class=3Dtest_case_name>User_NoPermision</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.23><SPAN=20
+class=3Dtest_case_heading_number>6.3.23</SPAN><SPAN=20
+class=3Dtest_case_name>User_NotOnTeam</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.24><SPAN=20
+class=3Dtest_case_heading_number>6.3.24</SPAN><SPAN=20
+class=3Dtest_case_name>TitleId_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.25><SPAN=20
+class=3Dtest_case_heading_number>6.3.25</SPAN><SPAN=20
+class=3Dtest_case_name>TitleId_Invalid</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.26><SPAN=20
+class=3Dtest_case_heading_number>6.3.26</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.27><SPAN=20
+class=3Dtest_case_heading_number>6.3.27</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_DoesNotExist</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.28><SPAN=20
+class=3Dtest_case_heading_number>6.3.28</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_WrongTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.29><SPAN=20
+class=3Dtest_case_heading_number>6.3.29</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_WrongTitle_Member</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.30><SPAN=20
+class=3Dtest_case_heading_number>6.3.30</SPAN><SPAN=20
+class=3Dtest_case_name>DoubleDelete</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.4>6.4 Functional Tests for =
+TeamGetTicket=20
+(23 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>All positive cases check for success hr, expected Team IDs and =
+signature.=20
+</P>
+<P>All negative cases check for failure hr that makes sense and is =
+consistent=20
+</P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.1><SPAN=20
+class=3Dtest_case_heading_number>6.4.1</SPAN><SPAN=20
+class=3Dtest_case_name>NoTeams</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.2><SPAN=20
+class=3Dtest_case_heading_number>6.4.2</SPAN><SPAN=20
+class=3Dtest_case_name>OneTeam</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.3><SPAN=20
+class=3Dtest_case_heading_number>6.4.3</SPAN><SPAN=20
+class=3Dtest_case_name>SomeTeams</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.4><SPAN=20
+class=3Dtest_case_heading_number>6.4.4</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.5><SPAN=20
+class=3Dtest_case_heading_number>6.4.5</SPAN><SPAN=20
+class=3Dtest_case_name>SomeRecruits</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.6><SPAN=20
+class=3Dtest_case_heading_number>6.4.6</SPAN><SPAN=20
+class=3Dtest_case_name>MaxMixedTeams</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.7><SPAN=20
+class=3Dtest_case_heading_number>6.4.7</SPAN><SPAN=20
+class=3Dtest_case_name>TeamInOtherTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.8><SPAN=20
+class=3Dtest_case_heading_number>6.4.8</SPAN><SPAN=20
+class=3Dtest_case_name>ChangeKey</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.9><SPAN=20
+class=3Dtest_case_heading_number>6.4.9</SPAN><SPAN=20
+class=3Dtest_case_name>AltTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.10><SPAN=20
+class=3Dtest_case_heading_number>6.4.10</SPAN><SPAN=20
+class=3Dtest_case_name>User_AllSpi</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.11><SPAN=20
+class=3Dtest_case_heading_number>6.4.11</SPAN><SPAN=20
+class=3Dtest_case_name>FDPort_Datacenter</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.12><SPAN=20
+class=3Dtest_case_heading_number>6.4.12</SPAN><SPAN=20
+class=3Dtest_case_name>XDelayCheck</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.13><SPAN=20
+class=3Dtest_case_heading_number>6.4.13</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Notification</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.14><SPAN=20
+class=3Dtest_case_heading_number>6.4.14</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Presence</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.15><SPAN=20
+class=3Dtest_case_heading_number>6.4.15</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Messaging</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.16><SPAN=20
+class=3Dtest_case_heading_number>6.4.16</SPAN><SPAN=20
+class=3Dtest_case_name>UserAgent_WrongVersion</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.17><SPAN=20
+class=3Dtest_case_heading_number>6.4.17</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiData</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.18><SPAN=20
+class=3Dtest_case_heading_number>6.4.18</SPAN><SPAN=20
+class=3Dtest_case_name>User_DoesNotExist</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.19><SPAN=20
+class=3Dtest_case_heading_number>6.4.19</SPAN><SPAN=20
+class=3Dtest_case_name>User_NotAlive</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.20><SPAN=20
+class=3Dtest_case_heading_number>6.4.20</SPAN><SPAN=20
+class=3Dtest_case_name>User_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.21><SPAN=20
+class=3Dtest_case_heading_number>6.4.21</SPAN><SPAN=20
+class=3Dtest_case_name>User_Invalid</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.22><SPAN=20
+class=3Dtest_case_heading_number>6.4.22</SPAN><SPAN=20
+class=3Dtest_case_name>TitleId_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.23><SPAN=20
+class=3Dtest_case_heading_number>6.4.23</SPAN><SPAN=20
+class=3Dtest_case_name>TitleId_Invalid</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.5>6.5 Integration Tests for =
+Team XRLs (1=20
+Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.5.1><SPAN=20
+class=3Dtest_case_heading_number>6.5.1</SPAN><SPAN=20
+class=3Dtest_case_name>XrlScan_InvalidUrl</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.6>6.6 Functional Tests for =
+TeamJoin (10=20
+Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>All positive cases check for success hr, and that member status has =
+changed.=20
+</P>
+<P>All negative cases check for failure hr that makes sense and is =
+consistent,=20
+and zero PUID. Also if applicable, that member list not changed.=20
+</P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.1><SPAN=20
+class=3Dtest_case_heading_number>6.6.1</SPAN><SPAN=20
+class=3Dtest_case_name>Yes_LastOnTeam</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.2><SPAN=20
+class=3Dtest_case_heading_number>6.6.2</SPAN><SPAN=20
+class=3Dtest_case_name>Yes_LastTeamForMe</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.3><SPAN=20
+class=3Dtest_case_heading_number>6.6.3</SPAN><SPAN=20
+class=3Dtest_case_name>Yes_LastTeam_IsTitleSpecific</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.4><SPAN=20
+class=3Dtest_case_heading_number>6.6.4</SPAN><SPAN=20
+class=3Dtest_case_name>No</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.5><SPAN=20
+class=3Dtest_case_heading_number>6.6.5</SPAN><SPAN=20
+class=3Dtest_case_name>Never</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.6><SPAN=20
+class=3Dtest_case_heading_number>6.6.6</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Notification</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.7><SPAN=20
+class=3Dtest_case_heading_number>6.6.7</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Presence</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.8><SPAN=20
+class=3Dtest_case_heading_number>6.6.8</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Messaging</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.9><SPAN=20
+class=3Dtest_case_heading_number>6.6.9</SPAN><SPAN=20
+class=3Dtest_case_name>UserAgent_WrongVersion</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.10><SPAN=20
+class=3Dtest_case_heading_number>6.6.10</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiData</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.7>6.7 Functional Tests for =
+TeamListTeams=20
+(22 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>All positive cases check for success hr and correct number of team =
+info=20
+blocks returned. Because these messages are used extensively elsewhere =
+to=20
+retrieve and verify new or changed data for single teams those =
+situations are=20
+not listed here. Instead positive cases focus on getting info for =
+multiple=20
+teams. All data in all reply blocks are verified against what=E2=80=99s =
+expected. </P>
+<P>All negative cases check for failure hr that makes sense and is =
+consistent,=20
+and zero team info blocks returned. </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.1><SPAN=20
+class=3Dtest_case_heading_number>6.7.1</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams_Mine_Explicit_Creates</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.2><SPAN=20
+class=3Dtest_case_heading_number>6.7.2</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams_Mine_Explicit_Joins</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.3><SPAN=20
+class=3Dtest_case_heading_number>6.7.3</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams_Mine_Explicit_Recruits</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.4><SPAN=20
+class=3Dtest_case_heading_number>6.7.4</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams_Mine_Explicit_Mixed</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.5><SPAN=20
+class=3Dtest_case_heading_number>6.7.5</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams_Mine_Creates</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.6><SPAN=20
+class=3Dtest_case_heading_number>6.7.6</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams_Mine_Joins</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.7><SPAN=20
+class=3Dtest_case_heading_number>6.7.7</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams_Mine_Recruits</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.8><SPAN=20
+class=3Dtest_case_heading_number>6.7.8</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams_Mine_Mixed</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.9><SPAN=20
+class=3Dtest_case_heading_number>6.7.9</SPAN><SPAN=20
+class=3Dtest_case_name>MaxTeams_NotMine</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.10><SPAN=20
+class=3Dtest_case_heading_number>6.7.10</SPAN><SPAN=20
+class=3Dtest_case_name>LargestReply</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.11><SPAN=20
+class=3Dtest_case_heading_number>6.7.11</SPAN><SPAN=20
+class=3Dtest_case_name>OneBad_FirstOfMax</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.12><SPAN=20
+class=3Dtest_case_heading_number>6.7.12</SPAN><SPAN=20
+class=3Dtest_case_name>OneBad_OfMax</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.13><SPAN=20
+class=3Dtest_case_heading_number>6.7.13</SPAN><SPAN=20
+class=3Dtest_case_name>OneBad_LastOfMax</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.14><SPAN=20
+class=3Dtest_case_heading_number>6.7.14</SPAN><SPAN=20
+class=3Dtest_case_name>SomeBad_OfMax</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.15><SPAN=20
+class=3Dtest_case_heading_number>6.7.15</SPAN><SPAN=20
+class=3Dtest_case_name>SomeBad</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.16><SPAN=20
+class=3Dtest_case_heading_number>6.7.16</SPAN><SPAN=20
+class=3Dtest_case_name>AllBad</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.17><SPAN=20
+class=3Dtest_case_heading_number>6.7.17</SPAN><SPAN=20
+class=3Dtest_case_name>AllBad_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.18><SPAN=20
+class=3Dtest_case_heading_number>6.7.18</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Notification</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.19><SPAN=20
+class=3Dtest_case_heading_number>6.7.19</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Presence</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.20><SPAN=20
+class=3Dtest_case_heading_number>6.7.20</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Messaging</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.21><SPAN=20
+class=3Dtest_case_heading_number>6.7.21</SPAN><SPAN=20
+class=3Dtest_case_name>UserAgent_WrongVersion</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.22><SPAN=20
+class=3Dtest_case_heading_number>6.7.22</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiData</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.8>6.8 Functional Tests for=20
+TeamListMembers (5 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>All positive cases check for success hr, correct Team PUID, and =
+correct=20
+number of member info blocks returned. Because these messages are used=20
+extensively elsewhere to retrieve and verify new or changed data for =
+single=20
+members those situations are not listed here. Instead positive cases =
+focus on=20
+getting info for multiple members. All data in all reply blocks are =
+verified=20
+against what=E2=80=99s expected. </P>
+<P>All negative cases check for failure hr that makes sense and is =
+consistent,=20
+correct Team ID, and zero members. </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.8.1><SPAN=20
+class=3Dtest_case_heading_number>6.8.1</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Notification</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.8.2><SPAN=20
+class=3Dtest_case_heading_number>6.8.2</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Presence</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.8.3><SPAN=20
+class=3Dtest_case_heading_number>6.8.3</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Messaging</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.8.4><SPAN=20
+class=3Dtest_case_heading_number>6.8.4</SPAN><SPAN=20
+class=3Dtest_case_name>UserAgent_WrongVersion</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.8.5><SPAN=20
+class=3Dtest_case_heading_number>6.8.5</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiData</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.9>6.9 Test Cases for =
+TeamListUserTeams=20
+(8 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>TeamListUserTeams is a new XRL introduced in Xenon that allows the =
+client to=20
+request a list of all teams that are attached to given a user ID. The =
+returned=20
+returned teams may be in the process of recruiting the user. Returning =
+the=20
+complete list of teams allows title developers to use the teams APIs =
+without=20
+having access to messaging. In Xbox 1 team recruits were accessed =
+through a=20
+title delivered user message. This new model is much cleaner than the =
+old model=20
+yet the old model must still be supported for titles in that use =
+messaging as=20
+thier recruit notification. </P>
+<DIV class=3Dtest_data_label>Request format: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>ULONLONG qwUserID</TD>
+    <TD>Requesting user ID</TD></TR>
+  <TR>
+    <TD>DWORD dwTitleID</TD>
+    <TD>TitleID to request the team list for</TD></TR></TBODY></TABLE>
+<DIV class=3Dtest_data_label>Reply format: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>HRESULT hr</TD>
+    <TD>Result code of the reply</TD></TR>
+  <TR>
+    <TD>DWORD cTeams</TD>
+    <TD>TitleID to request the team list for</TD></TR>
+  <TR>
+    <TD>P_REPLY_USER_TEAM rgsUserTeams[]</TD>
+    <TD>Array of team data for user</TD></TR></TBODY></TABLE>
+<DIV class=3Dtest_data_label>P_REPLY_USER_TEAM item format: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>ULONGLONG qwTeamID</TD>
+    <TD>The unique ID of the team</TD></TR>
+  <TR>
+    <TD>BOOL fMember</TD>
+    <TD>TRUE when the specified user is a member of this team</TD></TR>
+  <TR>
+    <TD>WCHAR wszTeamName[MAX_TEAM_NAME_CHAR]</TD>
+    <TD>16 WCHAR (32 byte) array specifying team =
+name</TD></TR></TBODY></TABLE>
+<P><B>Note</B>: Team names should always be ASCII when created on a =
+Xenon client=20
+but can be UNICODE if created on a Xbox 1 title. </P>
+<DIV class=3Dtest_data_label>Return codes: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>S_OK</TD>
+    <TD>List succeeded</TD></TR>
+  <TR>
+    <TD>E_OUTOFMEMORY</TD>
+    <TD></TD></TR>
+  <TR>
+    <TD>E_INVALIDARG</TD>
+    <TD>TitleID or UserID were 0</TD></TR>
+  <TR>
+    <TD>E_FAIL</TD>
+    <TD>Query failed with XPROFILE_NO_RESULT</TD></TR></TBODY></TABLE>
+<DIV class=3Dtest_data_label>Constants significant to these tests: =
+</DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>XONLINE_MAX_TEAM_COUNT</TD>
+    <TD>8</TD></TR>
+  <TR>
+    <TD>XONLINE_MAX_TEAM_MEMBER_COUNT</TD>
+    <TD>100 (can be overriden by title to be less or equal to =
+100)</TD></TR>
+  <TR>
+    <TD>XONLINE_MAX_TEAM_NAME_SIZE</TD>
+    <TD>16 unicode =
+characters</TD></TR></TBODY></TABLE></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.9.1><SPAN=20
+class=3Dtest_case_heading_number>6.9.1</SPAN><SPAN =
+class=3Dtest_case_name> Enumerate=20
+one created team </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Create a team with =
+a clean=20
+user. List the user teams. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>One result returned
+  <LI>Per field validation of results:
+  <UL>
+    <LI>Team ID valid team ID (0xfefe....)
+    <LI>fMember equals TRUE
+    <LI>wszTeamName equal to value of created team=20
+object</LI></UL></LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.9.2><SPAN=20
+class=3Dtest_case_heading_number>6.9.2</SPAN><SPAN =
+class=3Dtest_case_name> Enumerate=20
+one recruited team, already joined </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Create a team with =
+a clean=20
+user. Recruit one member. Member sends join with bAnswer equal to one. =
+List the=20
+user teams for new member. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>One result returned
+  <LI>Per field validation of results:
+  <UL>
+    <LI>Team ID valid team ID (0xfefe....)
+    <LI>fMember equals TRUE
+    <LI>wszTeamName equal to value of created team=20
+object</LI></UL></LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.9.3><SPAN=20
+class=3Dtest_case_heading_number>6.9.3</SPAN><SPAN =
+class=3Dtest_case_name> Enumerate=20
+one recruited team, not joined </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Create a team with =
+a clean=20
+user. Recruit one member. Recruited member leaves recruit outstanding.=20
+</DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>One result returned
+  <LI>Per field validation of results:
+  <UL>
+    <LI>Team ID valid team ID (0xfefe....)
+    <LI>fMember equals FALSE
+    <LI>wszTeamName equal to created team=20
+object</LI></UL></LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.9.4><SPAN=20
+class=3Dtest_case_heading_number>6.9.4</SPAN><SPAN =
+class=3Dtest_case_name> Enumerate=20
+one recruited team, negative join response </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Create a team with =
+a clean=20
+user. Recruit one member. Recruit answers negative to join request.=20
+</DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>Zero result returned</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.9.5><SPAN=20
+class=3Dtest_case_heading_number>6.9.5</SPAN><SPAN =
+class=3Dtest_case_name> Enumerate=20
+the max number of teams that single user can create </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>List Created: =
+Request the=20
+teams list for a pre-created user with MAX_TEAM_COUNT created teams.=20
+</DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>Per field validation of results:
+  <UL>
+    <LI>Team ID valid team ID (0xfefe....)
+    <LI>fMember equals TRUE
+    <LI>wszTeamName non-zero</LI></UL>
+  <LI>Team count is equal to =
+MAX_TEAM_COUNT</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.9.6><SPAN=20
+class=3Dtest_case_heading_number>6.9.6</SPAN><SPAN =
+class=3Dtest_case_name> Enumerate=20
+the max number of teams that single user can join </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Request the teams =
+list for a=20
+pre-created user with MAX_TEAM_COUNT teams joined. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>Per field validation of results:
+  <UL>
+    <LI>Team ID valid team ID (0xfefe....)
+    <LI>fMember equals TRUE
+    <LI>wszTeamName non-zero</LI></UL>
+  <LI>Team count is equal to =
+MAX_TEAM_COUNT</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.9.7><SPAN=20
+class=3Dtest_case_heading_number>6.9.7</SPAN><SPAN =
+class=3Dtest_case_name> Enumerate=20
+the max number of outstanding recruits for a single user </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Request the teams =
+list for a=20
+pre-created user with MAX_TEAM_COUNT outstanding team recruits.=20
+</DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>Per field validation of results:
+  <UL>
+    <LI>Team ID valid team ID (0xfefe....)
+    <LI>fMember equals FALSE
+    <LI>wszTeamName non-zero</LI></UL>
+  <LI>Team count is equal to =
+MAX_TEAM_COUNT</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.9.8><SPAN=20
+class=3Dtest_case_heading_number>6.9.8</SPAN><SPAN =
+class=3Dtest_case_name> Xenon=20
+Scenario: Run a xenon teams scenario </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<OL>
+  <LI>Create two clean alived users (UserA and UserB).
+  <LI>Create a new team with UserA.
+  <LI>Recruit UserB into UserA's team.
+  <LI>Check team list for UserB for recruitment.
+  <LI>Send JoinResponse.Yes to presence as UserB.
+  <LI>Check team list for UserB for membership in new=20
+team.</LI></OL></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>Per field validation of results (steps 1-3):
+  <UL>
+    <LI>Team ID valid team ID (0xfefe....)
+    <LI>fMember equals FALSE
+    <LI>wszTeamName non-zero
+    <LI>wszTeamName equal to created team data</LI></UL>
+  <LI>Per field validation of results (steps 4-6)
+  <UL>
+    <LI>Team ID valid team ID (0xfefe....)
+    <LI>fMember equals TRUE
+    <LI>wszTeamName non-zero
+    <LI>wszTeamName equal to created team=20
+data</LI></UL></LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.10>6.10 Functional Tests for =
+
+TeamManageTeam (56 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>All positive cases check for success hr. Changes are verified using=20
+PMSG_TEAM_LIST_TEAMS. </P>
+<P>All negative cases check for failure hr that makes sense and is =
+consistent,=20
+and, if applicable, that team not changed. </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.1><SPAN=20
+class=3Dtest_case_heading_number>6.10.1</SPAN><SPAN=20
+class=3Dtest_case_name>Name_Min</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.2><SPAN=20
+class=3Dtest_case_heading_number>6.10.2</SPAN><SPAN=20
+class=3Dtest_case_name>Name_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.3><SPAN=20
+class=3Dtest_case_heading_number>6.10.3</SPAN><SPAN=20
+class=3Dtest_case_name>Name_JustDeleted_Self</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.4><SPAN=20
+class=3Dtest_case_heading_number>6.10.4</SPAN><SPAN=20
+class=3Dtest_case_name>Name_JustDeleted_OtherUser</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.5><SPAN=20
+class=3Dtest_case_heading_number>6.10.5</SPAN><SPAN=20
+class=3Dtest_case_name>Name_JustChanged_Self</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.6><SPAN=20
+class=3Dtest_case_heading_number>6.10.6</SPAN><SPAN=20
+class=3Dtest_case_name>Name_JustChanged_OtherUser</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.7><SPAN=20
+class=3Dtest_case_heading_number>6.10.7</SPAN><SPAN=20
+class=3Dtest_case_name>Name_UsedByOtherTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.8><SPAN=20
+class=3Dtest_case_heading_number>6.10.8</SPAN><SPAN=20
+class=3Dtest_case_name>Desc_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.9><SPAN=20
+class=3Dtest_case_heading_number>6.10.9</SPAN><SPAN=20
+class=3Dtest_case_name>Desc_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.10><SPAN=20
+class=3Dtest_case_heading_number>6.10.10</SPAN><SPAN=20
+class=3Dtest_case_name>Motto_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.11><SPAN=20
+class=3Dtest_case_heading_number>6.10.11</SPAN><SPAN=20
+class=3Dtest_case_name>Motto_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.12><SPAN=20
+class=3Dtest_case_heading_number>6.10.12</SPAN><SPAN=20
+class=3Dtest_case_name>Url_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.13><SPAN=20
+class=3Dtest_case_heading_number>6.10.13</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.14><SPAN=20
+class=3Dtest_case_heading_number>6.10.14</SPAN><SPAN=20
+class=3Dtest_case_name>Data_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.15><SPAN=20
+class=3Dtest_case_heading_number>6.10.15</SPAN><SPAN=20
+class=3Dtest_case_name>Data_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.16><SPAN=20
+class=3Dtest_case_heading_number>6.10.16</SPAN><SPAN=20
+class=3Dtest_case_name>AltTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.17><SPAN=20
+class=3Dtest_case_heading_number>6.10.17</SPAN><SPAN=20
+class=3Dtest_case_name>User_AllSpi</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.18><SPAN=20
+class=3Dtest_case_heading_number>6.10.18</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiOKOnDCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.19><SPAN=20
+class=3Dtest_case_heading_number>6.10.19</SPAN><SPAN=20
+class=3Dtest_case_name>OfflineUserOKOnDCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.20><SPAN=20
+class=3Dtest_case_heading_number>6.10.20</SPAN><SPAN=20
+class=3Dtest_case_name>XDelayCheck</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.21><SPAN=20
+class=3Dtest_case_heading_number>6.10.21</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Notification</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.22><SPAN=20
+class=3Dtest_case_heading_number>6.10.22</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Presence</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.23><SPAN=20
+class=3Dtest_case_heading_number>6.10.23</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Messaging</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.24><SPAN=20
+class=3Dtest_case_heading_number>6.10.24</SPAN><SPAN=20
+class=3Dtest_case_name>UserAgent_WrongVersion</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.25><SPAN=20
+class=3Dtest_case_heading_number>6.10.25</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiData</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.26><SPAN=20
+class=3Dtest_case_heading_number>6.10.26</SPAN><SPAN=20
+class=3Dtest_case_name>User_DoesNotExist</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.27><SPAN=20
+class=3Dtest_case_heading_number>6.10.27</SPAN><SPAN=20
+class=3Dtest_case_name>User_DoesNotExist_DCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.28><SPAN=20
+class=3Dtest_case_heading_number>6.10.28</SPAN><SPAN=20
+class=3Dtest_case_name>User_NotAlive</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.29><SPAN=20
+class=3Dtest_case_heading_number>6.10.29</SPAN><SPAN=20
+class=3Dtest_case_name>User_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.30><SPAN=20
+class=3Dtest_case_heading_number>6.10.30</SPAN><SPAN=20
+class=3Dtest_case_name>User_Zero_DCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.31><SPAN=20
+class=3Dtest_case_heading_number>6.10.31</SPAN><SPAN=20
+class=3Dtest_case_name>User_Invalid</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.32><SPAN=20
+class=3Dtest_case_heading_number>6.10.32</SPAN><SPAN=20
+class=3Dtest_case_name>User_NoPermision</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.33><SPAN=20
+class=3Dtest_case_heading_number>6.10.33</SPAN><SPAN=20
+class=3Dtest_case_name>User_NotOnTeam</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.34><SPAN=20
+class=3Dtest_case_heading_number>6.10.34</SPAN><SPAN=20
+class=3Dtest_case_name>TitleId_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.35><SPAN=20
+class=3Dtest_case_heading_number>6.10.35</SPAN><SPAN=20
+class=3Dtest_case_name>TitleId_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.36><SPAN=20
+class=3Dtest_case_heading_number>6.10.36</SPAN><SPAN=20
+class=3Dtest_case_name>TitleId_Invalid</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.37><SPAN=20
+class=3Dtest_case_heading_number>6.10.37</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.38><SPAN=20
+class=3Dtest_case_heading_number>6.10.38</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_DoesNotExist</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.39><SPAN=20
+class=3Dtest_case_heading_number>6.10.39</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_WrongTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.40><SPAN=20
+class=3Dtest_case_heading_number>6.10.40</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_WrongTitle_Member</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.41><SPAN=20
+class=3Dtest_case_heading_number>6.10.41</SPAN><SPAN=20
+class=3Dtest_case_name>Name_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.42><SPAN=20
+class=3Dtest_case_heading_number>6.10.42</SPAN><SPAN=20
+class=3Dtest_case_name>Name_InUse_SameUser</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.43><SPAN=20
+class=3Dtest_case_heading_number>6.10.43</SPAN><SPAN=20
+class=3Dtest_case_name>Name_InUse_OtherUser</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.44><SPAN=20
+class=3Dtest_case_heading_number>6.10.44</SPAN><SPAN=20
+class=3Dtest_case_name>Name_InUse_Case</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.45><SPAN=20
+class=3Dtest_case_heading_number>6.10.45</SPAN><SPAN=20
+class=3Dtest_case_name>Name_InUse_Spaces</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.46><SPAN=20
+class=3Dtest_case_heading_number>6.10.46</SPAN><SPAN=20
+class=3Dtest_case_name>Name_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.47><SPAN=20
+class=3Dtest_case_heading_number>6.10.47</SPAN><SPAN=20
+class=3Dtest_case_name>Name_NoNullTerm</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.48><SPAN=20
+class=3Dtest_case_heading_number>6.10.48</SPAN><SPAN=20
+class=3Dtest_case_name>Desc_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.49><SPAN=20
+class=3Dtest_case_heading_number>6.10.49</SPAN><SPAN=20
+class=3Dtest_case_name>Desc_NoNullTerm</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.50><SPAN=20
+class=3Dtest_case_heading_number>6.10.50</SPAN><SPAN=20
+class=3Dtest_case_name>Motto_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.51><SPAN=20
+class=3Dtest_case_heading_number>6.10.51</SPAN><SPAN=20
+class=3Dtest_case_name>Motto_NoNullTerm</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.52><SPAN=20
+class=3Dtest_case_heading_number>6.10.52</SPAN><SPAN=20
+class=3Dtest_case_name>Url_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.53><SPAN=20
+class=3Dtest_case_heading_number>6.10.53</SPAN><SPAN=20
+class=3Dtest_case_name>Url_NoNullTerm</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.54><SPAN=20
+class=3Dtest_case_heading_number>6.10.54</SPAN><SPAN=20
+class=3Dtest_case_name>Data_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.55><SPAN=20
+class=3Dtest_case_heading_number>6.10.55</SPAN><SPAN=20
+class=3Dtest_case_name>Data_CountTooLow</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.56><SPAN=20
+class=3Dtest_case_heading_number>6.10.56</SPAN><SPAN=20
+class=3Dtest_case_name>Data_CountTooHigh</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.11>6.11 Functional Tests for =
+
+TeamManageMember (45 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>All positive cases check for success hr. Changes are verified using=20
+PMSG_TEAM_LIST_MEMBERS. </P>
+<P>All negative cases check for failure hr that makes sense and is =
+consistent,=20
+and, if applicable, that member is not changed. </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.1><SPAN=20
+class=3Dtest_case_heading_number>6.11.1</SPAN><SPAN=20
+class=3Dtest_case_name>SetAllPriv_Self</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.2><SPAN=20
+class=3Dtest_case_heading_number>6.11.2</SPAN><SPAN=20
+class=3Dtest_case_name>SetAllPriv</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.3><SPAN=20
+class=3Dtest_case_heading_number>6.11.3</SPAN><SPAN=20
+class=3Dtest_case_name>ClearAllPriv_Self</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.4><SPAN=20
+class=3Dtest_case_heading_number>6.11.4</SPAN><SPAN=20
+class=3Dtest_case_name>ClearAllPriv</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.5><SPAN=20
+class=3Dtest_case_heading_number>6.11.5</SPAN><SPAN=20
+class=3Dtest_case_name>ChangeLivePriv_Self</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.6><SPAN=20
+class=3Dtest_case_heading_number>6.11.6</SPAN><SPAN=20
+class=3Dtest_case_name>ChangeLivePriv</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.7><SPAN=20
+class=3Dtest_case_heading_number>6.11.7</SPAN><SPAN=20
+class=3Dtest_case_name>ChangeTitlePriv_Self</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.8><SPAN=20
+class=3Dtest_case_heading_number>6.11.8</SPAN><SPAN=20
+class=3Dtest_case_name>ChangeTitlePriv</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.9><SPAN=20
+class=3Dtest_case_heading_number>6.11.9</SPAN><SPAN=20
+class=3Dtest_case_name>Data_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.10><SPAN=20
+class=3Dtest_case_heading_number>6.11.10</SPAN><SPAN=20
+class=3Dtest_case_name>Data_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.11><SPAN=20
+class=3Dtest_case_heading_number>6.11.11</SPAN><SPAN=20
+class=3Dtest_case_name>AltTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.12><SPAN=20
+class=3Dtest_case_heading_number>6.11.12</SPAN><SPAN=20
+class=3Dtest_case_name>User_AllSpi</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.13><SPAN=20
+class=3Dtest_case_heading_number>6.11.13</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiOKOnDCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.14><SPAN=20
+class=3Dtest_case_heading_number>6.11.14</SPAN><SPAN=20
+class=3Dtest_case_name>OfflineUserOKOnDCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.15><SPAN=20
+class=3Dtest_case_heading_number>6.11.15</SPAN><SPAN=20
+class=3Dtest_case_name>XDelayCheck</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.16><SPAN=20
+class=3Dtest_case_heading_number>6.11.16</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Notification</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.17><SPAN=20
+class=3Dtest_case_heading_number>6.11.17</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Presence</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.18><SPAN=20
+class=3Dtest_case_heading_number>6.11.18</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Messaging</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.19><SPAN=20
+class=3Dtest_case_heading_number>6.11.19</SPAN><SPAN=20
+class=3Dtest_case_name>UserAgent_WrongVersion</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.20><SPAN=20
+class=3Dtest_case_heading_number>6.11.20</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiData</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.21><SPAN=20
+class=3Dtest_case_heading_number>6.11.21</SPAN><SPAN=20
+class=3Dtest_case_name>User_DoesNotExist</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.22><SPAN=20
+class=3Dtest_case_heading_number>6.11.22</SPAN><SPAN=20
+class=3Dtest_case_name>User_DoesNotExist_DCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.23><SPAN=20
+class=3Dtest_case_heading_number>6.11.23</SPAN><SPAN=20
+class=3Dtest_case_name>User_NotAlive</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.24><SPAN=20
+class=3Dtest_case_heading_number>6.11.24</SPAN><SPAN=20
+class=3Dtest_case_name>User_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.25><SPAN=20
+class=3Dtest_case_heading_number>6.11.25</SPAN><SPAN=20
+class=3Dtest_case_name>User_Zero_DCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.26><SPAN=20
+class=3Dtest_case_heading_number>6.11.26</SPAN><SPAN=20
+class=3Dtest_case_name>User_Invalid</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.27><SPAN=20
+class=3Dtest_case_heading_number>6.11.27</SPAN><SPAN=20
+class=3Dtest_case_name>User_NoPermision</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.28><SPAN=20
+class=3Dtest_case_heading_number>6.11.28</SPAN><SPAN=20
+class=3Dtest_case_name>User_NotOnTeam</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.29><SPAN=20
+class=3Dtest_case_heading_number>6.11.29</SPAN><SPAN=20
+class=3Dtest_case_name>TitleId_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.30><SPAN=20
+class=3Dtest_case_heading_number>6.11.30</SPAN><SPAN=20
+class=3Dtest_case_name>TitleId_Invalid</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.31><SPAN=20
+class=3Dtest_case_heading_number>6.11.31</SPAN><SPAN=20
+class=3Dtest_case_name>Data_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.32><SPAN=20
+class=3Dtest_case_heading_number>6.11.32</SPAN><SPAN=20
+class=3Dtest_case_name>Data_CountTooLow</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.33><SPAN=20
+class=3Dtest_case_heading_number>6.11.33</SPAN><SPAN=20
+class=3Dtest_case_name>Data_CountTooHigh</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.34><SPAN=20
+class=3Dtest_case_heading_number>6.11.34</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.35><SPAN=20
+class=3Dtest_case_heading_number>6.11.35</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_DoesNotExist</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.36><SPAN=20
+class=3Dtest_case_heading_number>6.11.36</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_WrongTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.37><SPAN=20
+class=3Dtest_case_heading_number>6.11.37</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_WrongTitle_Member</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.38><SPAN=20
+class=3Dtest_case_heading_number>6.11.38</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_WrongTitle_UserAndMember</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.39><SPAN=20
+class=3Dtest_case_heading_number>6.11.39</SPAN><SPAN=20
+class=3Dtest_case_name>N_ModifyMember_NoLongerOnTeam</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.40><SPAN=20
+class=3Dtest_case_heading_number>6.11.40</SPAN><SPAN=20
+class=3Dtest_case_name>MemberId_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.41><SPAN=20
+class=3Dtest_case_heading_number>6.11.41</SPAN><SPAN=20
+class=3Dtest_case_name>MemberId_Invalid</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.42><SPAN=20
+class=3Dtest_case_heading_number>6.11.42</SPAN><SPAN=20
+class=3Dtest_case_name>MemberId_Last</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.43><SPAN=20
+class=3Dtest_case_heading_number>6.11.43</SPAN><SPAN=20
+class=3Dtest_case_name>MemberId_Last_Self</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.44><SPAN=20
+class=3Dtest_case_heading_number>6.11.44</SPAN><SPAN=20
+class=3Dtest_case_name>Self_NoPermision</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.45><SPAN=20
+class=3Dtest_case_heading_number>6.11.45</SPAN><SPAN=20
+class=3Dtest_case_name>LastMember_Race</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.12>6.12 Functional Tests for =
+
+TeamManageTeamXe (58 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>All positive cases check for success hr. Changes are verified using=20
+PMSG_TEAM_LIST_TEAMS. </P>
+<P>All negative cases check for failure hr that makes sense and is =
+consistent,=20
+and, if applicable, that team not changed. </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.1><SPAN=20
+class=3Dtest_case_heading_number>6.12.1</SPAN><SPAN=20
+class=3Dtest_case_name>P_Mainline</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.2><SPAN=20
+class=3Dtest_case_heading_number>6.12.2</SPAN><SPAN=20
+class=3Dtest_case_name>P_DupName_SameTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.3><SPAN=20
+class=3Dtest_case_heading_number>6.12.3</SPAN><SPAN=20
+class=3Dtest_case_name>P_DupName_DiffTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.4><SPAN=20
+class=3Dtest_case_heading_number>6.12.4</SPAN><SPAN=20
+class=3Dtest_case_name>P_XboxManage_XenonTeam</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.5><SPAN=20
+class=3Dtest_case_heading_number>6.12.5</SPAN><SPAN=20
+class=3Dtest_case_name>Name_Min</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.6><SPAN=20
+class=3Dtest_case_heading_number>6.12.6</SPAN><SPAN=20
+class=3Dtest_case_name>Name_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.7><SPAN=20
+class=3Dtest_case_heading_number>6.12.7</SPAN><SPAN=20
+class=3Dtest_case_name>Name_JustDeleted_Self</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.8><SPAN=20
+class=3Dtest_case_heading_number>6.12.8</SPAN><SPAN=20
+class=3Dtest_case_name>Name_JustDeleted_OtherUser</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.9><SPAN=20
+class=3Dtest_case_heading_number>6.12.9</SPAN><SPAN=20
+class=3Dtest_case_name>Name_JustChanged_Self</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.10><SPAN=20
+class=3Dtest_case_heading_number>6.12.10</SPAN><SPAN=20
+class=3Dtest_case_name>Name_JustChanged_OtherUser</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.11><SPAN=20
+class=3Dtest_case_heading_number>6.12.11</SPAN><SPAN=20
+class=3Dtest_case_name>Desc_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.12><SPAN=20
+class=3Dtest_case_heading_number>6.12.12</SPAN><SPAN=20
+class=3Dtest_case_name>Desc_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.13><SPAN=20
+class=3Dtest_case_heading_number>6.12.13</SPAN><SPAN=20
+class=3Dtest_case_name>Motto_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.14><SPAN=20
+class=3Dtest_case_heading_number>6.12.14</SPAN><SPAN=20
+class=3Dtest_case_name>Motto_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.15><SPAN=20
+class=3Dtest_case_heading_number>6.12.15</SPAN><SPAN=20
+class=3Dtest_case_name>Url_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.16><SPAN=20
+class=3Dtest_case_heading_number>6.12.16</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.17><SPAN=20
+class=3Dtest_case_heading_number>6.12.17</SPAN><SPAN=20
+class=3Dtest_case_name>Data_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.18><SPAN=20
+class=3Dtest_case_heading_number>6.12.18</SPAN><SPAN=20
+class=3Dtest_case_name>Data_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.19><SPAN=20
+class=3Dtest_case_heading_number>6.12.19</SPAN><SPAN=20
+class=3Dtest_case_name>User_AllSpi</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.20><SPAN=20
+class=3Dtest_case_heading_number>6.12.20</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiOKOnDCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.21><SPAN=20
+class=3Dtest_case_heading_number>6.12.21</SPAN><SPAN=20
+class=3Dtest_case_name>OfflineUserOKOnDCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.22><SPAN=20
+class=3Dtest_case_heading_number>6.12.22</SPAN><SPAN=20
+class=3Dtest_case_name>XDelayCheck</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.23><SPAN=20
+class=3Dtest_case_heading_number>6.12.23</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Notification</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.24><SPAN=20
+class=3Dtest_case_heading_number>6.12.24</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Presence</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.25><SPAN=20
+class=3Dtest_case_heading_number>6.12.25</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Messaging</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.26><SPAN=20
+class=3Dtest_case_heading_number>6.12.26</SPAN><SPAN=20
+class=3Dtest_case_name>UserAgent_WrongVersion</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.27><SPAN=20
+class=3Dtest_case_heading_number>6.12.27</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiData</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.28><SPAN=20
+class=3Dtest_case_heading_number>6.12.28</SPAN><SPAN=20
+class=3Dtest_case_name>User_DoesNotExist</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.29><SPAN=20
+class=3Dtest_case_heading_number>6.12.29</SPAN><SPAN=20
+class=3Dtest_case_name>User_DoesNotExist_DCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.30><SPAN=20
+class=3Dtest_case_heading_number>6.12.30</SPAN><SPAN=20
+class=3Dtest_case_name>User_NotAlive</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.31><SPAN=20
+class=3Dtest_case_heading_number>6.12.31</SPAN><SPAN=20
+class=3Dtest_case_name>User_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.32><SPAN=20
+class=3Dtest_case_heading_number>6.12.32</SPAN><SPAN=20
+class=3Dtest_case_name>User_Zero_DCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.33><SPAN=20
+class=3Dtest_case_heading_number>6.12.33</SPAN><SPAN=20
+class=3Dtest_case_name>User_Invalid</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.34><SPAN=20
+class=3Dtest_case_heading_number>6.12.34</SPAN><SPAN=20
+class=3Dtest_case_name>User_NoPermision</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.35><SPAN=20
+class=3Dtest_case_heading_number>6.12.35</SPAN><SPAN=20
+class=3Dtest_case_name>User_NotOnTeam</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.36><SPAN=20
+class=3Dtest_case_heading_number>6.12.36</SPAN><SPAN=20
+class=3Dtest_case_name>TitleId_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.37><SPAN=20
+class=3Dtest_case_heading_number>6.12.37</SPAN><SPAN=20
+class=3Dtest_case_name>TitleId_Max</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.38><SPAN=20
+class=3Dtest_case_heading_number>6.12.38</SPAN><SPAN=20
+class=3Dtest_case_name>TitleId_Invalid</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.39><SPAN=20
+class=3Dtest_case_heading_number>6.12.39</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_Zero</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.40><SPAN=20
+class=3Dtest_case_heading_number>6.12.40</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_DoesNotExist</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.41><SPAN=20
+class=3Dtest_case_heading_number>6.12.41</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_WrongTitle</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.42><SPAN=20
+class=3Dtest_case_heading_number>6.12.42</SPAN><SPAN=20
+class=3Dtest_case_name>TeamId_WrongTitle_Member</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.43><SPAN=20
+class=3Dtest_case_heading_number>6.12.43</SPAN><SPAN=20
+class=3Dtest_case_name>Name_None</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.44><SPAN=20
+class=3Dtest_case_heading_number>6.12.44</SPAN><SPAN=20
+class=3Dtest_case_name>Name_InUse_SameUser</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.45><SPAN=20
+class=3Dtest_case_heading_number>6.12.45</SPAN><SPAN=20
+class=3Dtest_case_name>Name_InUse_OtherUser</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.46><SPAN=20
+class=3Dtest_case_heading_number>6.12.46</SPAN><SPAN=20
+class=3Dtest_case_name>Name_InUse_Case</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.47><SPAN=20
+class=3Dtest_case_heading_number>6.12.47</SPAN><SPAN=20
+class=3Dtest_case_name>Name_InUse_Spaces</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.48><SPAN=20
+class=3Dtest_case_heading_number>6.12.48</SPAN><SPAN=20
+class=3Dtest_case_name>Name_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.49><SPAN=20
+class=3Dtest_case_heading_number>6.12.49</SPAN><SPAN=20
+class=3Dtest_case_name>Name_NoNullTerm</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.50><SPAN=20
+class=3Dtest_case_heading_number>6.12.50</SPAN><SPAN=20
+class=3Dtest_case_name>Desc_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.51><SPAN=20
+class=3Dtest_case_heading_number>6.12.51</SPAN><SPAN=20
+class=3Dtest_case_name>Desc_NoNullTerm</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.52><SPAN=20
+class=3Dtest_case_heading_number>6.12.52</SPAN><SPAN=20
+class=3Dtest_case_name>Motto_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.53><SPAN=20
+class=3Dtest_case_heading_number>6.12.53</SPAN><SPAN=20
+class=3Dtest_case_name>Motto_NoNullTerm</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.54><SPAN=20
+class=3Dtest_case_heading_number>6.12.54</SPAN><SPAN=20
+class=3Dtest_case_name>Url_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.55><SPAN=20
+class=3Dtest_case_heading_number>6.12.55</SPAN><SPAN=20
+class=3Dtest_case_name>Url_NoNullTerm</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.56><SPAN=20
+class=3Dtest_case_heading_number>6.12.56</SPAN><SPAN=20
+class=3Dtest_case_name>Data_TooLong</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.57><SPAN=20
+class=3Dtest_case_heading_number>6.12.57</SPAN><SPAN=20
+class=3Dtest_case_name>Data_CountTooLow</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.58><SPAN=20
+class=3Dtest_case_heading_number>6.12.58</SPAN><SPAN=20
+class=3Dtest_case_name>Data_CountTooHigh</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.13>6.13 Functional Tests for =
+TeamRecruit=20
+(11 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>All positive cases check for success hr, and that recruit is received =
+with=20
+correct data, and that member is added with correct data. </P>
+<P>All negative cases check for failure hr that makes sense and is =
+consistent,=20
+and no recruit message is sent or member list changed. =
+</P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.13.1><SPAN=20
+class=3Dtest_case_heading_number>6.13.1</SPAN><SPAN=20
+class=3Dtest_case_name>OfflineUserOKOnDCPort</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.13.2><SPAN=20
+class=3Dtest_case_heading_number>6.13.2</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Notification</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.13.3><SPAN=20
+class=3Dtest_case_heading_number>6.13.3</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Presence</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.13.4><SPAN=20
+class=3Dtest_case_heading_number>6.13.4</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Messaging</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.13.5><SPAN=20
+class=3Dtest_case_heading_number>6.13.5</SPAN><SPAN=20
+class=3Dtest_case_name>UserAgent_WrongVersion</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.13.6><SPAN=20
+class=3Dtest_case_heading_number>6.13.6</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiData</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.13.7><SPAN=20
+class=3Dtest_case_heading_number>6.13.7</SPAN><SPAN=20
+class=3Dtest_case_name>MemberName_AlreadyRecruited</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.13.8><SPAN=20
+class=3Dtest_case_heading_number>6.13.8</SPAN><SPAN=20
+class=3Dtest_case_name>MemberName_AlreadyRecruited_ByDifferentUsers</SPAN=
+></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.13.9><SPAN=20
+class=3Dtest_case_heading_number>6.13.9</SPAN><SPAN=20
+class=3Dtest_case_name>MemberName_AlreadyJoined</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.13.10><SPAN=20
+class=3Dtest_case_heading_number>6.13.10</SPAN><SPAN=20
+class=3Dtest_case_name>MemberName_DoesNotExist</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.13.11><SPAN=20
+class=3Dtest_case_heading_number>6.13.11</SPAN><SPAN=20
+class=3Dtest_case_name>SenderOnNeverList</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.14>6.14 Functional Tests for =
+TeamRemove=20
+(5 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>All positive cases check for success hr, and that removed member is =
+no longer=20
+in team. Changes are verified using PMSG_TEAM_LIST_MEMBERS and=20
+PMSG_TEAM_LIST_TEAMS. </P>
+<P>All negative cases check for failure hr that makes sense and is =
+consistent,=20
+and, if applicable, that member list not changed. =
+</P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.14.1><SPAN=20
+class=3Dtest_case_heading_number>6.14.1</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Notification</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.14.2><SPAN=20
+class=3Dtest_case_heading_number>6.14.2</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Presence</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.14.3><SPAN=20
+class=3Dtest_case_heading_number>6.14.3</SPAN><SPAN=20
+class=3Dtest_case_name>Url_Messaging</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.14.4><SPAN=20
+class=3Dtest_case_heading_number>6.14.4</SPAN><SPAN=20
+class=3Dtest_case_name>UserAgent_WrongVersion</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.14.5><SPAN=20
+class=3Dtest_case_heading_number>6.14.5</SPAN><SPAN=20
+class=3Dtest_case_name>NoSpiData</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV></BODY></HTML>
+
+------=_NextPart_000_000A_01C52FD4.F44BFCC0
+Content-Type: text/css;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+Content-Location: http://jacobr1/docgen/default.css
+
+DIV {
+	FONT-SIZE: 10pt; FONT-FAMILY: Trebuchet MS
+}
+TR {
+	FONT-SIZE: 10pt; FONT-FAMILY: Trebuchet MS
+}
+A {
+	COLOR: darkblue
+}
+A:visited {
+	COLOR: darkblue
+}
+DIV.verify_rule_failure {
+=09
+}
+DIV.debug_info {
+=09
+}
+DIV.doc_parse_failure {
+=09
+}
+BODY.test_plan {
+	FONT-SIZE: 10pt; FONT-FAMILY: Trebuchet MS
+}
+DIV.test_plan_title {
+	FONT-SIZE: 14pt; TEXT-ALIGN: center
+}
+DIV.test_plan_owner {
+	PADDING-LEFT: 20px
+}
+TABLE.test_plan_toc {
+=09
+}
+TR.test_plan_toc_heading {
+=09
+}
+TD.test_plan_toc_heading_index {
+	TEXT-ALIGN: right
+}
+TD.test_plan_toc_heading_name {
+	FONT-WEIGHT: bold; FONT-SIZE: 14pt
+}
+DIV.test_plan_heading {
+	FONT-WEIGHT: bold; FONT-SIZE: 18pt; PADDING-TOP: 10px
+}
+DIV.test_plan_sub_heading {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; PADDING-TOP: 5px
+}
+DIV.test_plan_description {
+	PADDING-LEFT: 20px
+}
+DIV.test_plan_goal {
+	PADDING-LEFT: 20px
+}
+DIV.test_plan_non_goal {
+	PADDING-LEFT: 20px
+}
+TR.test_group_toc {
+=09
+}
+TD.test_group_toc_index {
+	TEXT-ALIGN: right
+}
+TD.test_group_toc_name {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt
+}
+A.test_group_toc_link:link A.test_group_toc_link:visited =
+A.test_group_toc_link:active {
+	WHITE-SPACE: pre; TEXT-DECORATION: none
+}
+DIV.test_group_api_box {
+=09
+}
+DIV.test_group_api {
+=09
+}
+DIV.test_group_heading {
+	FONT-WEIGHT: bold; FONT-SIZE: 16pt; TEXT-DECORATION: underline
+}
+DIV.test_group_comments {
+	PADDING-LEFT: 10px
+}
+TR.test_case_toc {
+=09
+}
+TD.test_case_toc_index {
+	TEXT-ALIGN: right
+}
+TD.test_case_toc_description {
+=09
+}
+A.test_case_toc_link:link A.test_case_toc_link:visited =
+A.test_case_toc_link:active {
+	TEXT-DECORATION: none
+}
+SPAN.test_case_heading_number {
+	FONT-WEIGHT: bold; FONT-SIZE: 14pt
+}
+SPAN.test_case_name {
+	PADDING-LEFT: 10px; FONT-WEIGHT: bold; FONT-SIZE: 14pt
+}
+SPAN.test_case_name_disabled {
+=09
+}
+DIV.test_case_box {
+	PADDING-RIGHT: 10px; PADDING-LEFT: 10px; PADDING-BOTTOM: 10px; =
+PADDING-TOP: 10px
+}
+DIV.test_case_content_box {
+	PADDING-RIGHT: 5px; PADDING-LEFT: 5px; PADDING-BOTTOM: 5px; =
+PADDING-TOP: 5px
+}
+DIV.test_case_description_header {
+	PADDING-LEFT: 10px; FONT-WEIGHT: bold; FONT-SIZE: 12pt; FONT-FAMILY: =
+Courier New
+}
+DIV.test_case_description_body {
+	PADDING-LEFT: 20px; FONT-SIZE: 10pt; FONT-FAMILY: Courier New; =
+WHITE-SPACE: pre
+}
+DIV.test_case_verify_header {
+	PADDING-LEFT: 10px; FONT-WEIGHT: bold; FONT-SIZE: 12pt; FONT-FAMILY: =
+Courier New
+}
+DIV.test_case_verify_body {
+	PADDING-LEFT: 20px; FONT-SIZE: 10pt; FONT-FAMILY: Courier New; =
+WHITE-SPACE: pre
+}
+.test_data_label {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; TEXT-DECORATION: underline
+}
+TABLE {
+	BORDER-RIGHT: #eeeeee 1px solid; PADDING-RIGHT: 8px; BORDER-TOP: =
+#eeeeee 1px solid; PADDING-LEFT: 8px; MARGIN-BOTTOM: 6px; =
+PADDING-BOTTOM: 2px; BORDER-LEFT: #eeeeee 1px solid; PADDING-TOP: 2px; =
+BORDER-BOTTOM: #eeeeee 1px solid; BORDER-COLLAPSE: collapse; =
+empty-cells: hide
+}
+TH {
+	BORDER-RIGHT: #eeeeee 1px solid; PADDING-RIGHT: 8px; BORDER-TOP: =
+#eeeeee 1px solid; PADDING-LEFT: 8px; MARGIN-BOTTOM: 6px; =
+PADDING-BOTTOM: 2px; BORDER-LEFT: #eeeeee 1px solid; PADDING-TOP: 2px; =
+BORDER-BOTTOM: #eeeeee 1px solid; BORDER-COLLAPSE: collapse; =
+empty-cells: hide
+}
+TD {
+	BORDER-RIGHT: #eeeeee 1px solid; PADDING-RIGHT: 8px; BORDER-TOP: =
+#eeeeee 1px solid; PADDING-LEFT: 8px; MARGIN-BOTTOM: 6px; =
+PADDING-BOTTOM: 2px; BORDER-LEFT: #eeeeee 1px solid; PADDING-TOP: 2px; =
+BORDER-BOTTOM: #eeeeee 1px solid; BORDER-COLLAPSE: collapse; =
+empty-cells: hide
+}
+P {
+	TEXT-INDENT: 20px
+}
+
+------=_NextPart_000_000A_01C52FD4.F44BFCC0--

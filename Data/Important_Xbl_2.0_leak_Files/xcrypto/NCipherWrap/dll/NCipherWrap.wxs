@@ -1,0 +1,25 @@
+<?xml version='1.0'?>
+<Wix xmlns='http://schemas.microsoft.com/wix/2003/01/wi'>
+
+<?define BuildRoot  = $(env._NTTREE)?>
+    
+<Fragment Id='NCipherWrap'>
+        
+    <DirectoryRef Id='TARGETDIR'>
+      <Directory Id='xcrypto_NCipherWrap' Name='xcrypto'>
+        <Directory Id='xcrypto_NCipherWrap_bin' Name='bin'>
+          <Component Id='NCipherWrap' Guid='26BB1F18-0667-4985-A7E4-2EB724E466A2' DiskId='1' >
+            <File Id='NCipherWrap.dll' Name='dont-use' LongName='NCipherWrap.dll' src='$(var.BuildRoot)\xcrypto\bin\NCipherWrap.dll'/>
+            <File Id='NCipherWrap.pdb' Name='dont-use' LongName='NCipherWrap.pdb' src='$(var.BuildRoot)\xcrypto\bin\NCipherWrap.pdb'/>
+          </Component>
+        </Directory>
+      </Directory>
+    </DirectoryRef>
+
+    <Feature Id='NCipherWrap' Title='NCipherWrap' Level='1'>
+        <ComponentRef Id='NCipherWrap' />
+    </Feature>
+   
+</Fragment>
+
+</Wix>

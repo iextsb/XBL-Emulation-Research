@@ -1,0 +1,5 @@
+j:\xonline_main\private\test\StfTests\lib\STFLiveTools.dll
+j:\xonline_main\private\test\StfTests\lib\stftoolhelp.xml
+J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFLiveTools\obj\i386\ResolveAssemblyReference.cache
+J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFLiveTools\obj\i386\STFLiveTools.dll
+J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFLiveTools\obj\i386\stftoolhelp.xml

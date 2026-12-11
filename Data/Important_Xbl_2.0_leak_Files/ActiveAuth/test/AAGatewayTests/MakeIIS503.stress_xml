@@ -1,0 +1,44 @@
+<StressSettings>
+  <MainSettings>
+    <Scheduler>ServerTestFramework.Runner.StressSchedulerTPS</Scheduler>
+  </MainSettings>
+  <SchedulerSettings>
+    <MaxThreads>100</MaxThreads>
+    <HangTime>120</HangTime>
+    <SineScaling Enabled="0" Magnitude="0.5" Period="86400" Phase="1.570796" />
+    <ReservedThreads>0.05</ReservedThreads>
+    <ScaleTPS>1</ScaleTPS>
+    <RampUpTime>5</RampUpTime>
+  </SchedulerSettings>
+  <Jobs>
+    <Job Name="AAGatewayTests.SharedStressTests.Evil_Headers_2000" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.Reload" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.Varied_URL" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.Request_Timeout" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.Request_XSTSToken" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.Request_XSTSToken_SSL" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.StarveThePorts.1sClientWaitNoCheck" Scale="50" />
+    <Job Name="AAGatewayTests.SharedStressTests.StarveThePorts.DoReceive" Scale="1" />
+    <Job Name="AAGatewayTests.SharedStressTests.StarveThePorts.NoClientWaitNoCheck" Scale="200" />
+    <Job Name="AAGatewayTests.SharedStressTests.Get" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.Get10" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.GetQuery" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.Post" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.PostWith100msDelay" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.SimpleGetBadAddress" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.SimpleLargeData" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.AuthGetNoAuth" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.AuthGetAuthXblUser" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.AuthGetAuthNonUser" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.SSLAuthXblUser" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.SSLAuthSaml" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.RequiresXuidGetXblUser" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.RequiresXuidGetNonUser" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.Throttled" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.SSLGet1" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.SSLGet10" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.SSLLargeData" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.DebugSpew" Scale="0" />
+    <Job Name="AAGatewayTests.SharedStressTests.WatchForCrash" Scale="0" />
+  </Jobs>
+</StressSettings>

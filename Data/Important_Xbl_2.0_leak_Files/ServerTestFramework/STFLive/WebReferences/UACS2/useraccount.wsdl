@@ -1,0 +1,1032 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="urn:schemas-xbox-com:user-account-data" xmlns:s1="urn:schemas-xbox-com:user-account-data/AbstractTypes" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="urn:schemas-xbox-com:user-account-data" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="urn:schemas-xbox-com:user-account-data">
+      <s:element name="AcceptTermsOfService">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userPuid" type="s:unsignedLong" />
+            <s:element minOccurs="0" maxOccurs="1" name="signedOwnerPassportPuid" type="s:base64Binary" />
+            <s:element minOccurs="1" maxOccurs="1" name="serviceType" type="tns:ServiceTypeEnum" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="ServiceTypeEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="XboxLive" />
+          <s:enumeration value="Zune" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="AcceptTermsOfServiceResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="AddCreditCard">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userPuid" type="s:unsignedLong" />
+            <s:element minOccurs="1" maxOccurs="1" name="machinePuid" type="s:unsignedLong" />
+            <s:element minOccurs="0" maxOccurs="1" name="addressStreet1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addressStreet2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addressCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addressDistrict" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addressState" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addressPostalCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="phonePrefix" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="phoneExtension" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="cardType" type="s:unsignedByte" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountHolderName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="cardVerificationNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="expirationDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddCreditCardResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddCreditCardResult" type="tns:AddCreditCardResults" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AddCreditCardResults">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentInstrumentId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetPointsBalance">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userPuid" type="s:unsignedLong" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPointsBalanceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPointsBalanceResult" type="tns:GetPointsBalanceResults" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetPointsBalanceResults">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PointsBalance" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="AboveLowBalance" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="DmpAccountStatus" type="s:unsignedByte" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SignIn">
+        <s:complexType />
+      </s:element>
+      <s:element name="SignInResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SignInResult" type="tns:SignInResults" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="SignInResults">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorInfo" type="tns:ErrorDetails" />
+          <s:element minOccurs="0" maxOccurs="1" name="AccountInfo" type="tns:AccountDetails" />
+          <s:element minOccurs="0" maxOccurs="1" name="SubscriptionInfo" type="tns:SubscriptionDetails" />
+          <s:element minOccurs="0" maxOccurs="1" name="SessionInfo" type="tns:SessionDetails" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ErrorDetails">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="HResult" type="s:unsignedInt" />
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TagChangeRequired" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AcceptedTermsOfService" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AccountSuspended" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="SubscriptionLapsed" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="BillingUnavailable" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="AccountDetails">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="XboxPuid" type="s:unsignedLong" />
+          <s:element minOccurs="1" maxOccurs="1" name="LivePuid" type="s:unsignedLong" />
+          <s:element minOccurs="0" maxOccurs="1" name="Tag" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PostalCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CountryCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ParentallyControlled" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Privileges" type="s:base64Binary" />
+          <s:element minOccurs="1" maxOccurs="1" name="PointsBalance" type="s:unsignedInt" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsLightweight" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SubscriptionDetails">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="XboxOfferId" type="s:unsignedLong" />
+          <s:element minOccurs="0" maxOccurs="1" name="BillingInstanceId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="HasBillingViolation" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="HasPendingCancel" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="MusicNetSku" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="RenewalXboxOfferId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SessionDetails">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="SessionKey" type="s:base64Binary" />
+          <s:element minOccurs="0" maxOccurs="1" name="MusicNetAuthToken" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="GeoCountryCode" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CreateMobileAccount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userPuid" type="s:unsignedLong" />
+            <s:element minOccurs="0" maxOccurs="1" name="ownerPassportTicket" type="s:base64Binary" />
+            <s:element minOccurs="1" maxOccurs="1" name="machinePuid" type="s:unsignedLong" />
+            <s:element minOccurs="0" maxOccurs="1" name="gamertag" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="countryId" type="s:unsignedByte" />
+            <s:element minOccurs="1" maxOccurs="1" name="languageId" type="s:unsignedShort" />
+            <s:element minOccurs="1" maxOccurs="1" name="birthDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateMobileAccountResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="GenerateGamertag">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="seed" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="machinePuid" type="s:unsignedLong" />
+            <s:element minOccurs="1" maxOccurs="1" name="gamertagSuggestionType" type="tns:GamertagSuggestionType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="GamertagSuggestionType">
+        <s:restriction base="s:string">
+          <s:enumeration value="NounAdjectiveSuggestion" />
+          <s:enumeration value="SeedSuggestion" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GenerateGamertagResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GenerateGamertagResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPaymentInstruments">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userPuid" type="s:unsignedLong" />
+            <s:element minOccurs="1" maxOccurs="1" name="machinePuid" type="s:unsignedLong" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPaymentInstrumentsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPaymentInstrumentsResult" type="tns:GetPaymentInstrumentResults" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetPaymentInstrumentResults">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentInstrumentInfos" type="tns:ArrayOfPaymentInstrumentInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfPaymentInstrumentInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="PaymentInstrumentInfo" nillable="true" type="tns:PaymentInstrumentInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PaymentInstrumentInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentInstrumentId" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PaymentInstrumentType" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="AddressInfo" type="tns:AddressInfo" />
+          <s:element minOccurs="0" maxOccurs="1" name="PhoneInfo" type="tns:PhoneInfo" />
+          <s:element minOccurs="0" maxOccurs="1" name="CreditCardInfo" type="tns:CreditCardInfo" />
+          <s:element minOccurs="0" maxOccurs="1" name="DirectDebitInfo" type="tns:DirectDebitInfo" />
+          <s:element minOccurs="0" maxOccurs="1" name="WholesaleInfo" type="tns:WholesaleInfo" />
+          <s:element minOccurs="0" maxOccurs="1" name="PayPalPayinInfo" type="tns:PayPalPayinInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="AddressInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Street1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Street2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="City" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="District" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="State" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PostalCode" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PhoneInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="PhonePrefix" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PhoneNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PhoneExtension" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CreditCardInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="CardType" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="AccountHolderName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AccountNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CcvNumber" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpirationDate" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DirectDebitInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="AccountHolderName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AccountNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BankCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BranchCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CheckDigits" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="WholesaleInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="AccountHolderName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExternalReferenceId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="WholesalePartner" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EncryptedPassword" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PayPalPayinInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="BillingAgreementDetails" type="tns:BillingAgreementDetails" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="BillingAgreementDetails">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="PayerEmail" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BillingAgreementId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FirstName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LastName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MiddleName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PayerBusiness" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PayerCountry" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BillingAgreementDescription" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetSupportedCountries">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceType" type="s:unsignedByte" />
+            <s:element minOccurs="1" maxOccurs="1" name="platformType" type="s:unsignedByte" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSupportedCountriesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSupportedCountriesResult" type="tns:ArrayOfCountryInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfCountryInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CountryInfo" nillable="true" type="tns:CountryInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CountryInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="CountryId" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="CountryCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="User" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="Billing" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="AllowDirectDebit" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AllowPayPal" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="RequireCCAgeVerification" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetUserAuthorization">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="serviceType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="titleId" type="s:unsignedInt" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserAuthorizationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetUserAuthorizationInfo" nillable="true" type="tns:GetUserAuthorizationInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetUserAuthorizationInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorInfo" type="tns:ErrorInfo" />
+          <s:element minOccurs="0" maxOccurs="1" name="AccountInfo" type="tns:AccountInfo" />
+          <s:element minOccurs="0" maxOccurs="1" name="SubscriptionInfo" type="tns:ArrayOfSubscriptionInfo" />
+          <s:element minOccurs="0" maxOccurs="1" name="SessionInfo" type="tns:SessionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ErrorInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="HResult" type="s:unsignedInt" />
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TagChangeRequired" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AcceptedTermsOfService" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AccountSuspended" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="BillingUnavailable" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="AccountInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="XboxPuid" type="s:unsignedLong" />
+          <s:element minOccurs="1" maxOccurs="1" name="LivePuid" type="s:unsignedLong" />
+          <s:element minOccurs="0" maxOccurs="1" name="Tag" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CountryCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PostalCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ParentallyControlled" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Privileges" type="tns:ArrayOfUnsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="Services" type="tns:ArrayOfUnsignedInt" />
+          <s:element minOccurs="1" maxOccurs="1" name="PointsBalance" type="s:unsignedInt" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsLightweight" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="CultureId" type="s:unsignedInt" />
+          <s:element minOccurs="1" maxOccurs="1" name="ParentalControlGroupId" type="s:unsignedInt" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfUnsignedByte">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Privilege" type="s:unsignedByte" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfUnsignedInt">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Service" type="s:unsignedInt" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfSubscriptionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Subscription" nillable="true" type="tns:SubscriptionInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SubscriptionInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="OfferId" type="s:unsignedLong" />
+          <s:element minOccurs="0" maxOccurs="1" name="BillingInstanceId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="HasBillingViolation" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="HasPendingCancel" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="HasLapsed" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="RenewalOfferId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SessionInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="MusicNetAuthToken" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="GeoCountryCode" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="TestConnection">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="inputMessage" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TestConnectionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TestConnectionResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddCreditCardResults" nillable="true" type="tns:AddCreditCardResults" />
+      <s:element name="GetPointsBalanceResults" nillable="true" type="tns:GetPointsBalanceResults" />
+      <s:element name="SignInResults" nillable="true" type="tns:SignInResults" />
+      <s:element name="string" nillable="true" type="s:string" />
+      <s:element name="GetPaymentInstrumentResults" nillable="true" type="tns:GetPaymentInstrumentResults" />
+      <s:element name="ArrayOfCountryInfo" nillable="true" type="tns:ArrayOfCountryInfo" />
+      <s:element name="GetUserAuthorizationInfo" nillable="true" type="tns:GetUserAuthorizationInfo" />
+      <s:element name="ConsoleApplicationsGetByMachinePuid">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="machinePuid" type="s:unsignedLong" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ConsoleApplicationsGetByMachinePuidResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ConsoleApplicationsGetByMachinePuidResult" type="tns:ConsoleApplications" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfConsoleApplicationGroup">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ConsoleApplicationGroup" nillable="true" type="tns:ConsoleApplicationGroup" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ConsoleApplications">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ConsoleId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ApplicationGroups" type="tns:ArrayOfConsoleApplicationGroup" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfConsoleApplicationDetail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ConsoleApplicationDetail" nillable="true" type="tns:ConsoleApplicationDetail" />
+        </s:sequence>
+	  </s:complexType>
+      <s:complexType name="ConsoleApplicationGroup">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SystemOnlineManifestRevision" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SystemManifestRevision" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FlashVersion" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="GroupId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Applications" type="tns:ArrayOfConsoleApplicationDetail" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ConsoleApplicationDetail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="FileName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FriendlyName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AppVersion" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Online" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+    <s:schema targetNamespace="urn:schemas-xbox-com:user-account-data/AbstractTypes">
+      <s:import namespace="http://schemas.xmlsoap.org/soap/encoding/" />
+      <s:complexType name="StringArray">
+        <s:complexContent mixed="false">
+          <s:restriction base="soapenc:Array">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="unbounded" name="String" type="s:string" />
+            </s:sequence>
+          </s:restriction>
+        </s:complexContent>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="AcceptTermsOfServiceSoapIn">
+    <wsdl:part name="parameters" element="tns:AcceptTermsOfService" />
+  </wsdl:message>
+  <wsdl:message name="AcceptTermsOfServiceSoapOut">
+    <wsdl:part name="parameters" element="tns:AcceptTermsOfServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddCreditCardSoapIn">
+    <wsdl:part name="parameters" element="tns:AddCreditCard" />
+  </wsdl:message>
+  <wsdl:message name="AddCreditCardSoapOut">
+    <wsdl:part name="parameters" element="tns:AddCreditCardResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPointsBalanceSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPointsBalance" />
+  </wsdl:message>
+  <wsdl:message name="GetPointsBalanceSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPointsBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="SignInSoapIn">
+    <wsdl:part name="parameters" element="tns:SignIn" />
+  </wsdl:message>
+  <wsdl:message name="SignInSoapOut">
+    <wsdl:part name="parameters" element="tns:SignInResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateMobileAccountSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateMobileAccount" />
+  </wsdl:message>
+  <wsdl:message name="CreateMobileAccountSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateMobileAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="GenerateGamertagSoapIn">
+    <wsdl:part name="parameters" element="tns:GenerateGamertag" />
+  </wsdl:message>
+  <wsdl:message name="GenerateGamertagSoapOut">
+    <wsdl:part name="parameters" element="tns:GenerateGamertagResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPaymentInstrumentsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPaymentInstruments" />
+  </wsdl:message>
+  <wsdl:message name="GetPaymentInstrumentsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPaymentInstrumentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSupportedCountriesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSupportedCountries" />
+  </wsdl:message>
+  <wsdl:message name="GetSupportedCountriesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSupportedCountriesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserAuthorizationSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserAuthorization" />
+  </wsdl:message>
+  <wsdl:message name="GetUserAuthorizationSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserAuthorizationResponse" />
+  </wsdl:message>
+  <wsdl:message name="TestConnectionSoapIn">
+    <wsdl:part name="parameters" element="tns:TestConnection" />
+  </wsdl:message>
+  <wsdl:message name="TestConnectionSoapOut">
+    <wsdl:part name="parameters" element="tns:TestConnectionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsoleApplicationsGetByMachinePuidSoapIn">
+    <wsdl:part name="parameters" element="tns:ConsoleApplicationsGetByMachinePuid" />
+  </wsdl:message>
+  <wsdl:message name="ConsoleApplicationsGetByMachinePuidSoapOut">
+    <wsdl:part name="parameters" element="tns:ConsoleApplicationsGetByMachinePuidResponse" />
+  </wsdl:message>
+  <wsdl:message name="AcceptTermsOfServiceHttpPostIn">
+    <wsdl:part name="userPuid" type="s:string" />
+    <wsdl:part name="signedOwnerPassportPuid" type="s1:StringArray" />
+    <wsdl:part name="serviceType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AcceptTermsOfServiceHttpPostOut" />
+  <wsdl:message name="AddCreditCardHttpPostIn">
+    <wsdl:part name="userPuid" type="s:string" />
+    <wsdl:part name="machinePuid" type="s:string" />
+    <wsdl:part name="addressStreet1" type="s:string" />
+    <wsdl:part name="addressStreet2" type="s:string" />
+    <wsdl:part name="addressCity" type="s:string" />
+    <wsdl:part name="addressDistrict" type="s:string" />
+    <wsdl:part name="addressState" type="s:string" />
+    <wsdl:part name="addressPostalCode" type="s:string" />
+    <wsdl:part name="phonePrefix" type="s:string" />
+    <wsdl:part name="phoneNumber" type="s:string" />
+    <wsdl:part name="phoneExtension" type="s:string" />
+    <wsdl:part name="cardType" type="s:string" />
+    <wsdl:part name="accountHolderName" type="s:string" />
+    <wsdl:part name="accountNumber" type="s:string" />
+    <wsdl:part name="cardVerificationNumber" type="s:string" />
+    <wsdl:part name="expirationDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AddCreditCardHttpPostOut">
+    <wsdl:part name="Body" element="tns:AddCreditCardResults" />
+  </wsdl:message>
+  <wsdl:message name="GetPointsBalanceHttpPostIn">
+    <wsdl:part name="userPuid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetPointsBalanceHttpPostOut">
+    <wsdl:part name="Body" element="tns:GetPointsBalanceResults" />
+  </wsdl:message>
+  <wsdl:message name="SignInHttpPostIn" />
+  <wsdl:message name="SignInHttpPostOut">
+    <wsdl:part name="Body" element="tns:SignInResults" />
+  </wsdl:message>
+  <wsdl:message name="CreateMobileAccountHttpPostIn">
+    <wsdl:part name="userPuid" type="s:string" />
+    <wsdl:part name="ownerPassportTicket" type="s1:StringArray" />
+    <wsdl:part name="machinePuid" type="s:string" />
+    <wsdl:part name="gamertag" type="s:string" />
+    <wsdl:part name="countryId" type="s:string" />
+    <wsdl:part name="languageId" type="s:string" />
+    <wsdl:part name="birthDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CreateMobileAccountHttpPostOut" />
+  <wsdl:message name="GenerateGamertagHttpPostIn">
+    <wsdl:part name="seed" type="s:string" />
+    <wsdl:part name="machinePuid" type="s:string" />
+    <wsdl:part name="gamertagSuggestionType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GenerateGamertagHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="GetPaymentInstrumentsHttpPostIn">
+    <wsdl:part name="userPuid" type="s:string" />
+    <wsdl:part name="machinePuid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetPaymentInstrumentsHttpPostOut">
+    <wsdl:part name="Body" element="tns:GetPaymentInstrumentResults" />
+  </wsdl:message>
+  <wsdl:message name="GetSupportedCountriesHttpPostIn">
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="platformType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetSupportedCountriesHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfCountryInfo" />
+  </wsdl:message>
+  <wsdl:message name="GetUserAuthorizationHttpPostIn">
+    <wsdl:part name="serviceType" type="s:string" />
+    <wsdl:part name="titleId" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetUserAuthorizationHttpPostOut">
+    <wsdl:part name="Body" element="tns:GetUserAuthorizationInfo" />
+  </wsdl:message>
+  <wsdl:message name="TestConnectionHttpPostIn">
+    <wsdl:part name="inputMessage" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="TestConnectionHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ConsoleApplicationsGetByMachinePuidHttpPostIn">
+    <wsdl:part name="parameters" element="tns:ConsoleApplicationsGetByMachinePuid" />
+  </wsdl:message>
+  <wsdl:message name="ConsoleApplicationsGetByMachinePuidHttpPostOut">
+    <wsdl:part name="parameters" element="tns:ConsoleApplicationsGetByMachinePuidResponse" />
+  </wsdl:message>
+  <wsdl:portType name="UserAccountSoap">
+    <wsdl:operation name="AcceptTermsOfService">
+      <wsdl:input message="tns:AcceptTermsOfServiceSoapIn" />
+      <wsdl:output message="tns:AcceptTermsOfServiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddCreditCard">
+      <wsdl:input message="tns:AddCreditCardSoapIn" />
+      <wsdl:output message="tns:AddCreditCardSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPointsBalance">
+      <wsdl:input message="tns:GetPointsBalanceSoapIn" />
+      <wsdl:output message="tns:GetPointsBalanceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SignIn">
+      <wsdl:input message="tns:SignInSoapIn" />
+      <wsdl:output message="tns:SignInSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateMobileAccount">
+      <wsdl:input message="tns:CreateMobileAccountSoapIn" />
+      <wsdl:output message="tns:CreateMobileAccountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GenerateGamertag">
+      <wsdl:input message="tns:GenerateGamertagSoapIn" />
+      <wsdl:output message="tns:GenerateGamertagSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentInstruments">
+      <wsdl:input message="tns:GetPaymentInstrumentsSoapIn" />
+      <wsdl:output message="tns:GetPaymentInstrumentsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSupportedCountries">
+      <wsdl:input message="tns:GetSupportedCountriesSoapIn" />
+      <wsdl:output message="tns:GetSupportedCountriesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAuthorization">
+      <wsdl:input message="tns:GetUserAuthorizationSoapIn" />
+      <wsdl:output message="tns:GetUserAuthorizationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="TestConnection">
+      <wsdl:input message="tns:TestConnectionSoapIn" />
+      <wsdl:output message="tns:TestConnectionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsoleApplicationsGetByMachinePuid">
+      <wsdl:input message="tns:ConsoleApplicationsGetByMachinePuidSoapIn" />
+      <wsdl:output message="tns:ConsoleApplicationsGetByMachinePuidSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="UserAccountHttpPost">
+    <wsdl:operation name="AcceptTermsOfService">
+      <wsdl:input message="tns:AcceptTermsOfServiceHttpPostIn" />
+      <wsdl:output message="tns:AcceptTermsOfServiceHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddCreditCard">
+      <wsdl:input message="tns:AddCreditCardHttpPostIn" />
+      <wsdl:output message="tns:AddCreditCardHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPointsBalance">
+      <wsdl:input message="tns:GetPointsBalanceHttpPostIn" />
+      <wsdl:output message="tns:GetPointsBalanceHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SignIn">
+      <wsdl:input message="tns:SignInHttpPostIn" />
+      <wsdl:output message="tns:SignInHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateMobileAccount">
+      <wsdl:input message="tns:CreateMobileAccountHttpPostIn" />
+      <wsdl:output message="tns:CreateMobileAccountHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GenerateGamertag">
+      <wsdl:input message="tns:GenerateGamertagHttpPostIn" />
+      <wsdl:output message="tns:GenerateGamertagHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentInstruments">
+      <wsdl:input message="tns:GetPaymentInstrumentsHttpPostIn" />
+      <wsdl:output message="tns:GetPaymentInstrumentsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSupportedCountries">
+      <wsdl:input message="tns:GetSupportedCountriesHttpPostIn" />
+      <wsdl:output message="tns:GetSupportedCountriesHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAuthorization">
+      <wsdl:input message="tns:GetUserAuthorizationHttpPostIn" />
+      <wsdl:output message="tns:GetUserAuthorizationHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="TestConnection">
+      <wsdl:input message="tns:TestConnectionHttpPostIn" />
+      <wsdl:output message="tns:TestConnectionHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsoleApplicationsGetByMachinePuid">
+      <wsdl:input message="tns:ConsoleApplicationsGetByMachinePuidHttpPostIn" />
+      <wsdl:output message="tns:ConsoleApplicationsGetByMachinePuidHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="UserAccountSoap" type="tns:UserAccountSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="AcceptTermsOfService">
+      <soap:operation soapAction="urn:schemas-xbox-com:user-account-data/AcceptTermsOfService" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCreditCard">
+      <soap:operation soapAction="urn:schemas-xbox-com:user-account-data/AddCreditCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPointsBalance">
+      <soap:operation soapAction="urn:schemas-xbox-com:user-account-data/GetPointsBalance" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SignIn">
+      <soap:operation soapAction="urn:schemas-xbox-com:user-account-data/SignIn" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateMobileAccount">
+      <soap:operation soapAction="urn:schemas-xbox-com:user-account-data/CreateMobileAccount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenerateGamertag">
+      <soap:operation soapAction="urn:schemas-xbox-com:user-account-data/GenerateGamertag" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentInstruments">
+      <soap:operation soapAction="urn:schemas-xbox-com:user-account-data/GetPaymentInstruments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSupportedCountries">
+      <soap:operation soapAction="urn:schemas-xbox-com:user-account-data/GetSupportedCountries" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAuthorization">
+      <soap:operation soapAction="urn:schemas-xbox-com:user-account-data/GetUserAuthorization" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TestConnection">
+      <soap:operation soapAction="urn:schemas-xbox-com:user-account-data/TestConnection" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsoleApplicationsGetByMachinePuid">
+      <soap:operation soapAction="urn:schemas-xbox-com:user-account-data/ConsoleApplicationsGetByMachinePuid" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="UserAccountSoap12" type="tns:UserAccountSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="AcceptTermsOfService">
+      <soap12:operation soapAction="urn:schemas-xbox-com:user-account-data/AcceptTermsOfService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCreditCard">
+      <soap12:operation soapAction="urn:schemas-xbox-com:user-account-data/AddCreditCard" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPointsBalance">
+      <soap12:operation soapAction="urn:schemas-xbox-com:user-account-data/GetPointsBalance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SignIn">
+      <soap12:operation soapAction="urn:schemas-xbox-com:user-account-data/SignIn" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateMobileAccount">
+      <soap12:operation soapAction="urn:schemas-xbox-com:user-account-data/CreateMobileAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenerateGamertag">
+      <soap12:operation soapAction="urn:schemas-xbox-com:user-account-data/GenerateGamertag" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentInstruments">
+      <soap12:operation soapAction="urn:schemas-xbox-com:user-account-data/GetPaymentInstruments" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSupportedCountries">
+      <soap12:operation soapAction="urn:schemas-xbox-com:user-account-data/GetSupportedCountries" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAuthorization">
+      <soap12:operation soapAction="urn:schemas-xbox-com:user-account-data/GetUserAuthorization" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TestConnection">
+      <soap12:operation soapAction="urn:schemas-xbox-com:user-account-data/TestConnection" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsoleApplicationsGetByMachinePuid">
+      <soap12:operation soapAction="urn:schemas-xbox-com:user-account-data/ConsoleApplicationsGetByMachinePuid" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="UserAccountHttpPost" type="tns:UserAccountHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="AcceptTermsOfService">
+      <http:operation location="/AcceptTermsOfService" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="AddCreditCard">
+      <http:operation location="/AddCreditCard" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPointsBalance">
+      <http:operation location="/GetPointsBalance" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SignIn">
+      <http:operation location="/SignIn" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateMobileAccount">
+      <http:operation location="/CreateMobileAccount" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="GenerateGamertag">
+      <http:operation location="/GenerateGamertag" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentInstruments">
+      <http:operation location="/GetPaymentInstruments" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSupportedCountries">
+      <http:operation location="/GetSupportedCountries" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserAuthorization">
+      <http:operation location="/GetUserAuthorization" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TestConnection">
+      <http:operation location="/TestConnection" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsoleApplicationsGetByMachinePuid">
+      <http:operation location="/ConsoleApplicationsGetByMachinePuid" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="UserAccount">
+    <wsdl:port name="UserAccountSoap" binding="tns:UserAccountSoap">
+      <soap:address location="http://localhost:10050/xuacs/useraccount.asmx" />
+    </wsdl:port>
+    <wsdl:port name="UserAccountSoap12" binding="tns:UserAccountSoap12">
+      <soap12:address location="http://localhost:10050/xuacs/useraccount.asmx" />
+    </wsdl:port>
+    <wsdl:port name="UserAccountHttpPost" binding="tns:UserAccountHttpPost">
+      <http:address location="http://localhost:10050/xuacs/useraccount.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

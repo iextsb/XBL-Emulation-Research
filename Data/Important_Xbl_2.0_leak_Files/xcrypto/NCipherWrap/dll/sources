@@ -1,0 +1,48 @@
+# The value of these variables is read in sources.all, hence they
+# need to be defined bfore including it:
+
+NO_SAFESEH=1
+USE_LIBCMT=1
+
+!include $(INETROOT)\build\paths.all
+!include $(INETROOT)\build\sources.all
+
+TARGETNAME=NCipherWrap
+TARGETPATH=$(_OBJ_DIR)
+TARGETTYPE=DYNLINK
+DLLDEF=NCipherWrap.def
+
+
+INCLUDES= $(INCLUDES); \
+          $(EXTPATH)\nfast\inc; \
+
+XL_WIXOBJ=ncipherwrap.wixobj
+NTTARGETFILE1=ncipherwrap.wixobj
+
+WIX_OUTPUT = ..\..\..\..\msi\wixobj\$(O)
+
+NTTARGETFILE2      = $(TARGETNAME).wxs $(TARGETNAME).wixobj
+
+SOURCES=\
+    NCipherWrap.cpp
+
+C_DEFINES = $(C_DEFINES) -DUSE_VC7_WINDOWS
+
+USER_C_FLAGS=-nologo $(USER_C_FLAGS)
+USE_NATIVE_EH=1
+USE_LIBCMT=1
+USE_STL=1
+NO_NTDLL=1
+
+#LIBC_DEFINES=$(LIBC_DEFINES) /D_DLL=0 
+
+PRECOMPILED_INCLUDE=stdafx.h
+PRECOMPILED_CXX=1
+
+
+XLUSE_CONFIG=1
+XLUSE_CRYPTO=1
+XLUSE_XMGMT=1
+
+NO_PRECOMPILED_OPTION=1
+!include $(INETROOT)\build\sources.last

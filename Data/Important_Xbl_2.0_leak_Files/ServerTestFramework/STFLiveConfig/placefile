@@ -1,0 +1,5 @@
+STFLiveConfig.dll                                 test\StfTests:tools\Aasmanager:test\tools\DBPoster:test\StfTestsTemp
+STFLiveConfig.pdb                                 test\StfTests:tools\Aasmanager:test\tools\DBPoster:test\StfTestsTemp
+stf.xml                                     test\StfTests:test\StfTestsTemp
+
+

@@ -1,0 +1,2033 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>STFLiveTools</name>
+    </assembly>
+    <members>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.CreateUser">
+            <summary>
+            Create a user.  Returns a UODB.Database.UserInfo, defined in UtilityClasses.cs
+            </summary>
+            <returns>A UserInfo, defined in UODB.cs</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.OfferRemove(System.UInt64)">
+            <summary>
+            Removes an offer from the system, reversing LiveOffer
+            </summary>
+            <param name="OfferId">OfferId of the offer to be removed</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.ContentRemove(System.UInt32,System.String,System.Int32)">
+            <summary>
+            Removes Content from a site.  Does not report failure content is missing.
+            </summary>
+            <param name="titleId"></param>
+            <param name="contentId"></param>
+            <param name="site"></param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.ContentVerify(System.UInt32,System.String,System.Int32)">
+            <summary>
+            Checks to see if a content package is uploaded to a site
+            </summary>
+            <param name="titleId"></param>
+            <param name="contentId"></param>
+            <param name="site"></param>
+            <returns>True if package is present</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.ContentGetPath(System.UInt32,System.String,System.Int32)">
+            <summary>
+            Returns the expected path to the package stored in the content download directory
+            </summary>
+            <param name="titleId"></param>
+            <param name="contentId"></param>
+            <param name="site"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.ContentGetDownloadShare(System.Int32)">
+            <summary>
+            Returns a UNC path to the share where content downloads are stored.  These are
+            referred to by site.
+            </summary>
+            <remarks>
+            This code is directly lifted from the LiveContent tool's DownloadServerList.cs
+            </remarks>
+            <param name="siteNum">The ID of the content download site.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.StatsRemove(System.UInt32)">
+            <summary>
+            Removes all leaderboards for the Title
+            </summary>
+            <param name="TitleID">unique TitleID in hex 0xXXXXXXXX</param>
+            <returns>output of the LiveStats tool</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.StatsDeployXbox1Stats(System.UInt32,System.Boolean)">
+            <summary>
+            Deploys Xbox1 Leaderboards
+            </summary>
+            <param name="TitleID">unique TitleID in hex 0xXXXXXXXX</param>
+            <param name="force">determines whether to use /force</param>
+            <returns>output of the LiveStats tool</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.StatsDeployXbox360Stats(System.UInt32,System.Boolean)">
+            <summary>
+            Deploys Xbox 360 Leaderboards
+            </summary>
+            <param name="TitleID">unique TitleID in hex 0xXXXXXXXX</param>
+            <param name="force">determines whether to use /force</param>
+            <returns>output of the LiveStats tool</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.StatsDeployWebOnlyLeaderboard(System.UInt32)">
+            <summary>
+            Deploy Web Only Leaderboards
+            </summary>
+            <param name="TitleID">unique TitleID in hex 0xXXXXXXXX</param>
+            <returns>output of the LiveStats tool</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.StatsMoveLeaderboard(System.UInt32,System.Int32,System.String,System.String)">
+            <summary>
+            Move a single or ALL leaderboards from one server to another
+            </summary>
+            <param name="TitleID">unique TitleID in hex 0xXXXXXXXX</param>
+            <param name="LeaderboardId">unique ID for a leaderboard</param>
+            <param name="SourceServer">name of source server of the leaderboard</param>
+            <param name="DestServer">name of the destination server</param>
+            <returns>output of the LiveStats tool</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.StatsReportConfiguration(System.UInt32)">
+            <summary>
+            Returns the Leaderboard Configuration of a Title
+            </summary>
+            <param name="TitleID">unique TitleID in hex 0xXXXXXXXX</param>
+            <returns>array of strings, each string is a leaderboard information</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.StatsResetLeaderboard(System.UInt32,System.Int32)">
+            <summary>
+            Resets the Leaderboard data for a specific Leaderboard
+            </summary>
+            <param name="TitleID">unique TitleID in hex 0xXXXXXXXX</param>
+            <param name="LeaderboardId">unique ID of the leaderboard</param>
+            <returns>output of the LiveStats tool</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.StatsResetAllLeaderboards(System.UInt32)">
+            <summary>
+            Resets the leaderboard data for all leaderboards of a title
+            </summary>
+            <param name="TitleID">unique TitleID in hex 0xXXXXXXXX</param>
+            <returns>output of the LiveStats tool</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.StatsReloadFrontDoor">
+            <summary>
+            Reloads the stats front door
+            </summary>
+            <returns>output of the LiveStats tool</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.StatsReloadWebStats">
+            <summary>
+            Reloads the stats web front door
+            </summary>
+            <returns>output of the LiveStats tool</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.MatchClearAllDB(System.UInt32)">
+            <summary>
+            Used for clearing out the XMatch Databases for a specific titleID
+            Currently p_match_title_delete in npdb only works for xbox 1 titles, when that is 
+            fixed to also do 360 titles, we can use that instead of duplicating that effort in
+            ClearMatchConfiguration.  
+            </summary>
+            <param name="titleID">The TitleID to have it's Tables and SP's removed from XMatch DB</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.SystemCheckRunSystemCheck(System.String,System.String,System.String,System.String)">
+            <summary>
+            Runs systemcheck against an inputfile and outputs the result (xml) file
+            </summary>
+            <param name="ConfigFile">inputfile with 1 healthcheck url per line</param>
+            <param name="OutputFile">output file with the returns from the health urls</param>
+            <param name="Threads">number of threads to run checks in parallel (must be positive)</param>
+            <param name="Timeout">time before the systemcheck tool gives up</param>
+            <returns>output of the sytemcheck tool</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.SystemCheckRunSystemCheck(System.String,System.String)">
+            <summary>
+            Runs systemcheck against an inputfile and outputs the result (xml) file with default threads and timeout
+            </summary>
+            <param name="ConfigFile">inputfile with 1 healthcheck url per line</param>
+            <param name="OutputFile">output file with the returns from the health urls</param>
+            <returns>output of the sytemcheck tool</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.SystemCheckReloadFrontDoors">
+            <summary>
+            Reloads all frontdoors
+            </summary>
+            <returns>output of the sytemcheck tool</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ToolsTestBase.SystemCheckReloadFrontDoors(System.String)">
+            <summary>
+            Reloads all frontdoors (times out if no response after Timeout)
+            </summary>
+            <param name="Timeout">time before the systemcheck tool gives up</param>
+            <returns>output of the sytemcheck tool</returns>
+        </member>
+        <member name="T:ConfigFileSerializer">
+            <summary>
+            Utility class for serializing and deserializing various configuration files.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.LiveTitleConfig.FromXml(System.String)">
+            <summary>
+            Creates a LiveTitleConfig object from an LTC file
+            </summary>
+            <param name="ltcFile">Path and name of the LTC file to de-serialize.</param>
+            <returns>A LiveTitleConfig object that represents the file.</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.LiveTitleConfig.FromXml(System.IO.TextReader)">
+            <summary>
+            Deserializes LTC XML into a LiveTitleConfig object.
+            </summary>
+            <param name="xml">A TextReader object that holds the LTC XML.</param>
+            <returns>A LiveTitleConfig object that represents the LTC data</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.LiveTitleConfig.ToXml(System.String)">
+            <summary>
+            Serailizes the LiveTitleConfig object to an LTC file
+            </summary>
+            <param name="ltcFile">Path and name of the target LTC file</param>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.ConfigFiles.XboxConfiguration">
+            <summary>
+            Root class for deserializing an Xbox 1 configuration file (.XBOX).
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XboxConfiguration.FromXml(System.String)">
+            <summary>
+            Static method to deserialize an XBOX file into a hierarchy of objects.
+            </summary>
+            <param name="xboxFile">The name of the XBOX file to deserialize.</param>
+            <returns>An XboxConfiguration object that describes the XBOX file.</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XboxConfiguration.FromXml(System.IO.TextReader)">
+            <summary>
+            Static method to deserialize an XBOX XML stream into a hierarchy of objects.
+            </summary>
+            <param name="xboxFile">A TextReader object that contains the raw XML of an XBOX file.</param>
+            <returns>An XboxConfiguration object that describes the XBOX file.</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XboxConfiguration.ToXml(System.String)">
+            <summary>
+            Serializes the object hierarchy out to an XBOX file.
+            </summary>
+            <param name="xboxFile">The name of the XBOX file to create.</param>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.ConfigFiles.XmlOfferFile">
+            <summary>
+            Wrapper for common operations on offer files.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XmlOfferFile.#ctor(System.String,ServerTestFramework.STFTools.ConfigFiles.XmlOfferFile.platform)">
+            <summary>
+            Create a representation of an xml offer file which can be accessed through
+            XPATH calls.
+            </summary>
+            <param name="filename">File to open.</param>
+            <param name="consoleType">Console type for this xml offer file.  Necessary because
+            they use different namespaces.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XmlOfferFile.getContentId">
+            <summary>
+            Returns the contentID of this offer.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XmlOfferFile.MultipleQuery(System.String)">
+            <summary>
+            Returns a nodelist of nodes that match this xpath query.
+            </summary>
+            <param name="xpath">XPATH pointing to nodes to select.</param>
+            <returns>XMLNodeList containing all nodes matched, or null if there are none.</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XmlOfferFile.ArbitraryXpath(System.String)">
+            <summary>
+            Returns the first XmlNode that matches the given XPATH.
+            </summary>
+            <param name="xpath">XPATH pointing to the node to select.</param>
+            <returns>XmlNode of selected node, or null if there is no match.</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XmlOfferFile.RelativeXpath(System.Xml.XmlNode,System.String)">
+            <summary>
+            Takes a node already selected from this offer file, and selects from it again.  Required
+            here because it needs the namespace manager.
+            </summary>
+            <param name="node">Node to select from.</param>
+            <param name="xpath">XPATH to use relative to this node.</param>
+            <returns>New XmlNode, relative from the given one.  Returns null if there is no match.</returns>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.ConfigFiles.XmlOfferMap">
+            <summary>
+            Represents a mapping from an XML Offer file to the database entry it should
+            correspond to.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XmlOfferMap.#ctor(System.String)">
+            <summary>
+            Generate an XmlOfferMap, which will contain a parsed version of the map file.
+            </summary>
+            <param name="filename">Path to the offer map file.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XmlOfferMap.ParseMultipleRowsInfo(System.IO.StreamReader,ServerTestFramework.STFTools.ConfigFiles.TableMapping,System.String)">
+            <summary>
+            Parse the MANYROWS and ONEROW keywords.
+            The MANYROWS keyword at the end of a table definition means that there will be
+            multiple nodes that match the XPATH.  Each matching node corresponds to a separate
+            row in the table.  A ONEROW keyword indicates that each field will be searched once,
+            and matched against only one row in the database.
+            </summary>
+            <param name="offerMapStream">The offer map file</param>
+            <param name="test">The table mapping to create</param>
+            <param name="keyword">An optional keyword</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XmlOfferMap.CreateQueries(ServerTestFramework.STFTools.ConfigFiles.XmlOfferFile)">
+            <summary>
+            Combine the stored data of a map with the offer file to create a SELECT query.  This query should
+            isolate a row in the database, and is expected to return precisely one entry.
+            </summary>
+            <param name="offer">The offer file to which this map will be applied.</param>
+            <returns>An ArrayList of strings, each one SQL query that should return one row.</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XmlOfferMap.AddMultipleQueryStrings(ServerTestFramework.STFTools.ConfigFiles.XmlOfferFile,ServerTestFramework.STFTools.ConfigFiles.TableMapping,System.Collections.ArrayList)">
+            <summary>
+            Given a table described by a MANYROWS keyword, add multiple SQL queries, one for each
+            corresponding tag found in the offer file.  Add each of them to queriesToReturn.
+            </summary>
+            <param name="offer">Offer this map is appliped to.</param>
+            <param name="test">Table being checked.</param>
+            <param name="queriesToReturn">A list of queries that will have strings added.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XmlOfferMap.AddSingleQueryString(ServerTestFramework.STFTools.ConfigFiles.XmlOfferFile,ServerTestFramework.STFTools.ConfigFiles.TableMapping,System.Collections.ArrayList)">
+            <summary>
+            Given a ONEROW table description, add the SQL query string that would be used to verify
+            this row is present in the DB.  Add the string to queriesToReturn.
+            </summary>
+            <param name="offer">Offer this map is appliped to.</param>
+            <param name="test">Table being checked.</param>
+            <param name="queriesToReturn">A list of queries that will have one string added.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XmlOfferMap.GenerateOneWhereClause(ServerTestFramework.STFTools.ConfigFiles.XmlOfferFile,ServerTestFramework.STFTools.ConfigFiles.EntryMapping,System.Xml.XmlNode)">
+            <summary>
+            Used when generating an SQL select query.  This iterates through all the fields that should
+            be checked.  For each one it pulls the appropriate data out of the offer file, using the XPATH for
+            that field.  It returns a boolean test to determine if the data in the db matches that of the offer file.
+            </summary>
+            <param name="offer">Offer this map is appliped to.</param>
+            <param name="dataMap">A single instance of mapping one XPATH in the offer file to one field in the DB.</param>
+            <param name="multipleQueryNode">If the table was defined using MANYROWS, the XPATH is taken relative to this node.</param>
+            <returns>A string to be added to a where clause.  e.g. "bi_offer_id = 0xfffe07d100000001"</returns>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.ConfigFiles.TableMapping">
+            <summary>
+            A mapping of the fields of one table with the XPATHs that locate those fields in an offer file.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.ConfigFiles.XboxLeaderboardConfiguration">
+            <summary>
+            Root class for the Xbox1 Leaderboard Configuration (XSC) file hierarchy.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XboxLeaderboardConfiguration.FromXml(System.String)">
+            <summary>
+            Static method to deserialize an XSC file into a class hierarchy
+            </summary>
+            <param name="xscFile">Full path and filename of the XSC file to deserialize</param>
+            <returns>Returns an XboxLeaderboardConfiguration object defining the XSC file</returns>
+            <example>
+            XboxLeaderboardConfiguration xsc = XboxLeaderboardConfiguration.FromXml("FFFFAB08.XSC");
+            </example>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XboxLeaderboardConfiguration.FromXml(System.IO.TextReader)">
+            <summary>
+            Static method to deserialize raw XSC xml into a class hierarchy
+            </summary>
+            <param name="xscXml">A TextReader-derived object that contains the XSC XML to deserialize</param>
+            <returns>Returns an XboxLeaderboardConfiguration object defining the XSC XML</returns>
+            <example>
+            StreamReader reader = new StreamReader("FFFFAB08.XSC");
+            XboxLeaderboardConfiguration xsc = XboxLeaderboardConfiguration.FromXml(reader);
+            </example>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XboxLeaderboardConfiguration.ToXml(System.String)">
+            <summary>
+            Serializes Xbox1 leaderboard configuration data into an XSC file
+            </summary>
+            <param name="xscFile">Full path and filename to which the XML data should be serialized</param>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.ConfigFiles.XboxLeaderboardConfiguration.TitleId">
+            <summary>
+            The value ot the TitleID attribute of the Title element
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.ConfigFiles.XboxLeaderboardConfiguration.UnitLeaderboardDecayConstant">
+            <summary>
+            The value of the UnitLeaderboardDecayConstant attribute of the Title element
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.ConfigFiles.XboxLeaderboardConfiguration.Version">
+            <summary>
+            The value of the Version attribute of the Title element
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.ConfigFiles.XboxLeaderboardConfiguration.DefaultLocale">
+            <summary>
+            The value of the Default_Locale attribute of the Title element
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.ConfigFiles.XboxLeaderboardConfiguration.LeaderboardContainers">
+            <summary>
+            Collection of XscLeaderboardContainer objects that represent the three possible types of leaderboards in the file
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.ConfigFiles.XscLeaderboardContainerCollection">
+            <summary>
+            A collection of Leaderboard Containers in an XSC file.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XscLeaderboardContainerCollection.Add(ServerTestFramework.STFTools.ConfigFiles.XscLeaderboardContainer)">
+            <summary>
+            Adds an existing XscLeaderboardContainer object to the collection
+            </summary>
+            <param name="obj">An existing XscLeaderboardContainer object</param>
+            <returns>The added object</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XscLeaderboardContainerCollection.Add">
+            <summary>
+            Creates a new XscLeaderboardContainer object and adds it to the collection
+            </summary>
+            <returns>The newly created object</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XscLeaderboardContainerCollection.Insert(System.Int32,ServerTestFramework.STFTools.ConfigFiles.XscLeaderboardContainer)">
+            <summary>
+            Inserts an existing XscLeaderboardContainer object into the collection
+            </summary>
+            <param name="index">0-based index at which the XscLeaderboardContainer object should be inserted</param>
+            <param name="obj">The XscLeaderboardContainer object to insert</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ConfigFiles.XscLeaderboardContainerCollection.Remove(ServerTestFramework.STFTools.ConfigFiles.XscLeaderboardContainer)">
+            <summary>
+            Removes the first occurance of the specified XscLeaderboardContainer object from the collection
+            </summary>
+            <param name="obj">The XscLeaderboardContainer object to remove</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.XLASTFactory.AddStatsViewColumn(ServerTestFramework.STFTools.ConfigFiles.XboxLiveSubmissionProject,System.UInt32,System.String,System.Boolean)">
+            <summary>
+            Adds a Context field to a StatsView (leaderboard)
+            </summary>
+            <param name="xlast">The xlast file object.</param>
+            <param name="viewId">The ID of the StatView to which the column will be added.</param>
+            <param name="contextId">The ID of the existing Context to use.</param>
+            <param name="hidden">Flag indicating whether this column is hidden.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.XLASTFactory.AddStatsViewColumn(ServerTestFramework.STFTools.ConfigFiles.XboxLiveSubmissionProject,System.UInt32,System.String,ServerTestFramework.STFTools.ConfigFiles.type,System.Boolean,System.Boolean)">
+            <summary>
+            Adds a Property field to a StatsView (leaderboard)
+            </summary>
+            <param name="xlast">The xlast file object.</param>
+            <param name="viewId">The ID of the StatView to which the Property will be added.</param>
+            <param name="propertyId">The ID of the existing Property to use.</param>
+            <param name="aggregationType">The aggregation type to use for this column.</param>
+            <param name="hidden">A flag indicating whether this column is hidden.</param>
+            <param name="rank">A flag indicating whether this column is used for ranking.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.XLASTFactory.AddStatsViews(ServerTestFramework.STFTools.ConfigFiles.XboxLiveSubmissionProject,System.UInt32)">
+            <summary>
+            Adds a number of StatsViews to an XLAST file.
+            </summary>
+            <param name="xlast">An XLAST file object.</param>
+            <param name="count">The number of StatsViews to add to the XLAST file object.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.XLASTFactory.AddStatsViewColumns(ServerTestFramework.STFTools.ConfigFiles.XboxLiveSubmissionProject,System.UInt32,System.Int32)">
+            <summary>
+            Adds a number of columns to a specified StatsView.
+            </summary>
+            <param name="xlast">An XLAST file object.</param>
+            <param name="viewId">The ID os the StatsView to which the columns will be added.</param>
+            <param name="count">The number of columns to add.</param>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.ClientToolBase">
+            <summary>
+            Base class for all client tool wrappers
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ClientToolBase.GetToolServer">
+            <summary>
+            Gets the first server for the toolsmgmtsrv interface
+            </summary>
+            <returns>Server name</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ClientToolBase.AcceptPsExecEula">
+            <summary>
+            Sets the flag in the registry saying that we accepted the PsExec license agreement.
+            Without this, the first execution pops up an Accept/Decline UI that currently can't
+            be overridden on the command line.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ClientToolBase.Run(System.String)">
+            <summary>
+            Executes the tool with the given arguments
+            </summary>
+            <param name="args">Arguments for the tool</param>
+            <returns>Process exit code</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.ClientToolBase.RunThrowOnFailure``1(System.String,System.String)">
+            <summary>
+            Executes the tool with the given arguments and throws an exception if the
+            exit code is non-zero.
+            </summary>
+            <typeparam name="T">Type of exception to throw</typeparam>
+            <param name="args">Arguments for the tool</param>
+            <param name="message">Error message</param>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.ClientToolBase.StandardError">
+            <summary>
+            Standard Error for the completed process
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.ClientToolBase.StandardOutput">
+            <summary>
+            Standard Output for the completed process
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.EmulatorUtil">
+            <summary>
+            Utility class for emulator.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.LiveContent">
+            <summary>
+            Utility class for running the LiveContent tool.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveContent.#ctor(System.String)">
+            <summary>
+            Define a non-default location for the LiveContent exe.  This location includes the exe in the path.
+            </summary>
+            <param name="liveContentPath">
+            Path to the executable, including the exe filename.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveContent.setUpdateFlag(ServerTestFramework.STFTools.LiveContent.updateType)">
+            <summary>
+            Sets the update flag for a future run of LiveContent.
+            </summary>
+            <param name="type">
+            Possible choices for the /update: option.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveContent.SetPackageFile(System.String,System.UInt32)">
+            <summary>
+            Sets the package and associated titleID for a future run of LiveContent.
+            </summary>
+            <param name="path">
+            File path which will be passed in the /package: argument.
+            </param>
+            <param name="_titleId">
+            OfferId which will be passed in the /titleid: argument.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveContent.SetOfferFile(System.String,System.UInt64)">
+            <summary>
+            Sets the optional first offer and its associated offerID
+            for a future run of LiveContent.
+            </summary>
+            <param name="path">
+            File path which will be passed in the /offerfile: argument.
+            </param>
+            <param name="_offerId">
+            OfferId which will be passed in the /offerid: argument.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveContent.SetOfferFile2(System.String,System.UInt64)">
+            <summary>
+            Sets the optional second offer and its associated offerID
+            for a future run of LiveContent.
+            </summary>
+            <param name="path">
+            File path which will be passed in the /offerfile2: argument.
+            </param>
+            <param name="_offerId">
+            OfferId which will be passed in the /offerid2: argument.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveContent.setTargetFlag(ServerTestFramework.STFTools.LiveContent.dbType)">
+            <summary>
+            Sets the _targetFlag string from the given dbType.
+            </summary>
+            <param name="selectedDB">
+            Possible choices for the /targetDB: option.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveContent.CombineFlagsForContent">
+            <summary>
+            Returns a combined string of all the flags used when propping 
+            content(and not autoupdates).  If in the future flags are added, they should be 
+            added to this string as well.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveContent.Deploy360Package">
+            <summary>
+            Expects SetPackageFile to be set.  Optionally expects SetOfferFile, SetOfferFile2, 
+            IsDefaultOffer, etc. to be called to set other parameters.  WARNING:Content files
+            require an offer file, and should not be run without them.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveContent.DeployXbox1Content">
+            <summary>
+            Expects SetPackageFile to be set.  Optionally expects SetOfferFile and
+            IsDefaultOffer to be called to set other parameters.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveContent.DeployXbox1AutoUpdate">
+            <summary>
+            Deploys an xbox1 AutoUpdate.  This expects SetPackageFile to be called beforehand.
+            Arguments it does not use will be dropped.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveContent.MakeAutoUpdateFull(System.UInt32,System.UInt32,System.UInt32,ServerTestFramework.STFTools.LiveContent.platformType)">
+            <summary>
+            Converts a selective update into a global autoupdate.
+            </summary>
+            <param name="_titleId">
+            The titleid to apply this change.
+            </param>
+            <param name="oldVersion">
+            The version number that the selective update begins.
+            </param>
+            <param name="newVersion">
+            The version number to which the selective update will update.
+            </param>
+            <param name="platform">
+            The platform this update applies.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveContent.Hex8(System.UInt32)">
+            <summary>
+            Makes a zero paded hex value.  ie 00000101
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveContent.RunWithOnlyStringArguments(System.String)">
+            <summary>
+            Runs LiveContent with a string of command-line arguments and nothing else.
+            </summary>
+            <param name="arguments">
+            String of command line arguments.
+            </param>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveContent.Output">
+            <summary>
+            Gets the output after the LiveContent process has been run.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveContent.IsDefaultOffer">
+            <summary>
+            Gets or sets the /_isDefaultOffer flag for a future run of LiveContent.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveContent.UseDefaultOffer">
+            <summary>
+            Gets or sets the /usedefaultoffer flag for a future run of LiveContent
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveContent.Sites">
+            <summary>
+            Gets or sets the site flag for a future run of LiveContent.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveContent.StartDateFlag">
+            <summary>
+            Gets or sets the start date flag for a future run of LiveContent.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveContent.EndDateFlag">
+            <summary>
+            Gets or sets the end date flag for a future run of LiveContent.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveContent.Shares">
+            <summary>
+            Gets or sets the _shares flag for a future run of LiveContent.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveContent.Xrls">
+            <summary>
+            Gets or sets the _sites flag for a future run of LiveContent.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.LiveMatch">
+            <summary>
+            Utility class for running the LiveMatch tool.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveMatch.DeployMatchServer(System.UInt32,System.Boolean,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            Deploys the matchmaking database(s) for the current title.
+            </summary>
+            <param name="dropTable">
+            Flag indicating whether to drop the current match table.
+            </param>
+            <param name="scriptSQL">
+            Flag indicating whether to write the SQL commands to a local file instead of to the databases.
+            The name of the file can be specified using the ScriptFile property.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveMatch.MatchMigrationBucket(System.UInt32,System.Int32,System.String)">
+            <summary>
+            Used for different migrations for an interface bucket
+            </summary>
+            <param name="titleID">TitleId used for migration</param>
+            <param name="migrationState">
+            0 = StartMigrationForBucket
+            1 = MigrationStatusForBucket
+            2 = ExpediteMigrationForBucket
+            3 = EndMigrationForBucket
+            </param>
+            <param name="destServerName">Destination server, only required for StartMigrationForBucket</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveMatch.MatchMigrationTitle(System.UInt32,System.Int32,System.String,System.String)">
+            <summary>
+            Used for different title migrations
+            </summary>
+            <param name="titleID">TitleId used for migration</param>
+            <param name="migrationState">
+            0 = StartMigrationForTitle
+            1 = MigrationStatusForTitle
+            2 = ExpediteMigrationForTitle
+            3 = EndMigrationForTitle
+            </param>
+            <param name="destServerName">Destination server, only required for StartMigrationForBucket</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveMatch.MatchAddRRBucket(System.UInt32,System.String)">
+            <summary>
+            Used for adding a RR bucket to an existing type/mode
+            </summary>
+            <param name="titleID">TitleId used for migration</param>
+            <param name="serverName">The server that is going to be added for round robin</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveMatch.MatchDrainTopRRBucket(System.UInt32)">
+            <summary>
+            Used to begin draining the top round robined bucket.  Draining buckets no longer add
+            sessions to them.
+            </summary>
+            <param name="titleID">TitleId used for migration</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveMatch.MatchRemoveTopRRBucket(System.UInt32,System.Boolean)">
+            <summary>
+            Used to begin draining the top round robined bucket.  Draining buckets no longer add
+            sessions to them.
+            </summary>
+            <param name="titleID">TitleId used for migration</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveMatch.AddMatchServer(System.UInt32,System.String)">
+            <summary>
+            Adds a new matchmaking server.
+            </summary>
+            <param name="serverName">
+            Name of the server to which matchmaking tables and queries will be added.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveMatch.DeleteMatchServer(System.UInt32,System.String)">
+            <summary>
+            Deletes an existing matchmaking server.
+            </summary>
+            <param name="serverName">
+            Name of the server to remove from the match titles table.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveMatch.RunLiveMatch(System.String)">
+            <summary>
+            Allows direct passing of Arguments on command line to LiveMatch, primarily used for negative testing.
+            </summary>
+            <param name="arguments">String to pass to LiveMatch</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveMatch.RunLiveMatchDefault(System.UInt32)">
+            <summary>
+            Static method for running Live Match with the default settings of titleid and the droptable option.
+            </summary>
+            <param name="titleID">The TitleID to which you want to run LiveMatch for</param>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveMatch.ScriptFile">
+            <summary>
+            Gets or sets the name of the SQL file generated when using the /script option.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveMatch.TypeID">
+            <summary>
+            Gets or sets the typeid
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveMatch.ModeID">
+            <summary>
+            Gets or sets the modeid
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveMatch.RRID">
+            <summary>
+            Gets or sets the rrid
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveMatch.NoReloadFrontDoors">
+            <summary>
+            Turn on or off the /noreload option.  Defaults at false so that it does not use switch.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.LiveOffer">
+            <summary>
+            Utility class for running the LiveOffer tool.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveOffer.DbTypeToString(ServerTestFramework.STFTools.LiveOffer.dbType)">
+            <summary>
+            Returns the appropriate string for the given dbType.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveOffer.ReloadFrontDoors">
+            <summary>
+            Reloads the front doors.  Offers are cached and will not be seen unless the 
+            this occurs--however, LiveOffer will by default reload the front doors after
+            every prop.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveOffer.Validate360Offer(System.String)">
+            <summary>
+            Checks if the given XML file follows the format given in the file LiveOffer.xsd
+            </summary>
+            <param name="filePath">File to be validated.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveOffer.ValidateXboxOffer(System.String)">
+            <summary>
+            Checks if the given XML file follows the format given in the file Xbox1Offer.xsd
+            </summary>
+            <param name="filePath">File to be validated.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveOffer.CheckIfOfferIsPropped(System.UInt64)">
+            <summary>
+            Checks if a offer is propped.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveOffer.Prop360Offer(System.String,System.UInt32,ServerTestFramework.STFTools.LiveOffer.dbType,System.Boolean)">
+            <summary>
+            Places an Xbox360 offer file on the Live service.  This populates a large number of tables 
+            that begin with uodb..t_offer.
+            </summary>
+            <param name="filePath">Path to the offer file.</param>
+            <param name="titleId">Titleid the offer is related to.</param>
+            <param name="targetDBs">Flag determining which DBs should be updated</param>
+            <param name="overwriteDMPSettings">If they exist, clobber existing DMP settings.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveOffer.PropXboxOffer(System.String,System.UInt32,ServerTestFramework.STFTools.LiveOffer.dbType,System.Boolean)">
+            <summary>
+            Places an Xbox1 offer file on the Live service.  This populates a distinctly different set of tables
+            than in the XBox360 case.
+            </summary>
+            <param name="filePath">Path to the offer file.</param>
+            <param name="titleId">Titleid the offer is related to.</param>
+            <param name="targetDBs">Flag determining which DBs should be updated</param>
+            <param name="overwriteDMPSettings">If they exist, clobber existing DMP settings.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveOffer.NukeOffer(System.UInt64)">
+            <summary>
+            Removes an offer from the Live service.  Requires an offerid.  This is only available on the
+            debug build of LiveOffer.
+            </summary>
+            <param name="offerid">The offerId to remove.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveOffer.NukeAllOffers(System.UInt32)">
+            <summary>
+            Removes all offers from the Live service under a certain title.  Requires a titleid.  This
+            is only available on the debug build of LiveOffer.
+            </summary>
+            <param name="titleid">The titleId whose offers will be removed.</param>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.LiveStats">
+            <summary>
+            Utility class for running the LiveStats tool.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveStats.DeployXbox1Leaderboard(System.UInt32,System.Boolean)">
+            <summary>
+            Deploys the leaderboards for an Xbox1 title.
+            </summary>
+            <param name="force">Flag indicating whether or not to include the /force argument.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveStats.DeployXbox360Leaderboard(System.UInt32,System.Boolean)">
+            <summary>
+            Deploys the leaderboards for an Xbox 360 title.
+            </summary>
+            <param name="force">Flag indicating whether or not to include the /force argument.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveStats.DeployWebOnlyLeaderboard(System.UInt32)">
+            <summary>
+            Deletes the leaderboards from the Web DB and re-deploys them.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveStats.MoveLeaderboard(System.UInt32,System.Int32,System.String,System.String)">
+            <summary>
+            Moves one or all leaderboards from one server to another.
+            </summary>
+            <param name="leaderboardId">
+            ID of the leaderboard to move. Use the ALL_LEADERBOARDS constant to move all leaderboards.
+            </param>
+            <param name="sourceServer">
+            The name of the server on which the leaderboard currently resides.
+            </param>
+            <param name="destServer">
+            The name of the server to which the leaderboard will be moved.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveStats.ReportConfiguration(System.UInt32)">
+            <summary>
+            Reports the leaderboard configuration for a title.
+            </summary>
+            <param name="leaderboardId">
+            The ID of the leaderboard to report.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveStats.ResetLeaderboard(System.UInt32,System.Int32)">
+            <summary>
+            Resets the data for a single leaderboard.
+            </summary>
+            <param name="leaderboardId">
+            The ID of the leaderboard to reset.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveStats.ResetAllLeaderboards(System.UInt32)">
+            <summary>
+            Resets the data for all leaderboards in the current title.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveStats.DeleteLeaderboards(System.UInt32)">
+            <summary>
+            Deletes all stats data and leaderboard definitions for the current title.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveStats.ReloadFrontDoor">
+            <summary>
+            Reloads the Stats front door.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveStats.ReloadWebStats">
+            <summary>
+            Reloads the Web stats front door.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveStats.CleanClip(System.UInt32,System.Int32)">
+            <summary>
+            Sets up a clean clips CRON job for the specified Xbox360 title id
+            </summary>
+            <param name="titleId">Title ID</param>
+            <param name="hoursFromNow">The number of hours to wait before running the CRON job.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveStats.CleanXboxClip(System.UInt32,System.Int32)">
+            <summary>
+            Sets up a clean clips CRON job for the specified Xbox1 title id
+            </summary>
+            <param name="titleId">Title ID</param>
+            <param name="hoursFromNow">The number of hours to wait before running the CRON job.</param>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveStats.LiveStatsPath">
+            <summary>
+            Gets or sets the fully-qualified name of the LiveStats executable.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveStats.WorkingDirectory">
+            <summary>
+            Gets or sets the working directory for LiveStats
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveStats.Timeout">
+            <summary>
+            Gets or sets the number of milliseconds to allow LiveStats to run before killing the process.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveStats.Output">
+            <summary>
+            Gets the output text from the most recent run of LiveStats.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.LiveTitle">
+            <summary>
+            Utility class for running the LiveTitle tool.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.CreateXbox360LTCFile">
+            <summary>
+            Runs LiveTitle to create an LTC file for an Xbox 360 title.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.CreateXbox360LTCFile(System.UInt32,System.UInt32)">
+            <summary>
+            Runs LiveTitle with a title id and a disc id to create an LTC file for an Xbox 360 title.
+            </summary>
+            <param name="titleId">Title ID to specify with the /titleid parameter. Optional.</param>
+            <param name="discId">Disc ID to specify with the /discid parameter. Optional.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.DeployXbox360Title(System.UInt32,System.Boolean,System.Boolean,System.UInt32)">
+            <summary>
+            DeployXbox360Title will run LiveTitle with the /deploy command-line argument.  
+            If the
+            LTCPath property does not point to an existing LTC file, then 
+            CreateXbox360LTCFile
+            will be called first to generate the LTC file before trying to deploy.
+            </summary>
+            <param name="titleId">Title ID</param>
+            <param name="deployImages">
+            Flag indicating whether the /images argument should appear on the command 
+            line.
+            It is highly recommended that this be set to True for initial deployments.
+            </param>
+            <param name="contentUpdate">
+            Flag indicating whether the /contentupdate argument should be added to the 
+            command line.
+            </param>
+            <param name="version">
+            Initial version of the title.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.DeployXbox360Title(System.UInt32,System.Boolean,System.Boolean)">
+            <summary>
+            Deploys an Xbox 360 title without the optional /version parameter.
+            </summary>
+            <param name="titleId">Title ID</param>
+            <param name="deployImages">Images parameter flag</param>
+            <param name="contentUpdate">Content Update parameter flag</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.DeployXbox360Title(System.UInt32)">
+            <summary>
+            Deploys an Xbox 360 title with images.
+            </summary>
+            <param name="titleId">Title ID</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.CreateXbox1LTCFile">
+            <summary>
+            Creates an LTC file for an Xbox1 title.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.DeployXbox1Title(System.UInt32)">
+            <summary>
+            Deploys an Xbox1 title, creating the default LTC file, if needed.
+            </summary>
+            <param name="titleId">Title ID</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.DeployMarketplaceOnlyTitle(System.UInt32,System.Boolean)">
+            <summary>
+            Deploys an Xbox 360 Marketplace-only title.
+            </summary>
+            <param name="titleId">Title Id</param>
+            <param name="images">
+            Flag indicating whether the /images parameter should appear on the command line.
+            </param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.LockTitle">
+            <summary>
+            Locks the game configuration for an Xbox 360 title.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.ReportTitleVersion(System.UInt32)">
+            <summary>
+            Reports the existing versions for the specified title id.
+            </summary>
+            <param name="titleId">The title id</param>
+            <returns>An array of version strings in the form "base,update,beta"</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.AddTitleBaseVersion(System.UInt32,System.UInt32,xonline.common.config.ConsoleTypeEnum)">
+            <summary>
+            Adds a base version entry to UODB for the specified title.
+            </summary>
+            <param name="titleId">Title ID</param>
+            <param name="baseVersion">New base version to add for this title</param>
+            <param name="consoleType">The console type. May be Xbox1, Xenon, or PC</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.DeleteTitleBaseVersion(System.UInt32,System.UInt32,xonline.common.config.ConsoleTypeEnum)">
+            <summary>
+            Deletes a base version entry from UODB for the specified title.
+            </summary>
+            <param name="titleId">Title ID</param>
+            <param name="baseVersion">Base version to remove</param>
+            <param name="consoleType">The console type. May be Xbox1, Xenon, or PC</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.AddBaseVersion(System.UInt32,System.UInt32,xonline.common.config.ConsoleTypeEnum)">
+            <summary>
+            Adds a base version entry to UODB for the specified title.
+            </summary>
+            <param name="titleId">Title ID</param>
+            <param name="baseVersion">New base version to add for this title</param>
+            <param name="consoleType">The console type. May be Xbox1, Xenon, or PC</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.DeleteBaseVersion(System.UInt32,System.UInt32,xonline.common.config.ConsoleTypeEnum)">
+            <summary>
+            Deletes a base version entry from UODB for the specified title.
+            </summary>
+            <param name="titleId">Title ID</param>
+            <param name="baseVersion">Base version to remove</param>
+            <param name="consoleType">The console type. May be Xbox1, Xenon, or PC</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.PropTitle(System.UInt32,System.UInt32,ServerTestFramework.LiveService.Auth.AuthContext.ClientTypes)">
+            <summary>
+            Props a title.  If no path is specified it will be copied from titlevault.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.CheckIfTitleIsPropped(System.UInt32)">
+            <summary>
+            Checks if a title is propped.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.CheckAndPropTitle(System.UInt32,System.UInt32,ServerTestFramework.LiveService.Auth.AuthContext.ClientTypes,System.String)">
+            <summary>
+            Checks if a title is propped, and if not, props it.  If no path is specified it will be copied from stressnet titlevault.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.LiveTitle.ValidateTitleData(System.UInt32)">
+            <summary>
+            Performs basic validation that the title deployment succeeded.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveTitle.LiveTitlePath">
+            <summary>
+            Gets or sets the fully-qualified name of the LiveTitle executable.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveTitle.WorkingDirectory">
+            <summary>
+            Gets or sets the working directory for LiveTitle
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveTitle.LTCPath">
+            <summary>
+            Gets or sets the fully-qualified name of the LTC file used during title 
+            deployment.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveTitle.XlastPath">
+            <summary>
+            Xbox 360 LTC file creation and title deployment.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveTitle.MarketplacePath">
+            <summary>
+            Gets or sets the fully-qualified name of the Marketplace file used to deploy a Marketplace-only title.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveTitle.XSCPath">
+            <summary>
+            Gets or sets the fully-qualified name of the XSC file used during Xbox1 LTC 
+            file creation and title deployment.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveTitle.XBOXPath">
+            <summary>
+            Gets or sets the fully-qualified name of the XBOX file used during Xbox1 LTC 
+            file creation and title deployment.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveTitle.XMSPath">
+            <summary>
+            Gets or sets the fully-qualified name of the XMS file used during Xbox1 title 
+            deployment (optional).
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveTitle.LeaderboardServer">
+            <summary>
+            Gets or sets the leaderboard server used during LTC file creation.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveTitle.MatchServers">
+            <summary>
+            Gets or sets the semi-colon delimited list of match servers used during LTC 
+            file creation.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveTitle.Output">
+            <summary>
+            Gets the output text from the most recent run of LiveTitle.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.LiveTitle.ExecutionTimeout">
+            <summary>
+            Exposes the Execution Timeout value for the underlying Process wrapper.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.MsgTool">
+            <summary>
+            Utility class for running MsgTool.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.AddString(System.UInt32,System.String,ServerTestFramework.STFTools.StringLanguage)">
+            <summary>
+            Adds a string to the table.
+            </summary>
+            <param name="stringID">ID of the string to be added</param>
+            <param name="text">The text of the string in the appropriate language.</param>
+            <param name="lang">The language of this instance of the message.</param>
+            <remarks> Command Line: 
+            MSGTOOL /addstring /id:[id] /text:[text] /lang:[language]<br/> 
+            You must add a string to the table before you send it via SystemMessage, UserMessage,
+            or TitleMessage since these take the ID of the string.<br/>
+            Msgtool generates the following for this command line:
+            D:\msgtool /addstring /id:50001 /text:"This is a test." /lang:1
+            <code>
+            Adding string - id:50001,lang:1,text:This is a test.
+            String Service address 10.20.1.5:11020
+            String Service address 10.20.1.5:11020
+            
+            
+            String added successfully.
+            
+            </code></remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.SendSystemMsg(System.UInt32,System.String,System.Boolean)">
+            <summary>
+            Sends a string to all users when they sign in their language or the default.
+            Has the recommended option for sending to Xbox 1.
+            </summary>
+            <param name="stringID">ID of the string to be sent</param>
+            <param name="expiration">When this message will expire from the server</param>
+            <param name="recommended">Xbox 1 setting.  No effect on Xbox 360</param>
+            <remarks>Add system message generates the following output from the command line:
+            msgtool /addsystemmsg /id:50001 /expiration:"5/17/2006"
+            <code>
+            Checking for existence of string 50001...
+            Adding system message - id:50001,expiration:5/17/2006
+            System message added successfully.
+            
+            </code>
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.SendSystemMsg(System.UInt32,System.String)">
+            <summary>
+            Sends a string to all users when they sign in their language or the default.
+            Defaults as required on Xbox1.
+            </summary>
+            <param name="stringID">ID of the string to be sent</param>
+            <param name="expiration">When this message will expire from the server</param>
+            <remarks>Command Line: MSGTOOL /addsystemmsg /id:[id] /expiration:[expiration]<br/>
+            Adds the specified string to the table to be sent to all users.
+            Add system message generates the following output from the command line:
+            msgtool /addsystemmsg /id:50001 /expiration:"5/17/2006"
+            <code>
+            Checking for existence of string 50001...
+            Adding system message - id:50001,expiration:5/17/2006
+            System message added successfully.
+            
+            </code>
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.EnumSystemMsg">
+             <summary>
+             Enumerate all the System Messages in the queue
+             </summary>
+             <returns>MessageEntries collection of the sent messages</returns>
+             <remarks>
+             Return is formatted like this: (Blank line appears to be output before and after.
+             <code>
+                 
+             Enumerating System Messages...
+             
+             TitleID, MsgID, Sent, ExpireDate, Description
+             0, 1074107393, 5/16/2006 10:45:58 PM, 5/16/2006 11:59:58 PM, Xbox Live
+            
+             End Enumeration.
+                     
+             </code> OR <code>
+                   
+             Enumerating System Messages...
+             There were no messages in the system message queue.
+                    
+             </code>                                         */
+             </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.SendTitleMsg(System.UInt32,System.UInt32,System.String)">
+            <summary>
+            Sends a message to all users of a specified title
+            </summary>
+            <param name="stringID">ID of previously added string to be sent</param>
+            <param name="titleID">TitleID</param>
+            <param name="expiration">Expiration date of the message</param>
+            <remarks>The following was generated from this command line: msgtool /addtitlemsg /id:50001 /title:0xFFFE07D0 /expiration:"5/20/2006"
+            <code>
+            Checking for existence of string 50001...
+            Adding title message - title:0xFFFE07D0,id:50001,expiration:5/20/2006
+            Title message added successfully.
+            
+            </code>
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.SendTitleMsg(System.UInt32,System.UInt32,System.String,System.Boolean)">
+            <summary>
+            Sends a message to all users of a specified title
+            </summary>
+            <param name="stringID">ID of previously added string to be sent</param>
+            <param name="titleID">TitleID</param>>
+            <param name="expiration">Expiration date of the message</param>
+            <param name="recommended">Xbox1 recommended message or required</param>
+            <remarks>The following was generated from this command line: msgtool /addtitlemsg /id:50001 /title:0xFFFE07D0 /expiration:"5/20/2006"
+            <code>
+            Checking for existence of string 50001...
+            Adding title message - title:0xFFFE07D0,id:50001,expiration:5/20/2006
+            Title message added successfully.
+            
+            </code>
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.EnumTitleMsg(System.UInt32)">
+             <summary>
+             Enumerate all the System Messages in the queue
+             </summary>
+             <returns>MessageEntries collection of the sent messages</returns>
+             <remarks>
+             Return is formatted like this: (Blank line appears to be output before and after.
+             <code>
+                 
+             Enumerating System Messages...
+             
+             TitleID, MsgID, Sent, ExpireDate, Description
+             0, 1074107393, 5/16/2006 10:45:58 PM, 5/16/2006 11:59:58 PM, Xbox Live
+            
+             End Enumeration.
+                     
+             </code> OR <code>
+                   
+             Enumerating System Messages...
+             There were no messages in the system message queue.
+                    
+             </code>                                         */
+             </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.DeleteMsg(System.UInt32,System.UInt32)">
+            <summary>
+            Deletes a message that was added with the Send functions
+            </summary>
+            <param name="messageID">ID of the message.  This is returned from the enumMsg methods</param>
+            <param name="titleID">TitleID of the Message.  Use 0 for system messages</param>
+            <remarks>
+            The following message is output, no matter if the message is deleted, the titleID or the Message isn't found.
+            <code>
+            System or title message was successfully deleted or revoked.
+            
+            </code>
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.RevokeMsg(System.UInt32,System.UInt32)">
+            <summary>
+            Revokes a message that was added with the Send functions.  Removes any sent instances as well.
+            </summary>
+            <param name="messageID">ID of the message.  This is returned from the enumMsg methods</param>
+            <param name="titleID">TitleID of the Message.  Use 0 for system messages</param>
+            <remarks>
+            The following was generated using this command line: msgtool /revokemsg /id:1074107393 /title:0
+            <code>
+            System or title message was successfully deleted or revoked.
+            
+            </code>
+            This same output is generated even if the id does not exist.
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.SendUserMsg(System.UInt32,System.UInt64,System.String)">
+            <summary>
+            Adds a message for a specified User by PUID
+            </summary>
+            <param name="stringID">ID of String to be sent to user</param>
+            <param name="userPUID">User's PUID</param>
+            <param name="expiration">Message Expiration Date</param>
+            <remarks>
+            The following output was generated from this command line: msgtool /addusermsg /id:50001 /user:2533274801615275 /expiration:"5/24/2006" /recommended
+            <code>
+            Checking user information ...
+            Checking for existence of string 50001...
+            Adding user message - user:2533274801615275,id:50001,expiration:5/24/2006
+            User message added successfully.
+            
+            </code>
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.SendUserMsg(System.UInt32,System.UInt64,System.String,System.Boolean)">
+            <summary>
+            Send a message for specified user on XBox 1 setting recommended by PUID
+            </summary>
+            <param name="stringID">ID of String to be sent to user</param>
+            <param name="userPUID">User's PUID</param>
+            <param name="expiration">Message Expiration Date</param>
+            <param name="recommended">XBox 1 switch to make recommended or required</param>
+            <remarks>
+            The following output was generated from this command line: msgtool /addusermsg /id:50001 /usertag:coerwyn /expiration:"5/24/2006"
+            <code>
+            Checking user information ...
+            Checking for existence of string 50001...
+            Adding user message - user:2533274801615275,id:50001,expiration:5/24/2006
+            User message added successfully.
+            
+            </code>
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.SendUserMsg(System.UInt32,System.String,System.String)">
+            <summary>
+            Adds a message for a specified User by GamerTag
+            </summary>
+            <param name="stringID">ID of String to be sent to user</param>
+            <param name="gamerTag">User's GamerTag</param>
+            <param name="expiration">Message Expiration Date</param>
+            <remarks>
+            The following output was generated from this command line: msgtool /addusermsg /id:50001 /usertag:coerwyn /expiration:"5/24/2006"
+            <code>
+            Checking user information ...
+            Checking for existence of string 50001...
+            Adding user message - user:2533274801615275,id:50001,expiration:5/24/2006
+            User message added successfully.
+            
+            </code>
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.SendUserMsg(System.UInt32,System.String,System.String,System.Boolean)">
+            <summary>
+            Send a message for specified user on XBox 1 setting recommended by PUID
+            </summary>
+            <param name="stringID">ID of String to be sent to user</param>
+            <param name="gamerTag">User's PUID</param>
+            <param name="expiration">Message Expiration Date</param>
+            <param name="recommended">XBox 1 switch to make recommended or required</param>
+            <remarks>
+            The following output was generated from this command line: msgtool /addusermsg /id:50001 /usertag:coerwyn /expiration:"5/24/2006"
+            <code>
+            Checking user information ...
+            Checking for existence of string 50001...
+            Adding user message - user:2533274801615275,id:50001,expiration:5/24/2006
+            User message added successfully.
+            
+            </code>
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.EnumUserMsg(System.UInt64)">
+            <summary>
+            Enumerates the messages for a user from their PUID
+            </summary>
+            <param name="puid">PUID of the user</param>
+            <returns>A collection of UserMessages</returns>
+            <remarks>The following was returned by the command line: msgtool /enumusermsg /user:2533274801615275
+            <code>
+            Checking user information ...
+            
+            SenderID, SentTime, MessageID, MFlg, SenderTitleID, ExpireDate
+            0, 5/22/2006 4:52:24 PM, 2, 1, 4294836224, 5/24/2006 12:00:24 AM
+            
+            End Enumeration.
+            
+            </code>
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.EnumUserMsg(System.String)">
+            <summary>
+            Returns a list of user messages from a specified gamerTag
+            </summary>
+            <param name="gamerTag">User's gamertag</param>
+            <returns>Collection of UserMessages</returns>
+            <remarks>The following was returned by the command line: msgtool /enumusermsg /usertag:coerwyn
+            <code>
+            Checking user information ...
+            
+            SenderID, SentTime, MessageID, MFlg, SenderTitleID, ExpireDate
+            0, 5/22/2006 4:52:24 PM, 2, 1, 4294836224, 5/24/2006 12:00:24 AM
+            
+            End Enumeration.
+            
+            </code>
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.DeleteUserMsg(System.UInt32,System.UInt64)">
+            <summary>
+            Deletes a user message using the Message ID and PUID.
+            </summary>
+            <param name="MsgId">Message ID returned from EnumMessage function</param>
+            <param name="puid">User's PUID</param>
+            <remarks>This command line generated the following output: msgtool /deleteusermsg /id:2 /user:2533274801615275
+            <code>
+            Checking user information ...
+            Successfully deleted message ID 2 from the queue of user 2533274801615275
+            
+            </code>
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.DeleteUserMsg(System.UInt32,System.String)">
+            <summary>
+            Deletes a user message using the Message ID and GamerTag
+            </summary>
+            <param name="MsgId">Message ID returned from EnumMessage function</param>
+            <param name="gamerTag">User's GamerTag</param>
+            <remarks>This command line generated the following output: msgtool /deleteusermsg /id:2 /usertag:coerwyn
+            <code>
+            Checking user information ...
+            Successfully deleted message ID 2 from the queue of user 2533274801615275
+            
+            </code>
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.RunMsgTool(System.String)">
+            <summary>
+            Allows running MsgTool with custom argument string.
+            Mainly used for negative testing.
+            </summary>
+            <param name="arguments">Argument string to be used when calling MsgTool.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.XMLMessage(System.String)">
+            <summary>
+            Runs MsgTool taking an XML file of messages and recipients.
+            </summary>
+            <param name="XMLFile">XML File path</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MsgTool.CheckXMLMessage(System.String)">
+            <summary>
+            Runs MsgTool taking an XML file of messages and recipients and *only* validates the XML format.
+            </summary>
+            <param name="XMLFile">XML File path</param>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.MsgTool.MsgToolPath">
+            <summary>
+            Gets or sets path to MsgTool
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.MsgTool.Output">
+            <summary>
+            Gets the output text from the most recent run of MsgTool.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.StringLanguage">
+            <summary>
+            Language Enum for the strings in MsgTool
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.MsgToolException">
+            <summary>
+            Exception class for MsgTool runner
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.MessageEntry">
+            <summary>
+            A Row returned from the Enum functions of MsgTool of what messages are sent.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MessageEntry.#ctor(System.String)">
+            <summary>
+            Creates a new MsgTool Message line from a string that MsgTool returns.
+            </summary>
+            <param name="entry">Formatted String from MsgTool</param>
+            <remarks>The tool returns each row like "TitleID, MsgID, Sent, ExpireDate, Description"</remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MessageEntry.Equals(System.Object)">
+            <summary>
+            Tests if object is equal to this MessageEntry
+            </summary>
+            <param name="obj">Object to test</param>
+            <returns>True if both objects are the same</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MessageEntry.GetHashCode">
+            <summary>
+            Gets the hashcode for this instance
+            </summary>
+            <returns>Hashcode</returns>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.MessageEntries">
+            <summary>
+            Collection of MessageEntry objects
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MessageEntries.Add(ServerTestFramework.STFTools.MessageEntry)">
+            <summary>
+            Adds a MessageEntry to the collection
+            </summary>
+            <param name="val">MessageEntry to add</param>
+            <returns>Index of MessageEntry</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MessageEntries.Contains(ServerTestFramework.STFTools.MessageEntry)">
+            <summary>
+            Tests if MessageEntry is in the collection
+            </summary>
+            <param name="val">MessageEntry to test</param>
+            <returns>True if it is already in the collection</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.MessageEntries.Remove(ServerTestFramework.STFTools.MessageEntry)">
+            <summary>
+            Removes a MessageEntry from the collection
+            </summary>
+            <param name="val">MessageEntry to remove</param>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.MessageEntries.Item(System.Int32)">
+            <summary>
+            Indexer for MessageEntries
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.UserMessage">
+            <summary>
+            A Message for a particular User.  Returned in the collection from the EnumUserMsg function.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.UserMessage.#ctor(System.String)">
+            <summary>
+            Creates a new MsgTool User Message line from a string that MsgTool enumUserMsg returns.
+            </summary>
+            <param name="entry">Formatted String from MsgTool</param>
+            <remarks>The tool returns each row like "SenderID, SentTime, MessageID, MFlg, SenderTitleID, ExpireDate"</remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.UserMessage.Equals(System.Object)">
+            <summary>
+            Determines if this UserMessage is equal to another object
+            </summary>
+            <param name="obj">Object to be tested</param>
+            <returns>True if they are equal</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.UserMessage.GetHashCode">
+            <summary>
+            Gets the hashcode for this object
+            </summary>
+            <returns>The hashcode</returns>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.UserMessages">
+            <summary>
+            Collection of UserMessage objects
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.UserMessages.Add(ServerTestFramework.STFTools.UserMessage)">
+            <summary>
+            Adds a new UserMessage to the collection
+            </summary>
+            <param name="val">UserMessage to add</param>
+            <returns>Index of message</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.UserMessages.Contains(ServerTestFramework.STFTools.UserMessage)">
+            <summary>
+            Tests if a UserMessage is already in the collection
+            </summary>
+            <param name="val">UserMessage to test</param>
+            <returns>True if UserMessage is in the collection</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.UserMessages.Remove(ServerTestFramework.STFTools.UserMessage)">
+            <summary>
+            Removes a UserMessage from the collection
+            </summary>
+            <param name="val">UserMessage to remove</param>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.UserMessages.Item(System.Int32)">
+            <summary>
+            Indexer for UserMessage
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.QuickEnforce">
+            <summary>
+            Utility class for running the QuickEnforce tool.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.SPAC">
+            <summary>
+            Utility class that runs the SPA Compiler (SPAC) tool.
+            </summary>
+            <remarks>
+            Unlike many of the other tools, SPAC supports multiple return codes. Therefore, all the
+            methods that execute SPAC will not raise exceptions on failure, but rather simply return
+            the exit code from the tool itself. It is the caller's responsibility to check this code
+            and take the appropriate action.
+            </remarks>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SPAC.#ctor">
+            <summary>
+            Creates a SPAC object and initializes the process wrapper to the default SPAC path.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SPAC.Compile">
+            <summary>
+            Compiles an XLAST file using the default parameter values.
+            </summary>
+            <returns>
+            One of the four possible SPAC return codes:
+                0       Success
+                1       Bad Usage
+                2       Non-Fatal Error
+                3       Fatal Error
+            </returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SPAC.Compile(System.Boolean,System.Boolean)">
+            <summary>
+            Allows the default nospa and noh parameter values to be overridden when compiling an XLAST file.
+            </summary>
+            <param name="noSpa">Flag indicating whether or not a SPA file should be generated.</param>
+            <param name="noHeader">Flag indicating whether or not a SPA.H file should be generated.</param>
+            <returns>
+            One of the four possible SPAC return codes:
+                0       Success
+                1       Bad Usage
+                2       Non-Fatal Error
+                3       Fatal Error
+            </returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SPAC.Compile(System.Boolean,System.Boolean,System.Boolean,System.Boolean)">
+            <summary>
+            Allows all the default flag parameter values to be overridden when compiling an XLAST file.
+            </summary>
+            <param name="noLogo">Flag indicating whether the copyright message is printed when SPAC is run.</param>
+            <param name="verbose">Flag specifying whether the compile output should be normal or verbose.</param>
+            <param name="noSpa">Flag indicating whether or not a SPA file should be generated.</param>
+            <param name="noHeader">Flag indicating whether or not a SPA.H file should be generated.</param>
+            <returns>
+            One of the four possible SPAC return codes:
+                0       Success
+                1       Bad Usage
+                2       Non-Fatal Error
+                3       Fatal Error
+            </returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SPAC.UnCompile">
+            <summary>
+            UnCompiles a SPA file using the default parameter values.
+            </summary>
+            <returns>
+            One of the four possible SPAC return codes:
+                0       Success
+                1       Bad Usage
+                2       Non-Fatal Error
+                3       Fatal Error
+            </returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SPAC.OutputXSD(System.String)">
+            <summary>
+            Executes SPAC to output the XSD file it is using to validate XLAST files.
+            </summary>
+            <param name="xsdFile">Name of the XSD file to create.</param>
+            <returns>
+            One of the four possible SPAC return codes:
+                0       Success
+                1       Bad Usage
+                2       Non-Fatal Error
+                3       Fatal Error
+            </returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SPAC.ReportSPAVersion(System.String)">
+            <summary>
+            Reports the version information of a given SPA file.
+            </summary>
+            <param name="spaFile">Name of the SPA file for which version information is to be reported.</param>
+            <returns>
+            One of the four possible SPAC return codes:
+                0       Success
+                1       Bad Usage
+                2       Non-Fatal Error
+                3       Fatal Error
+            
+            The version information will be found in the output text.
+            </returns>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPAC.SpacPath">
+            <summary>
+            Gets or sets the full path of the SPAC executable.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPAC.WorkingDirectory">
+            <summary>
+            Gets or sets the name of the working directory under which SPAC will be run.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPAC.XlastPath">
+            <summary>
+            Gets or sets the name of the XLAST file to compile.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPAC.HeaderFile">
+            <summary>
+            Gets or sets the optional name of the header file that SPAC outputs when compiling an XLAST file.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPAC.SpaFile">
+            <summary>
+            Gets or sets the optional name of the SPA file that SPAC outputs when compiling an XLAST file.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPAC.ConfigOverrideFile">
+            <summary>
+            Gets or sets the optional name of a file containing configuration overrides.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPAC.UncompileOutputFile">
+            <summary>
+            Gets or sets the name of the decompiled output file 
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPAC.Output">
+            <summary>
+            Gets the output text of SPAC.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPAC.NoLogo">
+            <summary>
+            Gets or sets the default value for the -nologo option.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPAC.Verbose">
+            <summary>
+            Gets or sets the default value of the -verbose option.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPAC.NoSpa">
+            <summary>
+            Gets or sets the default value of the -nospa option.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPAC.NoHeader">
+            <summary>
+            Gets or sets the default value of the -noh option.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.SPUT">
+            <summary>
+            Utility class for running SPUT.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SPUT.ChangeTitleID(System.String,System.String)">
+            <summary>
+            Writes the titleID for the specified serialNum to the table
+            </summary>
+            <param name="serialNum">The serial number of the Xbox</param>
+            <param name="titleID">The title ID or value to set.  Must have length of 1,4 or 8.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SPUT.DumpTitleID(System.String)">
+            <summary>
+            Lookup the titleID associated with an xbox.
+            </summary>
+            <param name="serialNum">The serial number of the Xbox</param>
+            <returns>Output returned from SPUT.</returns>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SPUT.RunSPUTFile(System.String)">
+            <summary>
+            Runs SPUT specifying CSV File
+            </summary>
+            <param name="fileName">CSV file to be used</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SPUT.RunSPUTFile">
+            <summary>
+            Runs SPUT specifying File that is set in CSVFIle Property
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SPUT.RunSPUTFile(System.String,System.String)">
+            <summary>
+            Runs SPUT specifying File and TitleID to use
+            </summary>
+            <param name="fileName">CSV File of Serial numbers</param>
+            <param name="titleID">Title ID to use or override</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SPUT.RunSPUT(System.String)">
+            <summary>
+            Allows running SPUT with custom argument string.
+            Mainly used for negative testing.
+            </summary>
+            <param name="arguments">Argument string to be used when calling SPUT.</param>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPUT.SPUTPath">
+            <summary>
+            Gets or sets path to SPUT
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPUT.CSVFile">
+            <summary>
+            Gets or sets the CSV File to use when running SPUT.  Can be NULL.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SPUT.Output">
+            <summary>
+            Gets the output text from the most recent run of SPUT.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.SystemCheck">
+            <summary>
+            Utility class for running the SystemCheck tool.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SystemCheck.Reloadfd">
+            <summary>
+            Runs SystemCheck with /reloadfd parameter to reload the front doord.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SystemCheck.Reloadfd(System.String)">
+            <summary>
+            Runs SystemCheck with /reloadfd parameter to reload the front doord.
+            </summary>
+            <param name="timeout">timeout (in ms) to specify with the /timeout parameter. Optional.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SystemCheck.CallUrl">
+            <summary>
+            Runs SystemCheck with a configfile and outputfile.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SystemCheck.CallUrl(System.UInt32,System.UInt32)">
+            <summary>
+            Runs SystemCheck with a configfile and outputfile.
+            </summary>
+            <param name="threads"># of threads to speciffy with the /threads parameter. Optional.</param>
+            <param name="timeout">timeout (in ms) to specify with the /timeout parameter. Optional.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.SystemCheck.CallUrl(System.String,System.String)">
+            <summary>
+            Runs SystemCheck with a configfile, # of threads, timout, and outputfile.
+            </summary>
+            <param name="threads"># of threads to speciffy with the /threads parameter. Optional.</param>
+            <param name="timeout">timeout (in ms) to specify with the /timeout parameter. Optional.</param>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SystemCheck.SystemCheckPath">
+            <summary>
+            Gets or sets the fully-qualified name of the SystemCheck executable.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SystemCheck.WorkingDirectory">
+            <summary>
+            Gets or sets the working directory for SystemCheck
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SystemCheck.Timeout">
+            <summary>
+            Gets or sets the number of milliseconds to allow LiveStats to run before killing the process.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SystemCheck.ConfigFilePath">
+            <summary>
+            Gets or sets the fully-qualified name of the Config file used during SystemCheck running 
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SystemCheck.OutFilePath">
+            <summary>
+            Gets or sets the fully-qualified name of the Output file used during SystemCheck running 
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.SystemCheck.Output">
+            <summary>
+            Gets the output text from the most recent run of SystemCheck.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.VoucherMgr">
+            <summary>
+            Utility class for running the VoucherMgr tool.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.WSTRunner">
+            <summary>
+            Utility class for running the WSTRunner tool.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.WSTRunner.WSTRunnerSetup(System.String,System.String)">
+            <summary>
+            Runs WSTRunner to setup a database using the provided manifest and deployment files.
+            </summary>
+            <param name="manifestFile">Manifest File to be used with the /m parameter. Required.</param>
+            <param name="deploymentFile">Deployment File to be used with the /d parameter. Required.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.WSTRunner.WSTRunnerSetup">
+            <summary>
+            Runs WSTRunner to setup a database using the provided manifest and deployment files.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.WSTRunner.WSTRunnerDrop(System.String,System.String)">
+            <summary>
+            Runs WSTRunner to drop a database using the provided manifest and deployment files.
+            </summary>
+            <param name="manifestFile">Manifest File to be used with the /m parameter. Required.</param>
+            <param name="deploymentFile">Deployment File to be used with the /d parameter. Required.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.WSTRunner.WSTRunnerDrop">
+            <summary>
+            Runs WSTRunner to drop a database using the provided manifest and deployment files.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.WSTRunner.WSTRunnerManualParam(System.Boolean,System.Boolean,System.Boolean,System.String,System.Boolean,System.String)">
+            <summary>
+            Runs WSTRunner to manually allow invalid parameter variations.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.WSTRunner.WSTRunnerManualParam(System.String[])">
+            <summary>
+            Runs WSTRunner to manually allow invalid parameter variations.
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.WSTRunner.WSTRunnerManualParam(System.String)">
+            <summary>
+            Runs WSTRunner to manually allow invalid parameter variations.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.WSTRunner.WSTRunnerPath">
+            <summary>
+            Gets or sets the fully-qualified name of the WSTRunner executable.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.WSTRunner.WorkingDirectory">
+            <summary>
+            Gets or sets the working directory for WSTRunner
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.WSTRunner.ManifestFilePath">
+            <summary>
+            Gets or sets the fully-qualified name of the Manifest file used during database 
+            deployment.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.WSTRunner.DeploymentFilePath">
+            <summary>
+            Gets or sets the fully-qualified name of the Deployment file used during database 
+            deployment.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.WSTRunner.Output">
+            <summary>
+            Gets the output text from the most recent run of WSTRunner.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.WSTRunner.ExecutionTimeout">
+            <summary>
+            Exposes the Execution Timeout value for the underlying Process wrapper.
+            </summary>
+        </member>
+        <member name="T:ServerTestFramework.STFTools.XblCfg">
+            <summary>
+            Utility class for running XblCfg
+            </summary>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.XblCfg.AddBlob(System.String,System.Byte[])">
+            <summary>
+            Add blob to npdb..t_config_blobs
+            </summary>
+            <param name="name">The name of the blob</param>
+            <param name="blob">The blob data</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.XblCfg.DeleteBlob(System.String)">
+            <summary>
+            Delete blob in npdb..t_config_blobs
+            </summary>
+            <param name="name">The name of the blob to delete</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.XblCfg.GetBlob(System.String,System.Byte[]@)">
+            <summary>
+            Gets blob from npdb..t_config_blobs
+            </summary>
+            <param name="name">The name of the blob</param>
+            <param name="blob">The blob data retrieved</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.XblCfg.RunXblCfg(System.String)">
+            <summary>
+            Allows running XblCfg with custom argument string.
+            Mainly used for negative testing.
+            </summary>
+            <param name="arguments">Argument string to be used when calling XblCfg.</param>
+        </member>
+        <member name="M:ServerTestFramework.STFTools.XblCfg.ReloadWmdrmSettings">
+            <summary>
+            Reloads the xbos servers after changing the wmdrm whitelist blob.
+            Helper function.
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.XblCfg.XblCfgPath">
+            <summary>
+            Gets or sets path to XblCfg
+            </summary>
+        </member>
+        <member name="P:ServerTestFramework.STFTools.XblCfg.Output">
+            <summary>
+            Gets the output text from the most recent run of XblCfg.
+            </summary>
+        </member>
+    </members>
+</doc>

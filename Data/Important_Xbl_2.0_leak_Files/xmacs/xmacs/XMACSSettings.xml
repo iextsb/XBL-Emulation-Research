@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<stressmix>
+
+    <!-- In order for this test suite to run, stf.xml, ServerTestFramework.dll,
+         kerbclient2.dll and msidcrl40.dll must be in the same folder as this 
+         .xml file. Also make sure that this suite is run on a testNet client
+         so that the NPDB works.
+    -->
+
+    <SchedulerSettings>
+        <!-- Number of workers to load -->
+        <setting name="maxInProgress" value="1000" />
+        <setting name="loadScale" value="1.0" />
+        <!-- Assembly containing the Worker and ContextManager -->
+        <setting name="assembly" value="XMACS.dll" />
+        <!-- Worker type to load -->
+        <setting name="worker" value="livetest.samples.XMACS.XMACSWorker" />
+        <!-- Comma delimited list of any .NET assembly dependencies to load -->
+        <setting name="externalAssemblies" value="ServerTestFramework.dll" />
+        <!-- ContextManager type to load -->
+        <setting name="contextManager" value="livetest.samples.XMACS.XMACSCM" />
+    </SchedulerSettings>
+
+    <!-- The following is a list of tasks that the Workers will execute -->
+    
+    <taskdesc name="Xbox Sign In Create"
+              enabled="true" 
+              tps="500" 
+              scale="1.0"
+              contexts="xboxcreate"
+              workerMethod="BeginSignIn" />
+
+    <taskdesc name="Xbox Sign In Reuse"
+              enabled="true" 
+              tps="500" 
+              scale="1.0"
+              contexts="xboxreuse"
+              workerMethod="BeginSignIn" />
+
+    <taskdesc name="Xenon Sign In Create"
+              enabled="false" 
+              tps="100" 
+              scale="1.0"
+              contexts="xenoncreate"
+              workerMethod="BeginSignIn" />
+
+    <taskdesc name="Xenon Sign In Reuse"
+              enabled="false" 
+              tps="100" 
+              scale="1.0"
+              contexts="xenonreuse"
+              workerMethod="BeginSignIn" />
+
+    <taskdesc name="Panorama Sign In Create"
+              enabled="false" 
+              tps="100" 
+              scale="1.0"
+              contexts="panoramacreate"
+              workerMethod="BeginSignIn" />
+
+    <taskdesc name="Panorama Sign In Reuse"
+              enabled="false" 
+              tps="100" 
+              scale="1.0"
+              contexts="panoramareuse"
+              workerMethod="BeginSignIn" />
+
+</stressmix>

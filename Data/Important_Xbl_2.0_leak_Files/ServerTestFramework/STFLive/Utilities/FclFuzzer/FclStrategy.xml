@@ -1,0 +1,7 @@
+﻿<?xml version="1.0"?>
+<AttackStrategy>
+    <AttackList Type="Email">
+        <GenericAttack Weight="1" RequiredCharacteristics="SizeIncrease" IncludeAncestralManipulationsThrough="ByteArray">ServerTestFramework.Utilities.FclFuzzer.Manipulations.Email.RandomMutation</GenericAttack>
+        <GenericAttack Weight="1" RequiredCharacteristics="None" ExcludedCharacteristics="Structural" IncludeAncestralManipulationsThrough="String"/>
+    </AttackList>
+</AttackStrategy>

@@ -1,0 +1,8 @@
+j:\xonline_main\private\test\StfTests\lib\STFCore.dll
+j:\xonline_main\private\test\StfTests\lib\stfcorehelp.xml
+J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFCore\obj\i386\ResolveAssemblyReference.cache
+J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFCore\obj\i386\ServerTestFramework.Runner.StressSchedulerPriControl.resources
+J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFCore\obj\i386\ServerTestFramework.Runner.StressSchedulerTPSControl.resources
+J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFCore\obj\i386\STFCore.csproj.GenerateResource.Cache
+J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFCore\obj\i386\STFCore.dll
+J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFCore\obj\i386\stfcorehelp.xml

@@ -1,0 +1,894 @@
+The New and Improved Security Gateway Document
+ 
+The Security Gateway (SG) in combination with the Xbox’s secure network stack allows for secure communication between an Xbox and the Xbox Online services. Secure communications are intended to prevent cheating, denial of service and other attacks against Xboxes or the Xbox Online services. The SG is an IP-level router that only allows packets to or from an authenticated Xbox to flow between the Internet and the data center.  All data packets between the Xbox and the SG are encrypted and signed to protect against snooping or tampering.  This is accomplished by establishing a security association for each Xbox that logs onto the Online service and maintaining its association while the Xbox is online.  It does not establish presence in the system, it only maintains that it is a valid client and can securely talk to services is has been granted to talk to.  The SG enforces access controls by allowing each Xbox to communicate with the subset of services for which it presents valid Kerberos tickets.  An Xbox’s security association can also be removed via a Kick which is a tool for removing ‘naughty’ Xboxes because of behavior or ticket expiration.  When an Xbox’s security association goes away either from a kick, logoff, or timeout, the SG will also generate a Dead Xbox message which will propagate through the online service to remove that client’s presence and queue items.  Xboxes behind NATs are also resolved on the SG to allow peer to peer communication between Xboxes.
+
+Packets between the Xbox and SG are in a slightly modified IPSec ESP format (ESPUDP). This format is described in the Xbox Key Exchange spec.  The SG translates between these formats as it routes packets between the Internet and the data center.  After an Xbox and an SG have successfully completed a key exchange, a unique key for that session allows the Xbox and SG to communicate securely.  The SG decrypts incoming Xbox messages and routes them to the appropriate server assuming that Xbox has permissions to do so.  The SG also encrypts and sends packets to the Xbox that come from the various services in the data center.
+
+Xbox clients are identified by a semi-unique number (Spi) when they log onto the SG.  Following a successful key exchange, this number allows the SG to index said client for communications to any services in the data center.  The client’s identity is maintained by a series of PULSES between the Xbox and the SG.  These let SG know that the Xbox is still around and the Xbox know that the SG is still around.  These PULSES are useful for other things too which we’ll see later.  Once the SG fails to see a PULSE after a configured time interval, that Xbox’s security association is removed.
+
+The SG also facilitates peer to peer communications between Xboxes by exchanging SGADDRs of the Xboxes that want to communicate.  The problem that arises here is that Xboxes may be behind one of many different NATs on both ends.  The SG can resolve these NAT types and negotiate and SGADDR for both Xboxes to be able to talk to so that the two Xboxes can initiate a peer to peer connection without having to flow game data through the SG.
+
+Xboxes from time to time will need to update their presence information and receive notifications based on changes to other players states.  This is all handled through the SG as well.  The concept formerly known as an attachment is piggybacked on top of messages from the Xbox client to the SG called PULSES.  These messages get routed to the Presence server to update an Xbox’s presence information.  The concept formerly known as a tickle makes it to the Xbox the same way, piggybacked on a PULSE.  The SG 
+
+An Xbox leaves a footprint on many servers in the system, so when a player goes away it’s very important that we clean up those resources so they can be used by someone who is playing.  When an Xbox goes offline either by a kick, being timed out, or logging off, the SG sends a Dead Xbox message to the Monitoring Server.  The Monitoring server sends the appropriate messages to the remaining servers to have them clean up resources previously being used by this user.  See their associated specs for details.
+
+Kick messages are used to forcibly remove Xboxes from the system.  The SG handles receiving these messages and removing the security association for a client based on its SGADDR.
+
+Throughout this document servers in the datacenter may be referred to as front door servers meaning they are IIS machines that will eventually talk to INH (In House) servers which run specialized bits and do not run IIS.
+The SG’s view of the world
+The world contains networks, Xboxes, other security gateways, many flavors of servers, and malicious attackers. The SG also assumes there are KDCs, but it does not communicate with those machines directly.
+
+There are two networks, the Internet and the DMZ. Xboxes and malicious attackers are on the Internet. Servers are on the DMZ.  Servers are identified by a unique ID number. Authenticated internet packets whose destination port matches the server’s ID are routed to that server.  Every server is associated with one or more services. Services are the basis for access control (and nothing more). Kerberos tickets presented by an Xbox will determine what services (and therefore what servers) that Xbox may access.
+
+An Xbox establishes a security association with the SG through key exchange and then, through the SG, can communicate with the servers to which it has access.  A server can talk to Xboxes through the SG, and can query the SG for the credentials of the any Xbox.  No one else on the network should be able to talk to the SG.
+IPSec Gateway
+Internet Packet Types
+Four types of packets are accepted from the Internet:
+1.	ARP packet.
+2.	Key Exchange packet (SPI of zero).
+a.	KEYEX_TYPE_XBTOXB_INIT
+b.	KEYEX_TYPE_XBTOXB_RESP
+c.	KEYEX_TYPE_XBTOSG_INIT
+d.	KEYEX_TYPE_SGTOXB_RESP
+e.	KEYEX_TYPE_NATOPEN_INIT
+f.	KEYEX_TYPE_NATOPEN_RESP
+g.	KEYEX_TYPE_DH_GX
+h.	KEYEX_TYPE_HMAC_SHA
+i.	KEYEX_TYPE_KERB_APREQ
+j.	KEYEX_TYPE_KERB_APREP
+k.	KEYEX_TYPE_NULL_APREQ
+l.	KEYEX_TYPE_NULL_APREP
+3.	Security Message packet (IPPROTOCOL_SECMSG).
+a.	SECMSG_TYPE_PULSE
+b.	SECMSG_TYPE_SGTOXB_PULSE
+c.	SECMSG_TYPE_XBTOSG_PULSE
+d.	SECMSG_TYPE_XBTOXB_FORWARD
+e.	SECMSG_TYPE_DELETE
+i.	SECMSG_DELETE_SHUTDOWN
+ii.	SECMSG_DELETE_UNREGISTER
+iii.	SECMSG_DELETE_KICK
+4.	ESPUDP data packet (IPPROTOCOL_(TCP|UDP)).
+
+All packets except ARP messages are in the ESPUDP format.
+DMZ Packet Types
+Three types of packets are accepted from the DMZ:
+1.	ARP packet.
+2.	SgMsg packet (UDP port 0xFFFF).
+a.	SGMSG_TYPE_AUTHDATA_REQ
+b.	SGMSG_TYPE_AUTHDATA_REP
+c.	SGMSG_TYPE_AUTHDATA
+d.	SGMSG_TYPE_SET_QFLAGS_LAZY
+e.	SGMSG_TYPE_SET_QFLAGS_PUSH
+f.	SGMSG_TYPE_SET_QFLAGS_REP
+g.	SGMSG_TYPE_KICK_REQ
+h.	SGMSG_TYPE_KICK_REP
+i.	SGMSG_TYPE_CLIENT_ADD
+j.	SGMSG_TYPE_CLIENT_DEL
+k.	SGMSG_TYPE_CLIENT_UPD
+l.	SGMSG_TYPE_XBTOXB_FORWARD
+3.	Data packet.
+
+Any SECMSG is encrypted via the DH key exchange established from the Key Exchange request.  The rest are normal cleartext IP packets, all of which are on the back end network.
+ARP
+There’s nothing really special about the way we handle ARP packets. We respond to queries for our configured IP addresses, and update a table for addresses of remote hosts. The same code handles ARP for both Internet and DMZ packets.
+Key Exchange and Maintaining a Pulse
+During “key exchange,” the SG uses Kerberos to authenticate Xboxes, and Diffie-Hellmann to exchange 3DES and SHA keys that will be used to encrypt and sign all data packets.
+XB to SG Initiator
+The first packet an Xbox sends to the SG is a key exchange initiator packet. This is an ESPUDP packet with the SPI set to zero. The payload of this packet contains three key exchange entries.
+
+Each key exchange entry starts with a header (see CKeyExHdr) that gives the type and length of the entry.
+
+The first entry must be of type KEYEX_TYPE_XBTOSG_INIT (see CKeyExXbToSgInit) and contains the Xbox’s SPI (different from the SG’s SPI) a set of flags indicating whether or not this Xbox is requesting connection server services, a nonce, and a user permutation DWORD.  Each byte in the DWORD is a set of flags for that user, highest order byte is the first user.
+
+The second entry must be of type KEYEX_TYPE_DH_GX, the Diffie-Hellman g^X value. This is a 96 byte integer.
+
+The last entry must be an APREQ entry containing authentication info. If the SG is running in non-secure mode (only available in the umode SG) the APREQ may be of type KEYEX_TYPE_NULL_APREQ (see CKeyExNullApReq) which contains a bunch of auth data (including a XKERB_AD_XBOX structure) that is accepted only by the user mode version of the SG.
+
+The normal SG requires that the APREQ be of type KEYEX_TYPE_KERB_APREQ, which contains a big blob of stuff I don’t personally understand. 
+Security Association
+Assuming all goes well, the SG creates a security association between the Xbox and itself. The security association is the security information the SG maintains for each active client.
+
+The SG generates a random exponent Y, and then creates the SHA and DES keys based on the value of g^XY, the clients nonce, a nonce generated by the SG, and the Kerberos session key.
+SG Response
+Finally the SG sends the Xbox a key exchange response packet which contains three key exchange entries. 
+
+The first entry is of type KEYEX_TYPE_SGTOXB_RESP (see CKeyExSgToXbResp), which includes a whole heap of information.  See the struct listed at the end of the document for details.  The more important memers include the SPI of the initiator and responder (XB, SG), their associated nonces, the SGADDR, and the IP/Port of the client as seen by the SG.
+
+The second entry is of type KEYEX_TYPE_DH_GX and contains the g^Y value computed while creating the security association.
+
+The last entry is an APREP message. If the client sent a null APREQ, it will be of type KEYEX_TYPE_NULL_APREP and will only contain a SHA of the message.
+
+Normally the APREP will be of type KEYEX_TYPE_KERB_APREP and will contain a bunch of Kerberos goop.
+
+Note that at this point the security association is not considered active, because we cannot be sure the client is correctly authenticated until it sends another packet correctly encrypted and signed with the DH generated keys.
+Secure Messages (Internet)
+ESPUDP data packet
+An ESPUDP packet is composed of an Ethernet header, an IP header, a UDP header, an ESP header, the payload, and the ESP tail. The ESP header and payload are signed, and the payload is encrypted.
+
+The ESP header contains a sequence number. The SG remembers what sequence numbers it has already seen, and drops packets that have been replayed or duplicated.
+
+After checking the sequence numbers, the SG checks the hash of the packet (against the hash provided in the ESP tail) and decrypts the payload. If the hashes don’t match the packet is dropped.
+
+Once a data packet has been authenticated and decrypted, the SG looks up information on the destination server (based on the destination port in the packet), and checks to make sure that the client has access to at least one service on that server. If the client does not have access the packet is dropped.
+
+The SG then translates the ESPUDP into a normal IP packet to be transmitted on the DMZ. The Xbox’s IP address is replaced with an address allocated to the SG on the DMZ. Normally the source port is not translated unless the SG does not have enough DMZ addresses to handle the configured maximum number of clients.  In production, each client will have its own DMZ IP to talk to services on the back end.  If there are not enough IPs then a port other than 1 will be assigned to that client.
+The Pulse
+Now that key exchange is complete and we have a secure connection to the client.  Usually the Xbox will have something to send the SG as it is connecting to the service and will most likely want to do something like establish presence.  However, in the rare case that the Xbox has nothing to do, the first secure message that will be sent is a SECMSG_TYPE_PULSE.  There are two more security messages SECMSG_TYPE_XBTOSG_PULSE and SECMSG_TYPE_SGTOXB_PULSE that are used to maintain a client’s security association on the SG. They are secure ESPUDP packets that contain some payload to identify the message type (listed below). The Xbox and SG use these messages as a secure way to make sure the remote host is alive. Security messages have an IP protocol number of zero.
+
+SECMSG_TYPE_PULSE
+This message will be sent if a newly established SA has no queued up packets to transmit or no packets have been sent to the SG for a while and the SG is not providing connection services.
+From: Xbox client
+To: SG
+
+SECMSG_TYPE_XBTOSG_PULSE
+This lets the SG know that the client is still alive.  State, XNKID, and Title data changes can also be piggy backed on this message.  This pulse is sent in reply to the SGTOXB_PULSE.  It can also be sent if the client hasn’t heard from the SG in the configured timeout time.  It will be sent immediately if the client wishes to send presence update information.
+From: Xbox client
+To: SG
+*This is only sent to SGs providing connection services.
+
+These are data updates that a pulse can carry to the SG.
+
+XBPULSE_USER_INDEX_MASK	0x03    // Specifies which user index changed
+XBPULSE_STATE_CHANGE		0x04    // dwUserState changed
+XBPULSE_XNKID_CHANGE		0x08    // xnkidSession changed
+XBPULSE_TDATA_CHANGE		0x10    // abTitleData changed
+
+
+SECMSG_TYPE_SGTOXB_PULSE
+This lets the client know that the SG received its pulse.  This message can also piggyback tickle information.  This pulse is sent in response to an XBTOSG pulse that contains state changes (listed below).  This will also be sent at a regular time interval configured on the SG if it hasn’t heard anything from the Xbox in that time interval. .This is also the initiating pulse.
+From: SG
+To: Xbox client
+
+What is the algorithm on this behavior?
+If an SG receives any SECMSG for a given client, it updates the security association’s last packet received timestamp which resets the timeout timer.
+Xbox to Xbox connection establishment
+
+One of the coolest features of the Xbox Online service is the ability to let any Xbox talk to any other Xbox regardless of whether or not they are behind a NAT which is very common in many home networks.  This is achieved by an Xbox sending a key exchange request of the following format to the SG.  It is made of 3 parts in this order.  This request may only be made if an Xbox client already has a secure connection to the SG, so no additional key exchange is required.
+
+KEYEX_TYPE_XBTOXB_INIT
+KEYEX_TYPE_HMAC_SHA
+KEYEX_TYPE_NATOPEN_INIT
+
+The SG responds with a key exchange header made of 3 parts that looks like this:
+
+KEYEX_TYPE_XBTOXB_RESP
+KEYEX_TYPE_HMAC_SHA
+KEYEX_TYPE_NATOPEN_RESP
+
+Now a secure SECMSG_TYPE_XBTOXB_FORWARD message is sent to the SG from the client Xbox.  This message contains the SGADDR of the destination Xbox.  The receiving SG does the NAT translation and if the destination Xbox is on a different SG, then the originating SG will send a SGMSG_TYPE_XBTOXB_FORWARD (notice, this is an unsecure message on the datacenter LAN) to the SG that the destination Xbox lives on.  That SG will then send a SECMSG_TYPE_XBTOXB_FORWARD to the destination Xbox.  This will contain the SGADDR of the source Xbox which will allow pier to pier communications to commence.
+
+<diagram to be added later>
+
+SECMSG_TYPE_XBTOXB_FORWARD
+This initiates an Xbox to Xbox forward packet request which will exercise the NAT traversal code and establish a pier to pier connection between two Xbox clients.  This message is also used to send the destination Xbox the source Xbox’s SGADDR.
+From: Xbox client
+To: SG
+	-or-
+From: SG
+To: Xbox client
+Xboxes offline
+Xboxes can go offline in a variety of ways.  
+1.	An Xbox can politely log off at which point it lets the SG know it is going away.  The Xbox sends the SG a SECMSG_TYPE_DELETE with one of the reasons listed below.
+2.	It can be kicked offline via a SGMSG_TYPE_KICK_REQ from another server at which point the SG lets the client know that it is being removed from the system.  
+3.	When a client times out, the SG essentially tells itself that a client is no longer around and deletes the security association for the timed out client.
+4.	The Xbox can re-initiate a key exchange which will overwrite its old security association.
+
+SECMSG_TYPE_DELETE
+This message is sent from one Xbox to another Xbox or from and Xbox to the SG to let the other side know that the security association should be deleted. The reason is included as part of the message and is one of the SECMSG_DELETE_* values.
+From: SG or Xbox client
+To: Xbox client or SG (Port 3074)
+
+SECMSG_DELETE_SHUTDOWN
+This dwReason is part of a SECMSG_TYPE_DELETE.  When an Xbox politely logs off (XOnlineShutdown), this message is sent to the SG which will then remove its security association.
+From: Xbox client
+To: SG (Port 3074)
+
+SECMSG_DELETE_UNREGISTER
+This dwReason is part of the SECMSG_TYPE_DELETE message that is sent from one XB to another XB when XNetUnregisterKey is called and forcibly closes the security associations registered using that key.
+From: Xbox client
+To: Xbox client
+
+SECMSG_DELETE_KICK
+This dwReason is part of a SECMSG_TYPE_DELETE.  This message lets the client know that it has been kicked.
+From: SG
+To: Xbox client
+
+SgMsg packet (DMZ)
+SgMsg packets are used by servers in the DMZ for a variety of reasons.  They can be used to confirm the identity of an Xbox client.  They are used to send and receive notifications from the SG to the notification server.  They facilitate kicking users offline, updating the presence state of a client and forwarding packets from one Xbox to another, but only in the context of users on different data centers.  The SgMsg packets are UDP packets sent on port 0xFFFF. Like the key exchange messages, SgMsg packets contain entries described by a header (see CSgMsgHdr) that contains a type and length.  The types of SgMsg’s are listed below:
+Authentication
+
+The request contains one entry of type SGMSG_TYPE_AUTHDATA_REQ. The entry (see CSgMsgAuthReq) contains a request number (which will identify the response) and the DMZ address and port of the Xbox in question.
+
+The response contains either one or two entries, depending on whether or not auth data was found. The first entry is of type SGMSG_TYPE_AUTHDATA_REP (see CSgMsgAuthRep) which contains the request number from the query, the DMZ IP and port of the Xbox, the Internet IP of the Xbox and a flag that is set to TRUE if no auth data was found.
+
+If auth data was found, the next entry contains the SGMSG_TYPE_AUTHDATA (CAuthData)
+structure stored in the payload.
+
+SGMSG_TYPE_AUTHDATA_REQ
+From: A datacenter server requesting authentication info for a particular user.  (list…)
+To: SG (Port 0xFFFF)
+
+SGMSG_TYPE_AUTHDATA_REP
+This message will piggy back a SGMSG_TYPE_AUTHDATA in response to a SGMSG_TYPE_AUTHDATA_REQ if there was a valid client to report on.  If the SPI asked for in the AUTHDATA_REQ is not present on the SG, a flag is set in this structure, but the reply is still sent.
+From: SG (Port 0xFFFF)
+To: The datacenter server that sent the original SGMSG_TYPE_AUTHDATA_REQ (Port 0xFFFF)
+
+SGMSG_TYPE_AUTHDATA
+This message is an attachment to the SGMSG_TYPE_AUTHDATA_REP message.  It is never sent by itself.
+From: SG
+To: Whichever datacenter server sent the corresponding SGMSG_TYPE_AUTHDATA_REQ.
+Notification
+
+Whenever the notification server has a message to send an Xbox, something like a match request or another buddy coming online, these messages are used to let the SG know to send the Xbox client its notification.  Both the LAZY and PUSH messages use the CSgMsgSetQFlagsReq data structure.
+
+SGMSG_TYPE_SET_QFLAGS_LAZY
+This is a ‘lazy’ tickle in that it takes no priority and can be sent to the client at the next available pulse.  It is UDP.
+From: Notification server front door (Port 0xFFFF)
+To: SG (Port 0xFFFF)
+
+SGMSG_TYPE_SET_QFLAGS_PUSH
+This is essentially a tickle that gets pushed immediately.  When the SG receives this message, it sends a pulse with this tickle immediately instead of waiting for the next pulse cycle.  It is UDP.
+From: Notification server front door (Port 0xFFFF)
+To: SG (Port 0xFFFF)
+
+SGMSG_TYPE_SET_QFLAGS_REP
+This confirms to the notification server that the SG received the original message sent by said notification server.
+From: SG (Port 0xFFFF)
+To: Notification server front door that sent a SGMSG_TYPE_SET_QFLAGS_PUSH or a SGMSG_TYPE_SET_QFLAGS_LAZY (Port 0xFFFF)
+Kicking Xboxes Offline
+
+When tickets expire or someone is being naughty, Xboxes may be kicked off the digital playground.  This is done with a single message from the presence INH server.
+
+SGMSG_TYPE_KICK_REQ
+This message notifies the SG that a user’s security association should be immediately deleted.  This kick is only SGADDR specific, so only entire machines can be kicked, not just one user on an Xbox.
+From: Presence INH (Port 0xFFFF)
+To: SG (Port 0xFFFF)
+
+SGMSG_TYPE_KICK_REP
+This is a reply to the notification server that the Xbox has been kicked
+From: SG (Port 0xFFFF)
+To: Presence INH (Port 0xFFFF)
+Presence Update
+
+When an Xbox logs on, it has to establish its presence in the online service.  Once the key exchange is complete, the SG now knows that a Xbox is online.  The Xbox generates a SGMSG_TYPE_XBTOSG_PULSE message to the SG with an appropriate attachment.  At this time the SG will generate an HTTP POST that goes to the presence server front door to establish presence for this client.  
+
+SG kernel mode to user mode communication
+The SG lives as two parts, a kernel mode driver (sg.sys) and a user mode service (sgsvc.exe).  The kernel mode driver handles all of the packet forwarding.  The user mode service handles perf counters, presence server communication, and monitoring server communication.  The following messages are sent between these two parts to enable communication between the kernel and user mode parts.
+
+SGMSG_TYPE_CLIENT_ADD (Internal communication between the two components)
+This message prompts the SGSVC to generate a presence update message to add an Xbox to the list of users currently online.  This ADD is user specific.
+From: SG.SYS (kernel mode)
+To: SGSVC.EXE (user mode)
+
+SGMSG_TYPE_CLIENT_DEL (Internal communication between the two components)
+This message prompts the SGSVC to generate a presence update message to delete an Xbox from the list of users currently online.  This DEL is user specific
+From: SG.SYS (kernel mode)
+To: SGSVC.EXE (user mode) -- Internal communication between the two components
+
+SGMSG_TYPE_CLIENT_UPD (Internal communication between the two components)
+Internal communication between the sg.sys and SGSVC.  SGSVC batches these updates every so often sends a POST to the presence front door with updated presence information.  This message is sent for every SECMSG_TYPE_XBTOSG_PULSE received that contains updated user presence state information.
+From: SG.SYS (kernel mode)
+To: SGSVC.EXE (user mode) 
+Forwarding Packets
+Forwarding packets from one Xbox to another involves encrypted and non encrypted message flow, potentially.  The SGMSG associated with it is for communicating between two different SGs in the data center because said Xboxes exist on different SGs.  If both Xboxes that wanted to forward packets were on the same SG, this message would not be used.
+
+SGMSG_TYPE_XBTOXB_FORWARD
+This message initiates an XB to XB forward where one Xbox needs to find out how to talk to another Xbox.  This does not carry game data.  It only serves to establish a peer to peer connection between two Xboxes
+From: Xbox or SG
+To: SG or Xbox
+Standard Flow: XB->SG, SG->SG (only if the destination XB is on a different SG), SG->XB
+Never Xbox to Xbox
+
+An Xbox will cause this code path to be followed under the following scenarios:
+•	Joining a game session
+When this scenario happens, the joining Xbox (XB1) gets the XNKID of a game session (on XB2) via match making client APIs (see the Matchmaking API spec).  XB1 then calls XNetRegisterKey with the XNKID of the session XB1 wants to join and a XNKEY for security.  The XNKEY is a Diffe-Hellman key.  XB1 then calls XNetXnAddrToInAddr with the XNADDR and XNKID to get an IN_ADDR.  XNetRegisterKey actually exercises the SG code that will do the key exchange between the two Xboxes and resolve NAT traversal if necessary.  During this code execution, SGMSG_TYPE_XBTOXB_FORWARD messages will be sent between SGs if XB1 and XB2 have their SPIs on different SGs.  Once XB1 gets the IN_ADDR of XB2, it tries to talk to it via that address via the secure net stack.  If there is no response on first contact to XB2, XB1 send a SECMSG_TYPE_XBTOXB_FORWARD message to XB2 via the SG to establish connectivity.  This continues until all subsequent timeouts for the client expire or a secure connection is established between XB1 and XB2.
+Data packet (DMZ)
+When the SG receives a data packet on the DMZ it uses the destination address (and possibly port) of the packet to look up the appropriate security association. Then it reverses the process described for Internet data packets to create an encrypted and signed ESPUDP packet which is then transmitted on the Internet.
+Implementation Details
+NDIS Driver
+The Security Gateway is built as an NDIS intermediate driver, SG.SYS and a user mode service SGSVC.EXE. NDIS is the lowest layer of the Windows network stack. There are three types of NDIS drivers. NDIS miniport drivers control the actual NIC. NDIS protocol drivers, such as TCPIP.SYS implement network protocols on top of the miniport drivers. An NDIS intermediate driver sits in between the miniport driver and the protocol driver. Implementing the SG at this level allows us to talk to the network with very low overhead and prevents non-authenticated Internet packets from ever reaching the higher level network drivers. 
+
+For Internet adapters, there will be no protocol drivers above the SG. Packets are dropped, processed by the SG as part of key exchange, or decrypted and forwarded to the DMZ.
+
+On DMZ adapters TCP/IP will be bound on top of the SG in the security gateway service described later. Packets on the DMZ that are not bound for the internet may be passed up to TCPIP.SYS.
+
+There are three major interfaces implemented in SG.SYS. The NDIS protocol interface is used to talk to the miniport driver (SG looks like an NDIS protocol driver to the miniport). The NDIS miniport interface is used to talk to TCPIP.SYS (to which SG looks like a miniport driver). The SG IOCTL interface allows a user mode service to configure and control SG.SYS.
+
+
+Crypto hardware
+We have a board called the BCM5820 that is supposed to be able to offload the computationally intensive cryptographic algorithms from the CPU. This includes 3DES encryption/decryption, SHA-HMAC computations and exponentiation for Diffie-Hellmann.
+
+There is a hardware driver that comes with this board that SG.SYS will call to perform crypto operations.
+Admin
+A user mode command line utility called SGADMIN.EXE configures and controls SG.SYS. Sgadmin can install and uninstall the security gateway.  Use the following commands to do so
+
+sgadmin install ms_sg X:\sgroot\netsg.inf
+
+sgadmin uninstall ms_sg
+
+SGSVC
+SGSVC is an NT service application that runs in addition to the sg.sys.  This service is a user mode application that does things a kernel mode driver is not suited to.  This includes keeping track of performance counters, and sending TCP messages to the monitoring server and presence server front door.  Any message that the SG generates itself (dead xbox and presence updates) is sent via this service.  Everything else the SG transmits is essentially traffic being routed to and from Xboxes and data center servers and never originates at the SG.  This service also automatically configures the sg.sys driver when it is started.  This way the service can be configured to automatically start when the machine boots which will automatically configure the kernel mode driver in the event of a reboot.  The service does not automatically install the sg.sys driver.  This service depends on sgperf.dll which must be registered in order for the service to start successfully.  Before running this service for the first time, the sg.sys driver should be installed as instructed above, and the service should be installed via the following command:
+
+sgsvc –install
+
+The perf counters that this service provides are:
+
+…
+Test related features and utilities
+VLAN
+Vlan (Virtual LAN) is a network simulator that allows test programs to create named virtual networks. 
+
+The VLAN.SYS device driver is an NDIS intermediate driver that acts as a bridge between virtual LANs and real LANs. This allows tests involving a mix of real and simulated nodes. For example, a simulated Xbox can allocate a real DHCP address.
+
+There is a user mode version of the SG, SGVLAN.EXE, which uses the VLAN library. 
+Non-secure mode
+SGVLAN.EXE (but not SG.SYS) supports a non-secure mode where the normal Kerberos credentials can be replace with a null authenticator that gives access to all services. This allows tests of non-auth related scenarios to run without having to use real accounts or a KDC.  This mode is only supported in SGVLAN so that there is no way for a real SG to be switched into this mode.
+
+1)	Xbox to Xbox Forward
+a.	Buddy accept propagates a XBTOXB NAT traversal
+b.	Same test for every operation that requires a pier to pier resolution
+i.	Buddy Accept
+ii.	Game invitation Accept
+iii.	Joining a game session
+2)	Authentication
+a.	Any given service can get client authorization data for a given SPI
+b.	Client auth requests for SPI’s that are offline politely fail
+c.	Client auth requests for SPI’s that have expired fail
+3)	NAT resolution
+a.	All of the above tests pass for an Xbox behind each NAT config
+
+Configuration
+Single values:
+Name	Units/Type	Min	Max	Default	Required
+EnableCryptoOffload	Flag	0	1	0	No
+IpHdrTos		0	255	0	No
+IpHdrTtl		0	255	64	No
+EspReplayWindow		1	0x2FFFF	1024	No
+KerberosApReqDeltaInMinutes	Minutes	1	24*60	5	No
+DesKeySize	Bytes	8	24	24	No
+SpiFlow	Flag	0	1	0	No
+SpiFlowDataLimit	Bytes	0	1500	0	No
+HashTableOverheadInPercent		20	200	60	No
+SgToXbScanFrequencyInSeconds	Seconds	1	60*60	15	No
+SgToXbTimeoutInSeconds	Seconds	1	60*60	120	No
+SgToXbKeyExTimeoutInSeconds	Seconds	1	60*60	20	No
+SgToXbPulseTimeoutInSeconds	Seconds	1	60*60	20	No
+XbToSgTimeoutInSeconds	Seconds	1	65535	120	No
+XbToSgPulseTimeoutInSeconds	Seconds	1	65535	20	No
+SpiWatchdogTimeoutInSeconds	Seconds	0	60*60	10	No
+ClientLimit		1	0xFFFF	5000	No
+ClientHistoryLimit		1	0x20000	10000	No
+ClientPortLimit		16	1024	64	No
+ArpRequestRetries		1	10	4	No
+ArpRexmitTimeoutInSeconds	Seconds	1	10	2	No
+ArpPositiveTimeoutInSeconds	Seconds	1	60*60	600	No
+ArpNegativeTimeoutInSeconds	Seconds	1	60*60	60	No
+EnableConnectionServices	Flag	0	1	0	No
+MonitoringServerTimeoutInSeconds	Seconds	0	3600	60	No
+					
+
+Compound values:
+
+NetworkInterface
+Type		Internet	Datacenter		Yes
+Ip	IP address				Yes
+IpEnd	IP address				No
+IpMask	IP mask				Yes
+IpGateway	IP address				Yes
+IpAdmin	IP address				Yes for Datacenter interfaces
+
+Site
+Key	Compound value				No
+
+Key
+Version					Yes
+Data	16 byte hex encoded number				Yes
+
+Service
+Id					Yes
+Name	String				Yes
+
+Server
+Id					Yes
+Ip	IP address				Yes
+Port	IP port				Yes
+
+PresenceServer
+Ip	IP address				Yes
+Port	IP port				Yes
+
+MonitoringServer
+Ip	IP address				Yes
+Port	IP port				Yes
+
+Network Headers
+
+struct CKeyExHdr
+{
+    // Definitions -------------------------------------------------------------------
+
+    #define KEYEX_TYPE_XBTOXB_INIT  0x0100  // CKeyExXbToXb | DH_GX | HMAC_SHA
+    #define KEYEX_TYPE_XBTOXB_RESP  0x0101  // CKeyExXbToXb | DH_GX | HMAC_SHA
+    #define KEYEX_TYPE_XBTOSG_INIT  0x0102  // CKeyExXbToSgInit | DH_GX | APREQ
+    #define KEYEX_TYPE_SGTOXB_RESP  0x0103  // CKeyExSgToXbResp | DH_GX | APREP
+    #define KEYEX_TYPE_NATOPEN_INIT 0x0104  // CKeyExNatOpen
+    #define KEYEX_TYPE_NATOPEN_RESP 0x0105  // CKeyExNatOpen
+
+    #define KEYEX_TYPE_DH_GX        0x0110  // diffie-hellman g^X (or g^Y)
+    #define KEYEX_TYPE_HMAC_SHA     0x0111  // HMAC-SHA-1 digest (XbToXb)
+    #define KEYEX_TYPE_KERB_APREQ   0x0112  // CKeyExKerbApReq (XbToSg)
+    #define KEYEX_TYPE_KERB_APREP   0x0113  // CKeyExKerbApRep (SgToXb)
+    #define KEYEX_TYPE_NULL_APREQ   0x0114  // CKeyExNullApReq (XbToSg; insecure; test only)
+    #define KEYEX_TYPE_NULL_APREP   0x0115  // CKeyExNullApRep (SgToXb; insecure; test only)
+
+    // Data --------------------------------------------------------------------------
+
+    WORD            _wType;             // See KEYEX_TYPE_* above
+    WORD            _cbEnt;             // Size of this entry (including header)
+};
+
+struct CKeyExXbToSgInit : public CKeyExHdr
+{
+    // Definitions -----------------------------------------------------------------------
+
+    #define XSIF_CONNECTION_SERVICE 0x00000001  // Initiator requests connection service
+
+    #define KEYEX_USER_GUEST_MASK         0x1F
+    #define KEYEX_USER_PERMUTE_MASK       0x20
+    #define KEYEX_USER_PERMUTATION_SHIFT     6
+    
+    // Data ------------------------------------------------------------------------------
+
+    DWORD           _dwFlags;                   // See XSIF_* above
+    DWORD           _dwSpiInit;                 // SPI of the initiator
+    BYTE            _abNonceInit[8];            // Nonce of the initiator
+    DWORD           _dwUserPerm;                // Permutation and guest bits for all 4 users
+};
+
+struct CKeyExSgToXbResp : public CKeyExHdr
+{
+    // Definitions -----------------------------------------------------------------------
+
+    #define SXRF_ENCRYPT_DES        0x00000001  // SG wants DES encryption
+    #define SXRF_ENCRYPT_3DES       0x00000002  // SG wants 3DES encryption
+
+    // Data ------------------------------------------------------------------------------
+
+    DWORD           _dwFlags;                   // See SXRF_* above
+    DWORD           _dwSpiInit;                 // SPI of the initiator
+    DWORD           _dwSpiResp;                 // SPI of the responder
+    BYTE            _abNonceInit[8];            // Nonce of the initiator
+    BYTE            _abNonceResp[8];            // Nonce of the responder
+    WORD            _wXbToSgTimeoutInSecs;      // Secs of no inbound data/pulse before disconnecting
+    WORD            _wXbToSgPulseTimeoutInSecs; // Secs of no outbound data/pulse before sending SECMSG_TYPE_XBTOSGPULSE
+    SGADDR          _sgaddrInit;                // SGADDR assigned to the initiator
+    IN_ADDR         _inaInit;                   // IP address of initiator (as seen by SG)
+    WORD            _wPortInit;                 // IP port of initiator (as seen by SG)
+};
+
+struct CKeyExKerbApReq : public CKeyExHdr
+{
+    // Definitions -----------------------------------------------------------------------
+
+    #define CBKERBAPREQ             800         // Maximum size of Kerberos Ap request
+
+    // Data ------------------------------------------------------------------------------
+
+    BYTE            _ab[CBKERBAPREQ];           // Kerberos AP request
+};
+
+struct CKeyExKerbApRep : public CKeyExHdr
+{
+    // Definitions -----------------------------------------------------------------------
+
+    #define CBKERBAPREP             800         // Maximum size of Kerberos Ap reply
+
+    // Data ------------------------------------------------------------------------------
+
+    BYTE            _ab[CBKERBAPREP];           // Kerberos AP reply
+};
+
+struct CKeyExNullApReq : public CKeyExHdr
+{
+    BYTE            _abSha[20];                 // SHA of the rest of key-exchange message
+    LARGE_INTEGER   _liTime;                    // Authenticator time of client
+    CAuthData       _AuthData;                  // CAuthData of client
+};
+
+struct CKeyExNullApRep : public CKeyExHdr
+{
+    BYTE            _abSha[20];                 // SHA of the rest of key-exchange message
+};
+
+struct CSecMsgHdr
+{
+    // Definitions -----------------------------------------------------------------------
+
+    #define SECMSG_TYPE_DELETE          0x0200  // CSecMsgDelete
+    #define SECMSG_TYPE_PULSE           0x0201  // CSecMsgPulse
+    #define SECMSG_TYPE_XBTOSG_PULSE    0x0202  // CSecMsgXbToSgPulse
+    #define SECMSG_TYPE_SGTOXB_PULSE    0x0203  // CSecMsgSgToXbPulse
+    #define SECMSG_TYPE_XBTOXB_FORWARD  0x0204  // CSecMsgXbToXbForward
+
+    // Data ------------------------------------------------------------------------------
+
+    WORD            _wType;                     // See SECMSG_TYPE_* above
+    WORD            _cbEnt;                     // Size of this entry (including header)
+
+};
+
+struct CSecMsgDelete : public CSecMsgHdr
+{
+    // Definitions -----------------------------------------------------------------------
+
+    #define SECMSG_DELETE_SHUTDOWN      0x0000  // Client is shutting down or logging off
+    #define SECMSG_DELETE_UNREGISTER    0x0001  // Client unregistered key
+    #define SECMSG_DELETE_KICK          0x0002  // Client has been kicked off the system
+
+    // Data ------------------------------------------------------------------------------
+
+    DWORD           _dwReason;                  // See SECMSG_DELETE_* above
+
+};
+
+struct CSecMsgPulse : public CSecMsgHdr
+{
+    // No additional data members
+};
+
+struct CSecMsgXbToSgPulse : public CSecMsgHdr
+{
+    // Definitions -----------------------------------------------------------------------
+
+    #define XBPULSE_USER_INDEX_MASK     0x03    // Specifies which user index changed
+    #define XBPULSE_STATE_CHANGE        0x04    // dwUserState changed
+    #define XBPULSE_XNKID_CHANGE        0x08    // xnkidSession changed
+    #define XBPULSE_TDATA_CHANGE        0x10    // abTitleData changed
+
+    // Data ------------------------------------------------------------------------------
+
+    DWORD           _dwSeqAck;                  // Acknowledgement sequence number
+
+    // The rest of this entry is filled with a padded series of changes.  The first byte 
+    // contains the user-index (low two bits), and an indication of what else follows.
+    // If the STATE_CHANGE bit is set, four bytes of dwUserState comes next.  Then if
+    // the XNKID_CHANGE bit is set, eight bytes of XNKID comes next.  Then if the 
+    // TDATA_CHANGE bit is set, the title data comes next.  The size of the title data
+    // is encoded in one byte and the contents comes next.
+
+};
+
+struct CSecMsgSgToXbPulse : public CSecMsgHdr
+{
+    // Definitions -----------------------------------------------------------------------
+
+    #define SGPULSE_USER_INDEX_MASK     0x03    // Specifies which user index changed
+    #define SGPULSE_QFLAGS_CHANGE       0x04    // dwQueueFlags changed
+
+    // Data ------------------------------------------------------------------------------
+
+    DWORD           _dwSeqAck;                  // Acknowledgement sequence number
+
+    // The rest of this entry is filled with a padded series of changes.  The first byte
+    // contains the user-index (low two bits), and an indication of what else follows.
+    // If the QFLAGS_CHANGED bit is set, four bytes of dwQueueFlags comes next.
+
+};
+
+struct CSecMsgXbToXbForward : public CSecMsgHdr
+{
+    SGADDR          _sgaddr;                    // SGADDR of the target client
+
+    // The rest of this entry contains the actual message being forwarded.
+};
+
+struct CSgMsgHdr
+{
+    // Definitions -------------------------------------------------------------------
+
+    #define SGMSG_TYPE_AUTHDATA_REQ     0x0300  // CSgMsgAuthReq
+    #define SGMSG_TYPE_AUTHDATA_REP     0x0301  // CSgMsgAuthRep
+    #define SGMSG_TYPE_AUTHDATA         0x0302  // CAuthData in the payload
+    #define SGMSG_TYPE_SET_QFLAGS_LAZY  0x0303  // CSgMsgSetQFlagsReq
+    #define SGMSG_TYPE_SET_QFLAGS_PUSH  0x0304  // CSgMsgSetQFlagsReq
+    #define SGMSG_TYPE_SET_QFLAGS_REP   0x0305  // CSgMsgSetQFlagsRep
+    #define SGMSG_TYPE_KICK_REQ         0x0305  // CSgMsgKickReq
+    #define SGMSG_TYPE_KICK_REP         0x0306  // CSgMsgKickRep
+    #define SGMSG_TYPE_CLIENT_ADD       0x0307  // CSgMsgClient
+    #define SGMSG_TYPE_CLIENT_DEL       0x0308  // CSgMsgClient
+    #define SGMSG_TYPE_CLIENT_UPD       0x0309  // CSgMsgClient
+    #define SGMSG_TYPE_XBTOXB_FORWARD   0x030A  // CSgMsgXbToXbForward
+
+    // Data --------------------------------------------------------------------------
+
+    WORD            _wType;                     // See SGMSG_TYPE_* above
+    WORD            _cbEnt;                     // Size of this entry (including header)
+};
+
+struct CSgMsgAuthReq : public CSgMsgHdr
+{
+    DWORD           _dwReqNum;                  // Request number from requester
+    IN_ADDR         _ipaZ;                      // IP address of the client on the DMZ
+    WORD            _ipportZ;                   // IP port of the client on the DMZ
+};
+
+struct CSgMsgAuthRep : public CSgMsgHdr
+{
+    // Definitions -----------------------------------------------------------------------
+
+    #define CBSGAUTHREPMSG  (sizeof(CSgMsgAuthRep)+sizeof(CSgMsgHdr)+sizeof(CAuthData))
+
+    // Data ------------------------------------------------------------------------------
+
+    DWORD           _dwReqNum;                  // Copy of _dwReqNum from request
+    IN_ADDR         _ipaI;                      // IP address of the client on the Internet
+    IN_ADDR         _ipaZ;                      // IP address of the client on the DMZ
+    WORD            _ipportZ;                   // IP port of the client on the DMZ
+    BYTE            _fNotFound;                 // TRUE if client not found (no auth-data enclosed)
+};
+
+struct CSgMsgSetQFlagsReq : public CSgMsgHdr
+{
+    SGADDR          _sgaddr;                    // SGADDR of the client
+    ULONGLONG       _qwUserId;                  // User Id of the user
+    DWORD           _dwQFlags;                  // User flags to set
+    DWORD           _dwSeqQFlags;               // Sequence number of this update
+};
+
+struct CSgMsgSetQFlagsRep : public CSgMsgHdr
+{
+    SGADDR          _sgaddr;                    // SGADDR of the client
+    ULONGLONG       _qwUserId;                  // User id of the user
+    DWORD           _dwSeqQFlags;               // Sequence number of this update
+    BYTE            _fNotFound;                 // TRUE if client not found
+    BYTE            _fNoSuchUser;               // TRUE if SG doesn't know about qwUserId
+};
+
+struct CSgMsgKickReq : public CSgMsgHdr
+{
+    SGADDR          _sgaddr;                    // SGADDR of the client to kick
+};
+
+struct CSgMsgKickRep : public CSgMsgHdr
+{
+    SGADDR          _sgaddr;                    // SGADDR of the client that was kicked
+    BYTE            _fNotFound;                 // TRUE if client not found
+};
+
+struct CSgMsgClient : public CSgMsgHdr
+{
+    // Definitions -----------------------------------------------------------------------
+
+    struct CUpdate
+    {
+        ULONGLONG   _qwUserId;                  // User Id of the user
+        DWORD       _dwPState;                  // Presence state
+        XNKID       _xnkid;                     // Game session user is currently playing
+        UINT        _cbData;                    // Count of bytes of title data
+        BYTE        _abData[MAX_TITLE_STATE_BYTES]; // Custom presence title data
+    };
+
+    // Data ------------------------------------------------------------------------------
+
+    SGADDR          _sgaddr;                    // SGADDR of the client
+
+    // The rest of this entry contains a series of CUpdate records associated with the client,
+    // if the type is SGMSG_TYPE_CLIENT_UPD.
+};
+
+struct CSgMsgXbToXbForward : public CSgMsgHdr
+{
+    SGADDR          _sgaddr;                    // SGADDR of the target client
+    
+    // The rest of this entry contains the actual message being forwarded.
+};
+
+
+
+struct SGADDR
+{
+    BYTE        bFlags;             // Reserved for future use
+    BYTE        bDatacenter;        // Datacenter that owns the SG
+    IN_ADDR     inaSg;              // IP address of the SG for the client
+    DWORD       dwSpiSg;            // Psueudo-random identifier assigned by the SG
+    PUID        puidXb;             // PUID of the client machine account
+};
+  
+Sample INI file
+
+; ----------------------------------------------------------------------------------------
+; Security Gateway Configuration
+;
+; The format of this file is a series of key/value pairs, separated by one or more spaces.
+; The key part is a string, the value part can either be a string or a list.  A list is
+; simply a series of key/value pairs enclosed in braces.  The values in a list can contain
+; more lists for arbitrary nesting.  A value may be enclosed in double-quotes (") if it 
+; contains spaces which should be considered part of the value.  The expected type of a 
+; value depends on which key it is a part of and its context.
+;
+; Finally, comments can be added on any line by prepending it with a semicolon.
+; ----------------------------------------------------------------------------------------
+
+; ----------------------------------------------------------------------------------------
+; Client Configuration
+;
+; This section specifies the maximum number of simultaneous clients that can be supported,
+; as well as the number of past clients that are remembered to defend against replaying
+; valid key-exchange initiator packets repeatedly.
+; ----------------------------------------------------------------------------------------
+
+ClientLimit                     256      ; Maximum simultanous clients
+
+; ----------------------------------------------------------------------------------------
+; Network Interfaces
+;
+; This section specifies the set of network interfaces the gateway is connected to.
+; There must be at least one Internet and one Datacenter Network Interface defined.
+; ----------------------------------------------------------------------------------------
+
+
+NetworkInterface 
+{ 
+    Type                Datacenter      ; Interface is connected to the Internet
+    Ip                  10.51.1.3 ; Starting IP for interior IPs assigned to client connections
+    IpEnd               10.51.254.254 ; Ending IP for interior IPs assigned to client connections
+    IpAdmin             10.51.1.2  ; Static IP address of this interface
+    IpMask              255.255.0.0	    ; Subnet mask of this interface
+    IpGateway           10.51.1.1 ; Gateway of this interface
+    VLan				sg1@Nic/1
+    Lan                "Intel 8255x-based PCI Ethernet Adapter (10/100)"; VLan this interface is connected to
+}
+
+NetworkInterface 
+{ 
+    Type                Internet        ; Interface is connected to the Internet
+    Ip                  192.168.86.35    ; Static IP address of this interface
+    IpMask              255.255.255.224 ; Subnet mask of this interface
+    IpGateway           192.168.86.62   ; Gateway of this interface
+    VLan				sg1@Nic/2
+    Lan                "Intel(R) PRO/100 S Server Adapter #2"; VLan this interface is connected to
+}
+
+; ----------------------------------------------------------------------------------------
+; Sites
+;
+; Kerberos defines the concept of a site, and a reference to a site is carried inside
+; the ticket presented by a client during key exchange.  This section specifies the
+; set of sites that this gateway is configured to accept, along with the pre-shared
+; keys needed to crack tickets for that site.
+;
+; Note: This section should be stored in a protected location on the security gateway
+;       computer as it contains the master keys necessary for a client to spoof tickets.
+; ----------------------------------------------------------------------------------------
+
+Site 
+{ 
+    Id                  1               ; Kerberos unique identifier of this site
+    Key                                 ; Preshared key for this site
+    { 
+        Version         0               ; This is the version of this key
+        Data            38AB83BD2FF55468EBE92D0A5646438E
+    } 
+    Key                                 ; Another preshared key for this site
+    {   
+        Version         1               ; This is the version of this key
+        Data            38AB83BD2FF55468EBE92D0A5646438E
+    } 
+} 
+
+Site 
+{ 
+    Id                  2               ; Kerberos unique identifier of this site
+    Key                                 ; Preshared key for this site
+    { 
+        Version         0               ; This is the version of this key
+        Data            38AB83BD2FF55468EBE92D0A5646438E
+    } 
+    Key 
+    {   
+        Version         1               ; This is the version of this key
+        Data            38AB83BD2FF55468EBE92D0A5646438E
+    }
+}
+
+; ----------------------------------------------------------------------------------------
+; Services
+;
+; This section specifies the Id and Name of each service that any of the servers
+; behind the gateway provide.  There is a maximum of 32 services that can be specified.
+; Note that only those services which are referenced by the Servers section need be
+; listed here.
+; ----------------------------------------------------------------------------------------
+
+Service 
+{ 
+    Id                  1               	; Id of the service
+    Name                XONLINE_PRESENCE_SERVICE ; Name of the service
+}
+
+Service 
+{ 
+    Id                  4               	; Id of the service
+    Name                XONLINE_BILLING_SERVICE ; Name of the service
+}
+
+Service 
+{ 
+    Id                  5               	; Id of the service
+    Name                XONLINE_USER_ACCOUNT_SERVICE ; Name of the service
+}
+
+Service 
+{ 
+    Id                  6               	; Id of the service
+    Name                XONLINE_MATCHMAKING_SERVICE ; Name of the service
+}
+
+
+
+; ----------------------------------------------------------------------------------------
+; Servers
+; 
+; Each server in the datacenter is assigned an Id that the client uses as the destination
+; port to address UDP or TCP packets.  This port is used to route the packet to the
+; given server on the datacenter.  Note that each server must have a unique Ip/Port pair.
+; That is, it is illegal for two server records to point to the same Ip/Port.  It is
+; acceptable, however, to have two server records point to the same Ip on different Ports.
+; ----------------------------------------------------------------------------------------
+
+
+PresenceServer
+{
+    Ip                          10.1.1.24     ; VIP of the Presence/Notification Front door boxes
+    Port                        80            ; Port of the presence server
+}
+
+MonitoringServer
+{
+    Ip                          10.1.1.37    ; real IP of monitoring server #1
+    Port                        4002         ; Port of monitoring server
+}
+
+MonitoringServer
+{
+    Ip                          10.1.1.38    ; real IP of monitoring server #1
+    Port                        4002         ; Port of monitoring server
+}
+
+
+
+Server 
+{   
+    Id                  1               	; The Id of this server (dest port to client)
+    Ip                  10.1.1.24			; Ip of server in datacenter
+    Port                80	            	; Port of server in datacenter
+    Service             XONLINE_PRESENCE_SERVICE ; Service this server provides
+}
+
+Server 
+{   
+    Id                  4               	; The Id of this server (dest port to client)
+    Ip                  10.1.1.21    		; Ip of server in datacenter
+    Port                80              	; Port of server in datacenter
+    Service             XONLINE_BILLING_SERVICE ; Service this server provides
+}
+
+Server 
+{   
+    Id                  5               	; The Id of this server (dest port to client)
+    Ip                  10.1.1.20	    	; Ip of server in datacenter
+    Port                80              	; Port of server in datacenter
+    Service             XONLINE_USER_ACCOUNT_SERVICE ; Service this server provides
+}
+
+Server 
+{   
+    Id                  6               	; The Id of this server (dest port to client)
+    Ip                  10.1.1.26		   	; Ip of server in datacenter
+    Port                80	            	; Port of server in datacenter
+    Service             XONLINE_MATCHMAKING_SERVICE ; Service this server provides
+}
+
+
+SpiFlow			1
+SpiFlowDataLimit	255

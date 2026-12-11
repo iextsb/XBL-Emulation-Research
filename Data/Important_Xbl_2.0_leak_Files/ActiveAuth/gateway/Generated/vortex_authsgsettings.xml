@@ -1,0 +1,5 @@
+<appSettings>
+  <add key="AuthSGInstance" value="vortex" />
+  <add key="EnableRequestPipelining" value="true" />
+  <add key="MaxConcurrentConnections" value="0" />
+</appSettings>

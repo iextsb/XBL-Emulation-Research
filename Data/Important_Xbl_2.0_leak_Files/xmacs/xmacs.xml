@@ -1,0 +1,1943 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Source name="xmacs">
+
+    <!-- Edge Events -->
+    <Events minimumId="10000" maximumId="14999">
+
+        <!-- Add new events here.  Ids must be in the specified range, -->
+        <!-- and must be unique across all ids  from  this  <Source /> -->
+        
+        <Event id="10000">
+            <Name>XMACS_FAILED_TO_GET_USER_ID_FOR_PASSPORT_ID</Name>
+            <Severity>Warning</Severity>
+            <Cause>Lookup of xuid from passport puid failed.</Cause>
+            <Action>XCache may have incorrect data, or the user presented a passport puid with no associated XUID.</Action>
+            <File>server\kdc\xmacs\xmacsdb.cpp</File>
+        </Event>
+
+        <Event id="10001">
+            <Name>XMACS_DB_USE_VOUCHER_ERROR</Name>
+            <Severity>Error</Severity>
+            <Cause>Failed calling tokendb..p_xuacs_use_voucher</Cause>
+            <Action>Event will have more details. Probably a database error.</Action>
+            <File>server\kdc\xmacs\xmacsdb.cpp</File>
+        </Event>
+
+        <Event id="10002">
+            <Name>XMACS_DB_ACTIVATE_MACHINE_ERROR</Name>
+            <Severity>Error</Severity>
+            <Cause>Failed calling uodb..@@@SPROC</Cause>
+            <Action>Event will have more details. Probably a database error.</Action>
+            <File>server\kdc\xmacs\xmacsdb.cpp</File>
+        </Event>
+
+        <Event id="10003">
+            <Name>XMACS_DB_ACTIVATE_USER_ERROR</Name>
+            <Severity>Error</Severity>
+            <Cause>Failed calling uodb..@@@SPROC</Cause>
+            <Action>Event will have more details. Probably a database error.</Action>
+            <File>server\kdc\xmacs\xmacsdb.cpp</File>
+        </Event>
+
+        <Event id="10004">
+            <Name>XMACS_WSREADER_ERROR_1</Name>
+            <Severity>Error</Severity>
+            <Cause>The wsreader interface has encountered some problem with the data given. </Cause>
+            <Action>Investigate the message in the event and act accordingly. Check UODB. Check that p_xmacs_lookup_name_machine_xenon is correct.</Action>
+            <File>server\kdc\kdcmanaged\xmacslookupnamemachinexenon.cs</File>
+        </Event>
+
+    </Events>
+
+    <!-- Common Events -->
+    <Events minimumId="40000" maximumId="49999">
+
+        <!-- Add new events here. Ids must be in the specified range, -->
+        <!-- and must be unique across all ids  from  this  <Source /> -->
+
+    </Events>
+
+    <!-- Historical Events - DO NOT ADD -->
+    <Events minimumId="50000" maximumId="65535">
+
+        <Event id="53522">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\DoSComponent.cpp</File>
+        </Event>
+
+        <Event id="53523">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_1</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\DoSComponent.cpp</File>
+        </Event>
+
+        <Event id="53524">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_2</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\DoSComponent.cpp</File>
+        </Event>
+
+        <Event id="53525">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_3</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\DoSComponent.cpp</File>
+        </Event>
+
+        <Event id="53526">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_4</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\DoSComponent.cpp</File>
+        </Event>
+
+        <Event id="53527">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_5</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\DoSComponent.cpp</File>
+        </Event>
+
+        <Event id="53528">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_6</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\DoSComponent.cpp</File>
+        </Event>
+
+        <Event id="53529">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_7</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\DoSComponent.cpp</File>
+        </Event>
+
+        <Event id="53530">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_8</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53531">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_9</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53532">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_10</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53533">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_11</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53534">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_12</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53535">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_13</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53536">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_14</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53537">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_15</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53538">
+            <Name>XMACS_PREAUTH_DATA_CORRUPTION_WARNING</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to carry out both stored procs necessary to add a new user. </Cause>
+            <Action>Verify that this user(serial number) has an every entry in both tables( t_machines, t_user_names ).  If an entry only exists in one table... delete it.  This way the client can return and get an account.  This is an unlikely scenario but still possible. Please notify dev if this problem is encountered.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53539">
+            <Name>XMACS_PREAUTH_DATA_CORRUPTION_WARNING_1</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to carry out both stored procs necessary to add a new user. </Cause>
+            <Action>Verify that this user(serial number) has an every entry in both tables( t_machines, t_user_names ).  If an entry only exists in one table... delete it.  This way the client can return and get an account.  This is an unlikely scenario but still possible. Please notify dev if this problem is encountered.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53540">
+            <Name>KDC_CODE_315</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53541">
+            <Name>KDC_CODE_316</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53542">
+            <Name>KDC_CODE_317</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53543">
+            <Name>KDC_CODE_318</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53544">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_16</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53545">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_17</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53546">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_18</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53547">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_19</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53548">
+            <Name>KDC_CODE_323</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53549">
+            <Name>KDC_CODE_324</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53550">
+            <Name>KDC_CODE_325</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53551">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_20</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53552">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_21</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53553">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_22</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53554">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_23</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53555">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_24</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53556">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_25</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53557">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_26</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53558">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_27</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53559">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_28</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53560">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_29</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53561">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_30</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53562">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_31</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53563">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_32</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53564">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_33</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53565">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_34</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53566">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_35</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53567">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_36</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53568">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_37</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53569">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_38</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53570">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_39</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53571">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_40</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53572">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_41</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53573">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_42</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53574">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_43</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53575">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_44</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53576">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_45</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53577">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_46</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53578">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_47</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53579">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_48</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53580">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_49</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53581">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_50</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53582">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_51</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53583">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_52</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53584">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_53</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53585">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_54</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53586">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_55</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53587">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_56</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53588">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_57</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53589">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_58</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53590">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_59</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53591">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_60</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53592">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_61</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53593">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_62</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53594">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_63</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53595">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_64</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53596">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_65</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53597">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_66</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53598">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_67</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53599">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_68</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53600">
+            <Name>XMACS_UPDATE_SEQUENCE_NUMBER_FAILURE</Name>
+            <Severity>Error</Severity>
+            <Cause>Updating the sequence number of a genealogy entry failed. </Cause>
+            <Action>Look for genealogy database failure events.  React on the information provided.  </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53601">
+            <Name>XMACS_UPDATE_SEQUENCE_NUMBER_FAILURE_1</Name>
+            <Severity>Error</Severity>
+            <Cause>Updating the sequence number of a genealogy entry failed. </Cause>
+            <Action>Look for genealogy database failure events.  React on the information provided.  </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="53602">
+            <Name>KDC_CODE_377</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53603">
+            <Name>KDC_CODE_378</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53604">
+            <Name>KDC_CODE_379</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53605">
+            <Name>KDC_CODE_380</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53606">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_69</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53607">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_70</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53608">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_71</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53609">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_72</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53610">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_73</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53611">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_74</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53612">
+            <Name>XMACS_HASH_TABLE_RESOURCE_WARNING</Name>
+            <Severity>Error</Severity>
+            <Cause>The PPA hash table has grown to an extremely large size. </Cause>
+            <Action>Check the assoicated message.  The table is getting too big for memory.  XMACS need more physical memory to hold the data of this table.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53613">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_75</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53614">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_76</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53615">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_77</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53616">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_78</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53617">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_79</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53618">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_80</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53619">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_81</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53620">
+            <Name>XMACS_NCIPHER_NOT_FUNCTIONING</Name>
+            <Severity>Error</Severity>
+            <Cause>The nCipher device is not responding as expected. </Cause>
+            <Action>Check the nCipher software, it is not set up properly. Then reboot the machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53621">
+            <Name>XMACS_NCIPHER_NOT_FUNCTIONING_1</Name>
+            <Severity>Error</Severity>
+            <Cause>The nCipher device is not responding as expected. </Cause>
+            <Action>Check the nCipher software, it is not set up properly. Then reboot the machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53622">
+            <Name>XMACS_PUID_THREAD_ERROR</Name>
+            <Severity>Error</Severity>
+            <Cause>The PUID thread has encountered an unexpected error. </Cause>
+            <Action>Check the event logs for the associated message.  The PUID thread might be in a weird state and will require XMACS to restart.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53623">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_82</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53624">
+            <Name>XMACS_PUID_THREAD_ERROR_1</Name>
+            <Severity>Error</Severity>
+            <Cause>The PUID thread has encountered an unexpected error. </Cause>
+            <Action>Check the event logs for the associated message.  The PUID thread might be in a weird state and will require XMACS to restart.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53625">
+            <Name>XMACS_PUID_THREAD_ERROR_2</Name>
+            <Severity>Error</Severity>
+            <Cause>The PUID thread has encountered an unexpected error. </Cause>
+            <Action>Check the event logs for the associated message.  The PUID thread might be in a weird state and will require XMACS to restart.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53626">
+            <Name>XMACS_PUID_THREAD_ERROR_3</Name>
+            <Severity>Error</Severity>
+            <Cause>The PUID thread has encountered an unexpected error. </Cause>
+            <Action>Check the event logs for the associated message.  The PUID thread might be in a weird state and will require XMACS to restart.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53627">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_83</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53628">
+            <Name>DEPRECATED_XMACS_GENERIC_RESOURCE_WARNING_84</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53629">
+            <Name>DEPRECATED_XMACS_GENERIC_RESOURCE_WARNING_85</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53630">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_86</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53631">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_87</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53632">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_88</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53633">
+            <Name>XMACS_PUID_THREAD_ERROR_4</Name>
+            <Severity>Error</Severity>
+            <Cause>The PUID thread has encountered an unexpected error. </Cause>
+            <Action>Check the event logs for the associated message.  The PUID thread might be in a weird state and will require XMACS to restart.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53634">
+            <Name>KDC_CODE_409</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53635">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_89</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53636">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_90</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53637">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_91</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53638">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_92</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53639">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_93</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53640">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_94</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53641">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_95</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53642">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_96</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53643">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_97</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53644">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_98</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53645">
+            <Name>XMACS_HASH_TABLE_RESOURCE_WARNING_1</Name>
+            <Severity>Error</Severity>
+            <Cause>The PPA hash table has grown to an extremely large size. </Cause>
+            <Action>Check the assoicated message.  The table is getting too big for memory.  XMACS need more physical memory to hold the data of this table.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53646">
+            <Name>KDC_CODE_421</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53647">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_99</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53648">
+            <Name>XMACS_HASH_TABLE_RESOURCE_WARNING_2</Name>
+            <Severity>Error</Severity>
+            <Cause>The PPA hash table has grown to an extremely large size. </Cause>
+            <Action>Check the assoicated message.  The table is getting too big for memory.  XMACS need more physical memory to hold the data of this table.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53649">
+            <Name>XMACS_PPALOADER_THREAD_ERROR</Name>
+            <Severity>Error</Severity>
+            <Cause>The PPA loader thread has encountered an error.  Check the assoicated message.  This may have caused the thread to end and will require XMACS to restart. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53650">
+            <Name>XMACS_PPALOADER_THREAD_ERROR_1</Name>
+            <Severity>Error</Severity>
+            <Cause>The PPA loader thread has encountered an error.  Check the assoicated message.  This may have caused the thread to end and will require XMACS to restart. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53651">
+            <Name>XMACS_PPALOADER_THREAD_ERROR_2</Name>
+            <Severity>Error</Severity>
+            <Cause>The PPA loader thread has encountered an error.  Check the assoicated message.  This may have caused the thread to end and will require XMACS to restart. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53652">
+            <Name>XMACS_PUID_THREAD_ERROR_5</Name>
+            <Severity>Error</Severity>
+            <Cause>The PUID thread has encountered an unexpected error. </Cause>
+            <Action>Check the event logs for the associated message.  The PUID thread might be in a weird state and will require XMACS to restart.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53653">
+            <Name>XMACS_GENERIC_RESOURCE_WARNING_100</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has run out or memory or resources cause resource errors. </Cause>
+            <Action>Try restarting XMACS.  If that doesn't work, please get more memory for this machine.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53654">
+            <Name>KDC_CODE_429</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53655">
+            <Name>KDC_CODE_430</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53656">
+            <Name>KDC_CODE_431</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53657">
+            <Name>KDC_CODE_432</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="53658">
+            <Name>XMACS_CODE_MEMORY_ALLOCATION_ERROR</Name>
+            <Severity>Error</Severity>
+            <Action>This is usually very bad. Check memory counters and contact Dev. The service might need to be rebooted. </Action>
+            <File>server\kdc\xmacs\PcAccountCreation.cpp</File>
+        </Event>
+
+        <Event id="53659">
+            <Name>XMACS_CODE_FAILED_TO_ENCRYPT_REPLY</Name>
+            <Severity>Error</Severity>
+            <Action>This is usually very bad. Check memory counters and contact Dev. The service might need to be rebooted. </Action>
+            <File>server\kdc\xmacs\PcAccountCreation.cpp</File>
+        </Event>
+
+        <Event id="53660">
+            <Name>XMACS_CODE_FAILED_TO_GET_CIPHERTEXT_SIZE</Name>
+            <Severity>Error</Severity>
+            <Action>Contact Dev. </Action>
+            <File>server\kdc\xmacs\PcAccountCreation.cpp</File>
+        </Event>
+
+        <Event id="53661">
+            <Name>XMACS_CODE_MEMORY_ALLOCATION_ERROR_2</Name>
+            <Severity>Error</Severity>
+            <Action>This is usually very bad. Check memory counters and contact Dev. The service might need to be rebooted. </Action>
+            <File>server\kdc\xmacs\PcAccountCreation.cpp</File>
+        </Event>
+
+        <Event id="53662">
+            <Name>XMACS_CODE_FAILED_TO_PACK_REPLY</Name>
+            <Severity>Error</Severity>
+            <Action>This is usually very bad. Check memory counters and contact Dev. The service might need to be rebooted. </Action>
+            <File>server\kdc\xmacs\PcAccountCreation.cpp</File>
+        </Event>
+
+        <Event id="53663">
+            <Name>XMACS_PC_ACCOUNT_CREATION_FAILED</Name>
+            <Severity>Error</Severity>
+            <Action>The preceding event should determine the ops action. </Action>
+            <File>server\kdc\xmacs\PcAccountCreation.cpp</File>
+        </Event>
+
+        <Event id="53670">
+            <Name>XMACS_FAILED_TO_INSTANTIATE_WSPARAMETERS</Name>
+            <Severity>Error</Severity>
+        </Event>
+
+        <Event id="54227">
+            <Name>XMACS_NO_CONNECT_FD</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has lost connection to the front door. </Cause>
+            <Action>This could be due to a series of problems: (a)  XMACS can't talk to the front door box.  Ping from XMACS to the front door. (b)  Front Door can't connect to the UODB.  Check front door event logs. (c)  Bad permissions on stored procedures in the UODB. (d)  Bad data in the UODB.  Please ensure all keys and PUID generation tables are correct.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54228">
+            <Name>XMACS_NO_CONNECT_FD_1</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has lost connection to the front door. </Cause>
+            <Action>This could be due to a series of problems: (a)  XMACS can't talk to the front door box.  Ping from XMACS to the front door. (b)  Front Door can't connect to the UODB.  Check front door event logs. (c)  Bad permissions on stored procedures in the UODB. (d)  Bad data in the UODB.  Please ensure all keys and PUID generation tables are correct.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54229">
+            <Name>XMACS_GENEALOGY_ERROR</Name>
+            <Severity>Error</Severity>
+            <Cause>OLEDB has determined that some error exists with XMACS's interaction with the Genealogy database and is sending back this specific error. </Cause>
+            <Action>Read the associated string.  It should give some good information.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54230">
+            <Name>XMACS_DB_PC_ACCOUNT_LOOKUP_ERROR</Name>
+            <Severity>Error</Severity>
+        </Event>
+
+        <Event id="54231">
+            <Name>XMACS_DB_PC_ACCOUNT_CREATE_ERROR</Name>
+            <Severity>Error</Severity>
+        </Event>
+
+        <Event id="54232">
+            <Name>XMACS_DB_PC_PUIDVOUCHER_ADD_ERROR</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSdb.cpp</File>
+        </Event>
+
+        <Event id="54305">
+            <Name>XMACS_INVALID_PRINCIPAL</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has received an invalid name request. </Cause>
+            <Action>Either the format was incorrect or the entry did not exists in the genealogy database.  Review the logs for more details.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="54306">
+            <Name>KDC_CONFIG_56</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="54307">
+            <Name>XMACS_NO_CONNECT_GENEALOGY</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has failed to established a connection to the genealogy database. </Cause>
+            <Action>Ensure that XMACS can connect to the Genealogy database.  (a)  Ping the genealogy sql machine from XMACS.  (b) Ensure the XMACS genealogy user has permission to connect to the database.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="54308">
+            <Name>XMACS_INVALID_GENEALOGY_DATA</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has determined that the decrypted genealogy data is not valid.  This caused by a mismatched serial number in the decrypted data. Please investigate this mismatch. </Cause>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="54309">
+            <Name>XMACS_REGISTER_FAILURE</Name>
+            <Severity>Error</Severity>
+            <Cause>Registering the XMACS dll failed. </Cause>
+            <Action>Read the event text and ensure permissions and dependencies on the machine.</Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54310">
+            <Name>XMACS_REGISTER_FAILURE_1</Name>
+            <Severity>Error</Severity>
+            <Cause>Registering the XMACS dll failed. </Cause>
+            <Action>Read the event text and ensure permissions and dependencies on the machine.</Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54311">
+            <Name>KDC_CONFIG_61</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54312">
+            <Name>XMACS_REGISTER_FAILURE_2</Name>
+            <Severity>Error</Severity>
+            <Cause>Registering the XMACS dll failed. </Cause>
+            <Action>Read the event text and ensure permissions and dependencies on the machine.</Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54313">
+            <Name>XMACS_REGISTER_FAILURE_3</Name>
+            <Severity>Error</Severity>
+            <Cause>Registering the XMACS dll failed. </Cause>
+            <Action>Read the event text and ensure permissions and dependencies on the machine.</Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54314">
+            <Name>KDC_CONFIG_64</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54315">
+            <Name>XMACS_INIT_FAILURE</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to start.  Probably caused by a lack of resources or the XMACS machine is not properly set up with nCipher software.  Further events should be logged with a more detailed descriptions of what caused this. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54316">
+            <Name>XMACS_INIT_FAILURE_1</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to start.  Probably caused by a lack of resources or the XMACS machine is not properly set up with nCipher software.  Further events should be logged with a more detailed descriptions of what caused this. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54317">
+            <Name>XMACS_INIT_FAILURE_2</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to start.  Probably caused by a lack of resources or the XMACS machine is not properly set up with nCipher software.  Further events should be logged with a more detailed descriptions of what caused this. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54318">
+            <Name>XMACS_INIT_FAILURE_3</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to start.  Probably caused by a lack of resources or the XMACS machine is not properly set up with nCipher software.  Further events should be logged with a more detailed descriptions of what caused this. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54319">
+            <Name>XMACS_INIT_FAILURE_4</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to start.  Probably caused by a lack of resources or the XMACS machine is not properly set up with nCipher software.  Further events should be logged with a more detailed descriptions of what caused this. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54320">
+            <Name>XMACS_INIT_FAILURE_5</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to start.  Probably caused by a lack of resources or the XMACS machine is not properly set up with nCipher software.  Further events should be logged with a more detailed descriptions of what caused this. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54321">
+            <Name>XMACS_INIT_FAILURE_6</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to start.  Probably caused by a lack of resources or the XMACS machine is not properly set up with nCipher software.  Further events should be logged with a more detailed descriptions of what caused this. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54322">
+            <Name>KDC_CONFIG_72</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54323">
+            <Name>KDC_CONFIG_73</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54324">
+            <Name>KDC_CONFIG_74</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54325">
+            <Name>KDC_CONFIG_75</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54326">
+            <Name>KDC_CONFIG_76</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54327">
+            <Name>KDC_CONFIG_77</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54328">
+            <Name>KDC_CONFIG_78</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54329">
+            <Name>XMACS_INIT_FAILURE_7</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to start.  Probably caused by a lack of resources or the XMACS machine is not properly set up with nCipher software.  Further events should be logged with a more detailed descriptions of what caused this. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54330">
+            <Name>KDC_CONFIG_80</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54331">
+            <Name>XMACS_INIT_FAILURE_8</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to start.  Probably caused by a lack of resources or the XMACS machine is not properly set up with nCipher software.  Further events should be logged with a more detailed descriptions of what caused this. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54332">
+            <Name>KDC_CONFIG_82</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54333">
+            <Name>KDC_CONFIG_83</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54334">
+            <Name>KDC_CONFIG_84</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54335">
+            <Name>KDC_CONFIG_85</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54336">
+            <Name>KDC_CONFIG_86</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54337">
+            <Name>KDC_CONFIG_87</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54338">
+            <Name>KDC_CONFIG_88</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54339">
+            <Name>KDC_CONFIG_89</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54340">
+            <Name>XMACS_INIT_WARNING</Name>
+            <Severity>Warning</Severity>
+            <Cause>XMACS had trouble initializing due to an error with one of its dependencies. The reason should be specified in the event log. </Cause>
+            <Action>Review the event log for a corresponding message.  It could be a problem with anything from connectivity, access permissions and/or missing keys.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54341">
+            <Name>XMACS_INIT_FAILURE_9</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to start.  Probably caused by a lack of resources or the XMACS machine is not properly set up with nCipher software.  Further events should be logged with a more detailed descriptions of what caused this. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54342">
+            <Name>KDC_CONFIG_92</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54343">
+            <Name>XMACS_INVALID_PRINCIPAL_1</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has received an invalid name request. </Cause>
+            <Action>Either the format was incorrect or the entry did not exists in the genealogy database.  Review the logs for more details.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54344">
+            <Name>XMACS_INVALID_PRINCIPAL_2</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has received an invalid name request. </Cause>
+            <Action>Either the format was incorrect or the entry did not exists in the genealogy database.  Review the logs for more details.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54345">
+            <Name>XMACS_INVALID_PRINCIPAL_3</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has received an invalid name request. </Cause>
+            <Action>Either the format was incorrect or the entry did not exists in the genealogy database.  Review the logs for more details.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54346">
+            <Name>XMACS_INVALID_PRINCIPAL_4</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has received an invalid name request. </Cause>
+            <Action>Either the format was incorrect or the entry did not exists in the genealogy database.  Review the logs for more details.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54347">
+            <Name>XMACS_INVALID_PRINCIPAL_5</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has received an invalid name request. </Cause>
+            <Action>Either the format was incorrect or the entry did not exists in the genealogy database.  Review the logs for more details.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54348">
+            <Name>XMACS_INVALID_PRINCIPAL_6</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has received an invalid name request. </Cause>
+            <Action>Either the format was incorrect or the entry did not exists in the genealogy database.  Review the logs for more details.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54349">
+            <Name>XMACS_INVALID_PRINCIPAL_7</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has received an invalid name request. </Cause>
+            <Action>Either the format was incorrect or the entry did not exists in the genealogy database.  Review the logs for more details.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54350">
+            <Name>XMACS_INVALID_PRINCIPAL_8</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has received an invalid name request. </Cause>
+            <Action>Either the format was incorrect or the entry did not exists in the genealogy database.  Review the logs for more details.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54351">
+            <Name>KDC_CONFIG_101</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54352">
+            <Name>XMACS_NO_CONNECT_GENEALOGY_1</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has failed to established a connection to the genealogy database. </Cause>
+            <Action>Ensure that XMACS can connect to the Genealogy database.  (a)  Ping the genealogy sql machine from XMACS.  (b) Ensure the XMACS genealogy user has permission to connect to the database.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54353">
+            <Name>XMACS_NO_CONNECT_GENEALOGY_2</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has failed to established a connection to the genealogy database. </Cause>
+            <Action>Ensure that XMACS can connect to the Genealogy database.  (a)  Ping the genealogy sql machine from XMACS.  (b) Ensure the XMACS genealogy user has permission to connect to the database.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54354">
+            <Name>KDC_CONFIG_104</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54355">
+            <Name>KDC_CONFIG_105</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54356">
+            <Name>XMACS_INVALID_GENEALOGY_DATA_1</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has determined that the decrypted genealogy data is not valid.  This caused by a mismatched serial number in the decrypted data. Please investigate this mismatch. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54357">
+            <Name>XMACS_FAILED_NCIPHER_DECRYPTION</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to decrypt genealogy information using the nCipher device. </Cause>
+            <Action>Ensure the information in the genealogy in valid.  If so, try to restart XMACS, maybe it's memory corruption.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54358">
+            <Name>XMACS_FAILED_NCIPHER_DECRYPTION_1</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to decrypt genealogy information using the nCipher device. </Cause>
+            <Action>Ensure the information in the genealogy in valid.  If so, try to restart XMACS, maybe it's memory corruption.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54359">
+            <Name>KDC_CONFIG_109</Name>
+            <Severity>Error</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54360">
+            <Name>XMACS_SERVICE_KEY_FAILURE</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to load it's service keys. </Cause>
+            <Action>Check the associated message.  Ensure the master key is properly installed and the UODB contains the correct key encryption key information.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54361">
+            <Name>XMACS_SERVICE_KEY_FAILURE_1</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to load it's service keys. </Cause>
+            <Action>Check the associated message.  Ensure the master key is properly installed and the UODB contains the correct key encryption key information.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54362">
+            <Name>XMACS_SERVICE_KEY_FAILURE_2</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to load it's service keys. </Cause>
+            <Action>Check the associated message.  Ensure the master key is properly installed and the UODB contains the correct key encryption key information.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54363">
+            <Name>XMACS_SERVICE_KEY_FAILURE_3</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS failed to load it's service keys. </Cause>
+            <Action>Check the associated message.  Ensure the master key is properly installed and the UODB contains the correct key encryption key information.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54364">
+            <Name>XMACS_NO_CONNECT_GENEALOGY_3</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has failed to established a connection to the genealogy database. </Cause>
+            <Action>Ensure that XMACS can connect to the Genealogy database.  (a)  Ping the genealogy sql machine from XMACS.  (b) Ensure the XMACS genealogy user has permission to connect to the database.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54365">
+            <Name>XMACS_INVALID_GENEALOGY_DATA_2</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has determined that the decrypted genealogy data is not valid.  This caused by a mismatched serial number in the decrypted data. Please investigate this mismatch. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54366">
+            <Name>XMACS_INVALID_GENEALOGY_DATA_3</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has determined that the decrypted genealogy data is not valid.  This caused by a mismatched serial number in the decrypted data. Please investigate this mismatch. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54367">
+            <Name>XMACS_INVALID_GENEALOGY_DATA_4</Name>
+            <Severity>Error</Severity>
+            <Cause>XMACS has determined that the decrypted genealogy data is not valid.  This caused by a mismatched serial number in the decrypted data. Please investigate this mismatch. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54369">
+            <Name>XMACS_FAILED_TO_INITIALIZE_PASSPORT</Name>
+            <Severity>Error</Severity>
+            <Action>The event should contain details about the failure. It's usually a problem with the Passport RPS installation or with the certificate. </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54680">
+            <Name>XMACS_INACTIVE_XBOX</Name>
+            <Severity>Warning</Severity>
+            <Cause>XMACS received a request from an inactive Xbox. </Cause>
+            <Action>This Xbox was set to an inactive state but is still trying to get a machine account.  Please investigate.   </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="54681">
+            <Name>KDC_HACK_31</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="54682">
+            <Name>KDC_HACK_32</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54683">
+            <Name>KDC_HACK_33</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54684">
+            <Name>KDC_HACK_34</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54685">
+            <Name>KDC_HACK_35</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54686">
+            <Name>KDC_HACK_36</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54687">
+            <Name>KDC_HACK_37</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54688">
+            <Name>KDC_HACK_38</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54689">
+            <Name>KDC_HACK_39</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54690">
+            <Name>KDC_HACK_40</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54691">
+            <Name>KDC_HACK_41</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54692">
+            <Name>KDC_HACK_42</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54693">
+            <Name>KDC_HACK_43</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54694">
+            <Name>KDC_HACK_44</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54695">
+            <Name>KDC_HACK_45</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54696">
+            <Name>KDC_HACK_46</Name>
+            <Severity>Warning</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54697">
+            <Name>XMACS_HACK_INVALID_PRE_AUTH_TYPE</Name>
+            <Severity>Warning</Severity>
+            <Action>Hack attempt. Alert dev </Action>
+            <File>server\kdc\xmacs\PcAccountCreation.cpp</File>
+        </Event>
+
+        <Event id="54698">
+            <Name>XMACS_HACK_MALFORMED_PRE_AUTH</Name>
+            <Severity>Warning</Severity>
+            <Action>Hack attempt. Alert dev </Action>
+            <File>server\kdc\xmacs\PcAccountCreation.cpp</File>
+        </Event>
+
+        <Event id="54699">
+            <Name>XMACS_HACK_FAILED_TO_CRACK_PASSPORT_TICKET</Name>
+            <Severity>Warning</Severity>
+            <Action>Depends. </Action>
+            <File>server\kdc\xmacs\PcAccountCreation.cpp</File>
+        </Event>
+
+        <Event id="54700">
+            <Name>XMACS_HACK_INVALID_CLIENT_NAME</Name>
+            <Severity>Warning</Severity>
+            <Action>Hack attempt. Alert dev. </Action>
+            <File>server\kdc\xmacs\XmacsProvider.cpp</File>
+        </Event>
+
+        <Event id="54701">
+            <Name>XMACS_HACK_INVALID_SERVER_NAME</Name>
+            <Severity>Warning</Severity>
+            <Action>Hack attempt. Alert dev. </Action>
+            <File>server\kdc\xmacs\XmacsProvider.cpp</File>
+        </Event>
+
+        <Event id="54706">
+            <Name>XMACS_HACK_DOS_ATTACK</Name>
+            <Severity>Warning</Severity>
+            <Action>Very likely a hack attempt. Either that or our settings are too aggressive. Investigate. </Action>
+        </Event>
+
+        <Event id="54709">
+            <Name>XMACS_HACK_CONSOLE_TYPE_NOT_ALLOWED</Name>
+            <Severity>Warning</Severity>
+            <Action>Very likely a hack attempt. Notify dev. </Action>
+        </Event>
+
+        <Event id="54710">
+            <Name>XMACS_HACK_TESTKIT_NOT_ALLOWED</Name>
+            <Severity>Warning</Severity>
+            <Action>Alert Dev immediatelly. </Action>
+        </Event>
+
+        <Event id="54711">
+            <Name>XMACS_HACK_MALFORMED_PRE_AUTH_2</Name>
+            <Severity>Warning</Severity>
+            <Action>Hack attempt. Alert dev </Action>
+            <File>server\kdc\xmacs\PcAccountCreation.cpp</File>
+        </Event>
+
+        <Event id="54712">
+            <Name>XMACS_HACK_MALFORMED_PRE_AUTH_3</Name>
+            <Severity>Warning</Severity>
+            <Action>Hack attempt. Alert dev </Action>
+            <File>server\kdc\xmacs\PcAccountCreation.cpp</File>
+        </Event>
+
+        <Event id="54713">
+            <Name>XMACS_HACK_MALFORMED_PRE_AUTH_4</Name>
+            <Severity>Warning</Severity>
+            <Action>Hack attempt. Alert dev </Action>
+            <File>server\kdc\xmacs\PcAccountCreation.cpp</File>
+        </Event>
+
+        <Event id="54766">
+            <Name>XMACS_NONUNIQUE_SERIALNUMBER_REQUEST</Name>
+            <Severity>Info</Severity>
+            <Cause>XMACS is creating an account for a non-unique serial number. </Cause>
+            <Action>Just useful information.  </Action>
+            <File>server\kdc\xmacs\XMACSPreAuth.cpp</File>
+        </Event>
+
+        <Event id="54767">
+            <Name>XMACS_REGISTER_SUCCESS</Name>
+            <Severity>Info</Severity>
+            <Cause>Registering the XMACS dll was successful. </Cause>
+            <Action>Be Happy</Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54768">
+            <Name>XMACS_REGISTER_SUCCESS_1</Name>
+            <Severity>Info</Severity>
+            <Cause>Registering the XMACS dll was successful. </Cause>
+            <Action>Be Happy</Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54769">
+            <Name>XMACS_INIT_SUCCESS</Name>
+            <Severity>Info</Severity>
+            <Cause>Signaled when XMACS has successfully started and is waiting for requests. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54770">
+            <Name>XMACS_TERM_SUCCESS</Name>
+            <Severity>Info</Severity>
+            <Cause>Signaled when XMACS successfully shuts down all threads and deallocates all memory. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54771">
+            <Name>XMACS_STOPPING</Name>
+            <Severity>Info</Severity>
+            <Cause>Signaled when XMACS begins shutting down. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54772">
+            <Name>XMACS_RELOAD_SUCCESS</Name>
+            <Severity>Info</Severity>
+            <Cause>The XMACS XMGMT reload command executed successfully. </Cause>
+            <Action>No action is required.  The service is running properly.  </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54773">
+            <Name>KDC_INFO_23</Name>
+            <Severity>Info</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54774">
+            <Name>KDC_INFO_24</Name>
+            <Severity>Info</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54775">
+            <Name>KDC_INFO_25</Name>
+            <Severity>Info</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54776">
+            <Name>KDC_INFO_26</Name>
+            <Severity>Info</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54777">
+            <Name>XMACS_CONNECT_GENEALOGY</Name>
+            <Severity>Info</Severity>
+            <Cause>XMACS has successfully established/re-established a connection to the genealogy database. </Cause>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54778">
+            <Name>KDC_INFO_28</Name>
+            <Severity>Info</Severity>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54779">
+            <Name>XMACS_PUID_ATTAINED_NEW_BLOCK</Name>
+            <Severity>Info</Severity>
+            <Cause>XMACS has successfully attains a new PUID block from the UODB </Cause>
+            <Action>This is just an informational that XMACS has a new PUID block.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54780">
+            <Name>XMACS_PPALOADER_LOADING_INFO</Name>
+            <Severity>Info</Severity>
+            <Cause>The PPA loader thread is either beginnging or ending its process of reading genealogy information. </Cause>
+            <Action>Check the assoicated message.  This is usually just an informational message.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <Event id="54781">
+            <Name>XMACS_PPALOADER_LOADING_INFO_1</Name>
+            <Severity>Info</Severity>
+            <Cause>The PPA loader thread is either beginnging or ending its process of reading genealogy information. </Cause>
+            <Action>Check the assoicated message.  This is usually just an informational message.   </Action>
+            <File>server\kdc\xmacs\XMACSProvider.cpp</File>
+        </Event>
+
+        <!-- End Historical Events - DO NOT ADD -->
+    </Events>
+</Source>

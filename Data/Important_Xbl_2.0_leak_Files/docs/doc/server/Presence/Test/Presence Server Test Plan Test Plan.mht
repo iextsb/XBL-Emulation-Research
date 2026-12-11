@@ -1,0 +1,4572 @@
+From: <Saved by Microsoft Internet Explorer 5>
+Subject: Presence Server Test Plan Test Plan
+Date: Wed, 23 Mar 2005 18:19:58 -0800
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----=_NextPart_000_0005_01C52FD4.EB991EA0"
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180
+
+This is a multi-part message in MIME format.
+
+------=_NextPart_000_0005_01C52FD4.EB991EA0
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Location: http://jacobr1/docgen/prestest.html
+
+=EF=BB=BF<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML xmlns:msxsl =3D "urn:schemas-microsoft-com:xslt" xmlns:docgen =3D=20
+"http://xbox_stf_doc_gen"><HEAD><TITLE>Presence Server Test Plan Test =
+Plan</TITLE>
+<META http-equiv=3DContent-Type content=3D"text/html; =
+charset=3Dutf-8"><LINK=20
+href=3D"http://jacobr1/docgen/default.css" type=3Dtext/css =
+rel=3Dstylesheet>
+<META content=3D"MSHTML 6.00.2900.2604" name=3DGENERATOR></HEAD>
+<BODY class=3Dtest_plan>
+<DIV class=3Dtest_plan_top_box>
+<DIV class=3Dtest_plan_title>Presence Server Test Plan</DIV>
+<DIV class=3Dtest_plan_copyright>Microsoft Confidential. Unpublished =
+work. (c)=20
+2004 Microsoft Corporation. All rights reserved. </DIV>
+<DIV class=3Dtest_plan_sub_heading>Test</DIV>
+<DIV class=3Dtest_plan_owner>Jacob Repp</DIV>
+<DIV class=3Dtest_plan_sub_heading>Development</DIV>
+<DIV class=3Dtest_plan_owner>Matt Childerston</DIV>
+<DIV class=3Dtest_plan_owner>Peter Hansen</DIV>
+<DIV class=3Dtest_plan_sub_heading>Program Management</DIV>
+<DIV class=3Dtest_plan_owner>James Jen</DIV>
+<DIV class=3Dtest_plan_sub_heading>Test Plan Status: Draft</DIV></DIV>
+<DIV class=3Dtest_plan_heading>2. Summary</DIV>
+<DIV class=3Dtest_plan_description><DESCRIPTION>
+<P>Presence server previously was the one of two servers used for =
+maintaining=20
+user state in Xbox Live. The current service has been combined into a =
+single=20
+server which handles presence records, messaging, notification and =
+teams. The=20
+test suites for each portion of presence however will continue be =
+maintained as=20
+three seperate suites. </P>
+<P>Presence functional tests cover all of the 'P' messages that are =
+exposed on=20
+the presence front door sans teams messages. These are as follows: </P>
+<P>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>Alive </TD>
+    <TD>(deprecated)</TD></TR>
+  <TR>
+    <TD>Alive2 </TD>
+    <TD>Logon to the presence service</TD></TR>
+  <TR>
+    <TD>Add </TD>
+    <TD>Add an outgoing buddy request</TD></TR>
+  <TR>
+    <TD>Accept </TD>
+    <TD>Accept an incoming friend request</TD></TR>
+  <TR>
+    <TD>Reject </TD>
+    <TD>Reject an incoming friend request</TD></TR>
+  <TR>
+    <TD>Block </TD>
+    <TD>Add a player to your block list</TD></TR>
+  <TR>
+    <TD>Unblock </TD>
+    <TD>Remove a player from your block list</TD></TR>
+  <TR>
+    <TD>Invite </TD>
+    <TD>(deprecated)</TD></TR>
+  <TR>
+    <TD>Invite2 </TD>
+    <TD>Invite a player to a game session</TD></TR>
+  <TR>
+    <TD>Cancel </TD>
+    <TD>Cancel a pending invite</TD></TR>
+  <TR>
+    <TD>InviteAnswer </TD>
+    <TD>Answer an incoming pending invite</TD></TR>
+  <TR>
+    <TD>Nickname </TD>
+    <TD>Change your nick name (deprecated?)</TD></TR>
+  <TR>
+    <TD>WebFriends </TD>
+    <TD>Do a polling query to load your friends list (used from web=20
+  pages)</TD></TR>
+  <TR>
+    <TD>PeerSubscribe </TD>
+    <TD>Subscribe to a list of other players</TD></TR>
+  <TR>
+    <TD>PeerUnsubscribe </TD>
+    <TD>Tear down your peer subscriptions</TD></TR>
+  <TR>
+    <TD>AddAffiliates </TD>
+    <TD>Add a list of affiliate associations</TD></TR>
+  <TR>
+    <TD>QueryAffiliates </TD>
+    <TD>Query player affiliate associations</TD></TR>
+  <TR>
+    <TD>IsAffiliate </TD>
+    <TD>Check for the existance of single affiliate =
+association</TD></TR>
+  <TR>
+    <TD>FindUser </TD>
+    <TD>Find a user presence record by ID or gamertag</TD></TR>
+  <TR>
+    <TD>CheckTitleMessages</TD>
+    <TD>Check for messages on title change?</TD></TR>
+  <TR>
+    <TD>State </TD>
+    <TD>(deprecated?)</TD></TR>
+  <TR>
+    <TD>State2 </TD>
+    <TD>Internal SG state update </TD></TR>
+  <TR>
+    <TD>DeadXbox </TD>
+    <TD>Notification that a XBOX went offline</TD></TR>
+  <TR>
+    <TD>DeadSg </TD>
+    <TD>Notification that a SG went=20
+offline</TD></TR></TBODY></TABLE></P></DESCRIPTION></DIV>
+<DIV class=3Dtest_plan_heading>3. Goals</DIV>
+<DIV class=3Dtest_plan_goal>Functional positive and negative test cases =
+covering=20
+V1, V2 and V3 presence features.</DIV>
+<DIV class=3Dtest_plan_goal>Test code validation of Profile-UODB=20
+partitioning.</DIV>
+<DIV class=3Dtest_plan_goal>Test code validation of Profile-UODB table =
+data.</DIV>
+<DIV class=3Dtest_plan_heading>4. Non-Goals</DIV>
+<DIV class=3Dtest_plan_non_goal>Test of container environment (.NET, =
+ASP.NET, IIS,=20
+Windows).</DIV>
+<DIV class=3Dtest_plan_non_goal>Test of NT service =
+startup/shutdown</DIV>
+<DIV class=3Dtest_plan_non_goal>Test of internal INH only messages that =
+are not=20
+exposed on the front-door</DIV>
+<DIV class=3Dtest_plan_heading>5. Table of Contents</DIV>
+<TABLE class=3Dtest_plan_toc>
+  <TBODY>
+  <TR class=3Dtest_plan_toc_heading>
+    <TD class=3Dtest_plan_toc_heading_index>6.</TD>
+    <TD class=3Dtest_plan_toc_heading_name><A=20
+      href=3D"http://jacobr1/docgen/prestest.html#6">Test =
+Cases</A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.1</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.1">Functional Tests =
+for Accept=20
+      (Buddy) (2 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.1.1">Accept a buddy =
+request=20
+      </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.1.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.1.2">Multithreaded =
+accept from=20
+      multiple requested buddies </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.2</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2">Positive =
+Functional Tests=20
+      for AddAffiliates (14 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2.1">Add one user to =
+the=20
+      encountered affiliates list </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2.2">Add a list of =
+two users=20
+      to the encountered affiliates list </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2.3">Add the max =
+number of=20
+      encountered players (16) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2.4">Add users to =
+encountered=20
+      until the server begins decaying old entries </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2.5">Re-add a user =
+to=20
+      completed game, ensure they sort at the top of recent players =
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2.6">Add a new user =
+to the=20
+      completed game list check the encountered list for existence =
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2.7">Add multiple =
+users to the=20
+      positive feedback list </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2.8">Add one to =
+negative=20
+      feedback then to positive feedback </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2.9">Add one to =
+positive=20
+      feedback then to negative feedback </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2.10">Add one user =
+and a list=20
+      of users without specifying flags </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.11</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2.11">Add one user =
+and two=20
+      users without specifying a title ID </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.12</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2.12">Add some =
+affiliates,=20
+      remove with 'XMGMT SetCacheState' and re-load the list =
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.13</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2.13">Race adding =
+encountered=20
+      and completed from multiple threads </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.2.14</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.2.14">Race adding =
+positive and=20
+      negative feedback from multiple threads </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.3</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3">Negative =
+Functional Tests=20
+      for AddAffiliates (16 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.1">User not online =
+
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.2">User zero =
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.3">Add zero title =
+ID=20
+  </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.4">Add to avoiding =
+me list=20
+      </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.5">Add to friend =
+list=20
+  </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.6">Add to block =
+list=20
+  </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.7">Add to mute =
+list=20
+  </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.8">Add zero count =
+affiliates=20
+      </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.9">Add max count =
+(0xffff)=20
+      </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.10">Add a =
+affiliate ID=20
+      (0xdeadbeefdeadbeef) in first position </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.11</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.11">Add a =
+affiliate ID=20
+      (0xdeadbeefdeadbeef) in second position </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.12</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.12">Add a =
+affiliate ID=20
+      (0xdeadbeefdeadbeef) in last position </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.13</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.13">Add a zero =
+affiliate ID=20
+      </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.14</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.14">Add too many =
+affiliates=20
+      (17) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.15</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.15">Add affiliates =
+without=20
+      specifying a valid SG address in ticket </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.3.16</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.3.16">Add affiliates =
+with=20
+      mismatched SG address in ticket </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.4</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.4">Functional Tests =
+for Alive2=20
+      (12 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.4.1">Logon User that =
+uses an=20
+      XonWatch Name to check for event </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.4.2">Logon User and =
+check for=20
+      message enumeration needed success code </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.4.3">Logon User and =
+check for=20
+      has nomal success code </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.4.4">Logon User and =
+check for=20
+      has recomended message success code </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.4.5">Logon User and =
+check for=20
+      has nomal success code </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.4.6">Logon User and =
+check for=20
+      has required message error code </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.4.7">Logon User =
+after message=20
+      has expired and check for normal success code </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.4.8">Logon User and =
+check for=20
+      required message in another title ID </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.4.9">Logon twice =
+with unread=20
+      required message still fails </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.4.10">Logon twice =
+with unread=20
+      required system message still fails </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.11</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.4.11">Alive with a =
+user ID of=20
+      1 </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.4.12</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.4.12">Alive with a =
+user ID of=20
+      0xffffffffffffffff </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.5</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.5">Functional Tests =
+for Block=20
+      (1 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.5.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.5.1">Block the same =
+user twice=20
+      </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.6</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.6">Functional Tests=20
+      Asyncronous Presence Queues (9 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.6.1">Dequeue a buddy =
+request=20
+      on the PQUEUE_BUDDY_REQUEST queue </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.6.2">Dequeue a buddy =
+list=20
+      change on the PQUEUE_BUDDY_REQUEST queue </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.6.3">Dequeue xbox 1 =
+presence=20
+      data on PQUEUE_PRESENCE queue. </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.6.4">Dequeue game =
+session=20
+      invite on PQUEUE_INVITE queue </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.6.5">Dequeue game =
+session=20
+      invite answer on PQUEUE_INVITE queue. </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.6.6">Fail dequeue on =
+the=20
+      PQUEUE_TRANSIENT_MSGS queue. </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.6.7">Dequeue xbox 1 =
+peer=20
+      presence data on the presence queue </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.6.8">Dequeue peer =
+rich=20
+      presence data on the presence 2 queue </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.6.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.6.9">Dequeue friend =
+rich=20
+      presence data on the presence 2 queue </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.7</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7">Functional Tests =
+for=20
+      Invite, InviteAnswer and CancelInvite (29 Test Cases) =
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.1">Ensure that =
+invites=20
+      transient messages are coalesced (BugId: XboxPlatform #36384) =
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.2">Ensure that =
+team invites=20
+      are coalesced (BugID: XboxPlatform #36384) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.3">Send an Invite =
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.4">Invite =
+Multiple: No=20
+      friends, No weblinked </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.5">Invite =
+Multiple: No=20
+      friends, Weblink all </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.6">Invite =
+Multiple: No=20
+      friends, Weblink some </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.7">Invite =
+Multiple: All=20
+      friends, Weblink none </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.8">Invite =
+Multiple: All=20
+      friends, Weblink all </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.9">Invite =
+Multiple: All=20
+      friends, Weblink some </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.10">Invite =
+Multiple: Some=20
+      friends, Weblink none </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.11</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.11">Invite =
+Multiple: Some=20
+      friends, Weblink all </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.12</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.12">Invite =
+Multiple: Some=20
+      friends, Weblink friends no others </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.13</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.13">Invite =
+multiple: Some=20
+      friends, Weblink all friends no others </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.14</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.14">Invite =
+Multiple: Some=20
+      friends, weblink no friends all others </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.15</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.15">Invite =
+Multiple: Some=20
+      friends, weblink no friends some others </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.16</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.16">Invite =
+Multiple: Some=20
+      Friends, weblink some friends, all others </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.17</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.17">Invite =
+Multiple: Some=20
+      friends, weblink some friends, no others </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.18</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.18">Invite =
+Multiple: Some=20
+      friends, weblink some friends, some others </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.19</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.19">InviteAnswer: =
+Answer yes=20
+      </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.20</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.20">InviteAnswer: =
+Answer yes=20
+      not friends </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.21</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.21">InviteAnswer: =
+Answer no=20
+      </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.22</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.22">InviteAnswer: =
+Answer no,=20
+      not friends </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.23</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.23">InviteAnswer: =
+Answer=20
+      never </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.24</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.24">InviteAnswer: =
+Delete and=20
+      never sender </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.25</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.25">InviteAnswer: =
+Answer=20
+      never, not friends </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.26</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.26">Cancel Invite: =
+
+      Outstanding invite </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.27</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.27">Cancel Invite: =
+
+      Auto-removed from never list </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.28</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.28">Cancel Invite: =
+
+      Auto-removed from never list, not friends </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.7.29</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.7.29">Cancel Invite: =
+Buddy=20
+      request nevered, not friends </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.8</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.8">Positive =
+Functional Tests=20
+      for IsAffiliate (3 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.8.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.8.1">IsAffiliate XRL =
+matrix=20
+      test </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.8.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.8.2">No affiliation =
+test=20
+    </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.8.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.8.3">Affiliate ID =
+zero=20
+  </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.9</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.9">Negative =
+Functional Tests=20
+      for IsAffiliate (6 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.9.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.9.1">User not online =
+
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.9.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.9.2">User zero =
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.9.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.9.3">IsAffilate mute =
+list=20
+    </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.9.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.9.4">IsAffiliate =
+block list=20
+      </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.9.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.9.5">Query for =
+affiliates=20
+      without specifying a valid SG address in ticket </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.9.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.9.6">Query for =
+affiliates with=20
+      mismatched SG address in ticket </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.10</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.10">Functional Tests =
+for XMGMT=20
+      Presence Command Handlers (8 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.10.1">GetCacheState: =
+Online=20
+      user </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.10.2">GetCacheState: =
+Friend of=20
+      online user </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.10.3">GetCacheState: =
+user who=20
+      has never logged in </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.10.4">GetCacheState: =
+just=20
+      logged off </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.10.5">SetCacheState: =
+logged on=20
+      to CacheState.BaseAndOnlineRecord (no-op) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.10.6">SetCacheState: =
+logged on=20
+      to CacheState.BaseRecordOnly </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.10.7">SetCacheState: =
+logged on=20
+      to CacheState.NotInMemory </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.10.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.10.8">SetCacheState: =
+
+      Outstanding transient msgs to CacheState.NotInMemory =
+</A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.11</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.11">Functional Tests =
+for Peer=20
+      Session Integration (1 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.11.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.11.1">Mainline case, =
+create a=20
+      simple session between two users </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.12</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.12">Functional Test =
+Cases for=20
+      PeerSubscribe (1 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.12.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.12.1">Simple =
+mainline case,=20
+      peer subscribe to another user </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.13</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.13">Functional Tests =
+for=20
+      Privilege Control Bits (2 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.13.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.13.1">Game invite =
+privilege=20
+      bits test matrix </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.13.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.13.2">Send message =
+privilege=20
+      bits test matrix </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.14</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.14">Positive =
+Functional Tests=20
+      for QueryAffiliates (5 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.14.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/prestest.html#6.14.1">QueryAffiliates: No=20
+      limit, title specific, flags matrix </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.14.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/prestest.html#6.14.2">QueryAffiliates: =
+Limit=20
+      result count, title specific, flags matrix </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.14.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/prestest.html#6.14.3">QueryAffiliates: No=20
+      limit, no title, flags matrix </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.14.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/prestest.html#6.14.4">QueryAffiliates: =
+Limt=20
+      result count, no title, flags matrix </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.14.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.14.5">Emulate a =
+social match=20
+      QueryAffiliates call on the datacenter port </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.15</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.15">Negative =
+Functional Tests=20
+      for QueryAffiliates (6 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.15.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.15.1">Sender ID is =
+not online=20
+      </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.15.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.15.2">Sender ID zero =
+
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.15.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.15.3">Query =
+affiliates on the=20
+      mute list </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.15.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.15.4">Query =
+affiliates on the=20
+      block list </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.15.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.15.5">Query for =
+affiliates=20
+      without specifying a valid SG address in ticket </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.15.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.15.6">Query for =
+affiliates=20
+      with mismatched SG address in ticket </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.16</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16">Functional Tests =
+for=20
+      Reject (16 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.1">Reject a valid =
+buddy=20
+      request </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.2">Reject a valid =
+buddy=20
+      request twice </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.3">Reject when =
+there was no=20
+      request, requestee id is vaild </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.4">Reject when =
+there was no=20
+      request, requestor id is requestee </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.5">Reject when =
+there was no=20
+      request, requestor id deosn't exist </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.6">Reject a valid =
+buddy=20
+      request that has already been accepted </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.7">Reject when =
+there was no=20
+      request, requestee has been muted </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.8">Reject a valid =
+request,=20
+      requestee has been muted </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.9">Reject when =
+there was no=20
+      request, requestor has been muted </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.10">Reject a =
+valid request,=20
+      requestor has been muted </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.11</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.11">Reject a =
+request that=20
+      was valid but has been deleded by requestor </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.12</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.12">Reject a =
+request that=20
+      was valid but has been already deleded by requestee </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.13</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.13">Reject when =
+there was=20
+      no request, requestee id is invalid </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.14</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.14">Reject when =
+there was=20
+      no request, requestor id is invalid </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.15</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.15">Add too many =
+friends=20
+      </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.16.16</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.16.16">Do a ton of =
+adds for a=20
+      single user from multiple threads </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.17</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.17">Functional Tests =
+for Rich=20
+      Presence/GI/String Formatting/config (5 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.17.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.17.1">Rich Presence: =
+Xbox 1=20
+      and Xenon interop </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.17.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.17.2">Exercise all =
+GI property=20
+      types </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.17.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.17.3">Exercise the =
+rich=20
+      presence state size limit </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.17.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.17.4">Basic rich =
+presence=20
+      request, read formatted string </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.17.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.17.5">Test default =
+properties=20
+      set by game config </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.18</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18">Positive =
+Functional Tests=20
+      for the Rich Presence String Formatter (15 Test Cases) =
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.1">Rich presence =
+formatting=20
+      matrix with contexts from different locales </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.2">Rich presence =
+formatting=20
+      matrix: LONG </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.3">Rich presence =
+formatting=20
+      matrix: LONGLONG </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.4">Rich presence =
+formatting=20
+      matrix: DOUBLE </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.5">Rich presence =
+formatting=20
+      matrix: LPCWSTR </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.6</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.6">Rich presence =
+formatting=20
+      matrix: FLOAT </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.7</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.7">Rich presence =
+formatting=20
+      matrix: DATETIME </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.8</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.8">Run a mix of =
+format=20
+      strings and GI blob configurations </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.9</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.9">Run the =
+formatter on a=20
+      GI blob with a context that has not been loaded </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.10</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.10">Run the =
+formatter on GI=20
+      blob with title mode of 1 without loading presence modes for that =
+title=20
+      </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.11</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.11">Run the =
+formatter on a=20
+      GI blob with a fall through on the presence mode locale to default =
+
+  </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.12</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.12">Run the =
+formatter on a=20
+      GI blob with a fall through on a context locale to default =
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.13</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.13">Run the =
+formatter with=20
+      a presence mode that is outside the range of valid modes =
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.14</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.14">Run the =
+formatter with=20
+      a format context {c###} outside context range bounds =
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.18.15</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.18.15">Run the =
+formatter with=20
+      a format property {p###} outside context range bounds =
+</A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.19</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.19">Negative =
+Functional Tests=20
+      for the Rich Presence String Formatter (5 Test Cases) =
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.19.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.19.1">Attempt to =
+load an=20
+      unsupported locale string </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.19.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.19.2">Overflow the =
+format=20
+      string with 9 contexts </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.19.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.19.3">Overflow the =
+format=20
+      string with 9 properties </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.19.4</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.19.4">Overflow the =
+format=20
+      string with 1 property </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.19.5</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.19.5">Overflow the =
+format=20
+      string with 1 context </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.20</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.20">Functional Tests =
+for=20
+      SgCliNotifyUpdate (1 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.20.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      =
+href=3D"http://jacobr1/docgen/prestest.html#6.20.1">SgCliNotifyUpdate=20
+      handler sanity check on presence FD </A></TD></TR>
+  <TR class=3Dtest_group_toc>
+    <TD class=3Dtest_group_toc_index>6.21</TD>
+    <TD class=3Dtest_group_toc_name><A class=3Dtest_group_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.21">Functional Tests =
+for=20
+      WebFriends (4 Test Cases) </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.21.1</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.21.1">Request web =
+friends data=20
+      for a user who has been peer subscribed while offline =
+</A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.21.2</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.21.2">Request web =
+friends data=20
+      for a friend who is online </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.21.3</TD>
+    <TD class=3Dtest_case_toc_description><A class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.21.3">Request a =
+large block of=20
+      web friends </A></TD></TR>
+  <TR class=3Dtest_case_toc>
+    <TD class=3Dtest_case_toc_index>6.21.4</TD>
+    <TD class=3Dtest_case_toc_description_disabled><A =
+class=3Dtest_case_toc_link=20
+      href=3D"http://jacobr1/docgen/prestest.html#6.21.4">Spam the =
+webfriends call=20
+      to check for memory leaks. </A>[Disabled] =
+</TD></TR></TBODY></TABLE>
+<DIV class=3Dtest_plan_heading>Test Cases</DIV>
+<DIV class=3Dtest_plan_heading><A name=3D6>6. Test Cases</A></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.1>6.1 Functional Tests for =
+Accept=20
+(Buddy) (2 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.1><SPAN=20
+class=3Dtest_case_heading_number>6.1.1</SPAN><SPAN =
+class=3Dtest_case_name> Accept a=20
+buddy request </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send an Add buddy =
+request=20
+from User1 followed by Accept buddy request from User2. =
+</DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>Users both alive.
+  <LI>Add succeeds with S_OK.
+  <LI>Appropriate qval notification.=20
+  <LI>Proper dequeue of buddy request item.
+  <LI>Accept succeeds with S_OK.</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.1.2><SPAN=20
+class=3Dtest_case_heading_number>6.1.2</SPAN><SPAN =
+class=3Dtest_case_name>=20
+Multithreaded accept from multiple requested buddies </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Create a user and =
+add 100=20
+buddy requests. Spawn a number of threads and accept the buddy requests =
+from=20
+those threads. This was an older V1/V2 test which doesn't make too much =
+sense=20
+given the operation of the switchboard in a single completion port =
+thread.=20
+Should discuss if this test should be removed. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>All requested buddies =
+accepted. See=20
+mainline case for more granular verification that occurs in this test as =
+well.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.2>6.2 Positive Functional =
+Tests for=20
+AddAffiliates (14 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>Add affiliate calls are used to append or update the affiliate user =
+record on=20
+a set of affiliate lists in the presence server. These sets are not=20
+transactional in nature and may actually not be consistent between =
+memory and=20
+the database where they are pesisted between logons. </P>
+<DIV class=3Dtest_data_label>AddAffiliates Request Format: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>ULONGLONG qwSenderID</TD>
+    <TD>User ID of player sending feedback</TD></TR>
+  <TR>
+    <TD>DWORD dwListFlags</TD>
+    <TD>Flags marking list to add user</TD></TR>
+  <TR>
+    <TD>DWORD dwTitleID</TD>
+    <TD>Title ID where player was seen</TD></TR>
+  <TR>
+    <TD>WORD cAffiliates</TD>
+    <TD>Number of affiliates in the payload</TD></TR>
+  <TR>
+    <TD>ULONGLONG rgAffiliateIDs[]</TD>
+    <TD>Payload of User IDs to add</TD></TR></TBODY></TABLE>
+<P>Add affiliate calls are asynchronous, there is no response code =
+returned on=20
+add. Presence tracks affiliates state for each online player. Each add =
+write=20
+both to memory and the database. When the player logs into the system =
+again=20
+their list will be loaded and cropped from the database. </P>
+<P>In order to validate test behavior a local affiliates state object is =
+
+built-up as calls are made to the add call. This object is then compared =
+with=20
+another affiliates state object that is loaded using the QueryAffiliates =
+XRL.=20
+</P>
+<P>The affiliates state object hashes all users and affiliate item state =
+to the=20
+correct list type, tracks positive to negative and negative to positive=20
+transitions and fall through from completed to encountered lists. </P>
+<DIV class=3Dtest_data_label>The set of lists that are tracked by the =
+affiliates=20
+system are: </DIV>
+<DIV class=3Dtest_data_label>Explicit lists: </DIV>
+<UL>
+  <LI>Encountered
+  <UL>
+    <LI>This list tracks all recent players you have seen on live as =
+well as the=20
+    users that you have completed games with.</LI></UL>
+  <LI>Completed Game
+  <UL>
+    <LI>This list tracks all players you have completed a game =
+with.</LI></UL>
+  <LI>Positive Feedbac
+  <UL>
+    <LI>This list tracks all players that you have submitted positive =
+feedback=20
+    on.</LI></UL>
+  <LI>Negative Feedback
+  <UL>
+    <LI>This list tracks all players that you have submitted negative =
+feedback=20
+    on.</LI></UL></LI></UL>
+<DIV class=3Dtest_data_label>Implicit lists: </DIV>
+<UL>
+  <LI>Avoiding Me
+  <UL>
+    <LI>This list tracks all players that have submitted negative =
+feedback on=20
+    you.</LI></UL>
+  <LI>Friend
+  <UL>
+    <LI>This is an emulated list that will return your friends list in =
+the=20
+    normalized affiliate format.</LI></UL>
+  <LI>Block
+  <UL>
+    <LI>This is an emulated list that will return your block list in the =
+
+    normalized affiliate format.</LI></UL>
+  <LI>Mute
+  <UL>
+    <LI>This is an emulated list that will return your mute list in the=20
+    normalized affiliate format.</LI></UL></LI></UL>
+<P>The affiliate item format can be retrieved by the QueryAffiliates =
+call. See=20
+the functional test group for QueryAffiliates for more information on =
+the data=20
+format used for transferring affiliates. </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.1><SPAN=20
+class=3Dtest_case_heading_number>6.2.1</SPAN><SPAN =
+class=3Dtest_case_name> Add one=20
+user to the encountered affiliates list </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.2><SPAN=20
+class=3Dtest_case_heading_number>6.2.2</SPAN><SPAN =
+class=3Dtest_case_name> Add a=20
+list of two users to the encountered affiliates list </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.3><SPAN=20
+class=3Dtest_case_heading_number>6.2.3</SPAN><SPAN =
+class=3Dtest_case_name> Add the=20
+max number of encountered players (16) </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.4><SPAN=20
+class=3Dtest_case_heading_number>6.2.4</SPAN><SPAN =
+class=3Dtest_case_name> Add users=20
+to encountered until the server begins decaying old entries </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.5><SPAN=20
+class=3Dtest_case_heading_number>6.2.5</SPAN><SPAN =
+class=3Dtest_case_name> Re-add a=20
+user to completed game, ensure they sort at the top of recent players=20
+</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.6><SPAN=20
+class=3Dtest_case_heading_number>6.2.6</SPAN><SPAN =
+class=3Dtest_case_name> Add a new=20
+user to the completed game list check the encountered list for existence =
+
+</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.7><SPAN=20
+class=3Dtest_case_heading_number>6.2.7</SPAN><SPAN =
+class=3Dtest_case_name> Add=20
+multiple users to the positive feedback list </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.8><SPAN=20
+class=3Dtest_case_heading_number>6.2.8</SPAN><SPAN =
+class=3Dtest_case_name> Add one=20
+to negative feedback then to positive feedback </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.9><SPAN=20
+class=3Dtest_case_heading_number>6.2.9</SPAN><SPAN =
+class=3Dtest_case_name> Add one=20
+to positive feedback then to negative feedback </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.10><SPAN=20
+class=3Dtest_case_heading_number>6.2.10</SPAN><SPAN =
+class=3Dtest_case_name> Add one=20
+user and a list of users without specifying flags </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.11><SPAN=20
+class=3Dtest_case_heading_number>6.2.11</SPAN><SPAN =
+class=3Dtest_case_name> Add one=20
+user and two users without specifying a title ID </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.12><SPAN=20
+class=3Dtest_case_heading_number>6.2.12</SPAN><SPAN =
+class=3Dtest_case_name> Add some=20
+affiliates, remove with 'XMGMT SetCacheState' and re-load the list =
+</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.13><SPAN=20
+class=3Dtest_case_heading_number>6.2.13</SPAN><SPAN =
+class=3Dtest_case_name> Race=20
+adding encountered and completed from multiple threads </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.2.14><SPAN=20
+class=3Dtest_case_heading_number>6.2.14</SPAN><SPAN =
+class=3Dtest_case_name> Race=20
+adding positive and negative feedback from multiple threads </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.3>6.3 Negative Functional =
+Tests for=20
+AddAffiliates (16 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.1><SPAN=20
+class=3Dtest_case_heading_number>6.3.1</SPAN><SPAN =
+class=3Dtest_case_name> User not=20
+online </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send add affiliates =
+with user=20
+ID set to a user who is valid but is not alive. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+E_NOSUCHUSER.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.2><SPAN=20
+class=3Dtest_case_heading_number>6.3.2</SPAN><SPAN =
+class=3Dtest_case_name> User zero=20
+</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send add affiliates =
+with user=20
+ID set to zero. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+E_NOSUCHUSER.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.3><SPAN=20
+class=3Dtest_case_heading_number>6.3.3</SPAN><SPAN =
+class=3Dtest_case_name> Add zero=20
+title ID </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send add affiliates =
+with a=20
+zero title ID. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+E_INVALIDARG.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.4><SPAN=20
+class=3Dtest_case_heading_number>6.3.4</SPAN><SPAN =
+class=3Dtest_case_name> Add to=20
+avoiding me list </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send add affiliates =
+to the=20
+non-mutable list avoiding me. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+E_INVALIDARG.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.5><SPAN=20
+class=3Dtest_case_heading_number>6.3.5</SPAN><SPAN =
+class=3Dtest_case_name> Add to=20
+friend list </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send add affiliates =
+to the=20
+non-mutable list friends. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+E_INVALIDARG.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.6><SPAN=20
+class=3Dtest_case_heading_number>6.3.6</SPAN><SPAN =
+class=3Dtest_case_name> Add to=20
+block list </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send add affiliates =
+to the=20
+non-mutable list blocks. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+E_INVALIDARG.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.7><SPAN=20
+class=3Dtest_case_heading_number>6.3.7</SPAN><SPAN =
+class=3Dtest_case_name> Add to=20
+mute list </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send add affiliates =
+to the=20
+non-mutable list blocks. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+E_INVALIDARG.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.8><SPAN=20
+class=3Dtest_case_heading_number>6.3.8</SPAN><SPAN =
+class=3Dtest_case_name> Add zero=20
+count affiliates </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send add affiliates =
+with zero=20
+count payload puids. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+E_INVALIDARG.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.9><SPAN=20
+class=3Dtest_case_heading_number>6.3.9</SPAN><SPAN =
+class=3Dtest_case_name> Add max=20
+count (0xffff) </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send add affiliates =
+well=20
+beyond max supported. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+E_INVALIDARG.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.10><SPAN=20
+class=3Dtest_case_heading_number>6.3.10</SPAN><SPAN =
+class=3Dtest_case_name> Add a=20
+affiliate ID (0xdeadbeefdeadbeef) in first position </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send add affiliates =
+with a=20
+bogus user puid. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+E_INVALIDARG.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.11><SPAN=20
+class=3Dtest_case_heading_number>6.3.11</SPAN><SPAN =
+class=3Dtest_case_name> Add a=20
+affiliate ID (0xdeadbeefdeadbeef) in second position </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send add affiliates =
+with a=20
+bogus user puid. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+E_INVALIDARG.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.12><SPAN=20
+class=3Dtest_case_heading_number>6.3.12</SPAN><SPAN =
+class=3Dtest_case_name> Add a=20
+affiliate ID (0xdeadbeefdeadbeef) in last position </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send add affiliates =
+with a=20
+bogus user puid. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+E_INVALIDARG.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.13><SPAN=20
+class=3Dtest_case_heading_number>6.3.13</SPAN><SPAN =
+class=3Dtest_case_name> Add a=20
+zero affiliate ID </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send add affiliates =
+with a=20
+bogus user puid. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+E_INVALIDARG.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.14><SPAN=20
+class=3Dtest_case_heading_number>6.3.14</SPAN><SPAN =
+class=3Dtest_case_name> Add too=20
+many affiliates (17) </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send add affiliates =
+just=20
+beyond max supported. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.15><SPAN=20
+class=3Dtest_case_heading_number>6.3.15</SPAN><SPAN =
+class=3Dtest_case_name> Add=20
+affiliates without specifying a valid SG address in ticket </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Specify a zero SG =
+addr on the=20
+internet port of FD. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+XONLINE_E_SERVER_ERROR=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.3.16><SPAN=20
+class=3Dtest_case_heading_number>6.3.16</SPAN><SPAN =
+class=3Dtest_case_name> Add=20
+affiliates with mismatched SG address in ticket </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Specify a =
+non-matched SG addr=20
+on the internet port of FD. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+XONLINE_E_SERVER_ERROR=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.4>6.4 Functional Tests for =
+Alive2 (12=20
+Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.1><SPAN=20
+class=3Dtest_case_heading_number>6.4.1</SPAN><SPAN =
+class=3Dtest_case_name> Logon=20
+User that uses an XonWatch Name to check for event </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.2><SPAN=20
+class=3Dtest_case_heading_number>6.4.2</SPAN><SPAN =
+class=3Dtest_case_name> Logon=20
+User and check for message enumeration needed success code </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.3><SPAN=20
+class=3Dtest_case_heading_number>6.4.3</SPAN><SPAN =
+class=3Dtest_case_name> Logon=20
+User and check for has nomal success code </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.4><SPAN=20
+class=3Dtest_case_heading_number>6.4.4</SPAN><SPAN =
+class=3Dtest_case_name> Logon=20
+User and check for has recomended message success code </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.5><SPAN=20
+class=3Dtest_case_heading_number>6.4.5</SPAN><SPAN =
+class=3Dtest_case_name> Logon=20
+User and check for has nomal success code </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.6><SPAN=20
+class=3Dtest_case_heading_number>6.4.6</SPAN><SPAN =
+class=3Dtest_case_name> Logon=20
+User and check for has required message error code </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.7><SPAN=20
+class=3Dtest_case_heading_number>6.4.7</SPAN><SPAN =
+class=3Dtest_case_name> Logon=20
+User after message has expired and check for normal success code =
+</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.8><SPAN=20
+class=3Dtest_case_heading_number>6.4.8</SPAN><SPAN =
+class=3Dtest_case_name> Logon=20
+User and check for required message in another title ID </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.9><SPAN=20
+class=3Dtest_case_heading_number>6.4.9</SPAN><SPAN =
+class=3Dtest_case_name> Logon=20
+twice with unread required message still fails </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.10><SPAN=20
+class=3Dtest_case_heading_number>6.4.10</SPAN><SPAN =
+class=3Dtest_case_name> Logon=20
+twice with unread required system message still fails </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.11><SPAN=20
+class=3Dtest_case_heading_number>6.4.11</SPAN><SPAN =
+class=3Dtest_case_name> Alive=20
+with a user ID of 1 </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.4.12><SPAN=20
+class=3Dtest_case_heading_number>6.4.12</SPAN><SPAN =
+class=3Dtest_case_name> Alive=20
+with a user ID of 0xffffffffffffffff </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.5>6.5 Functional Tests for =
+Block (1 Test=20
+Cases) </A></DIV>
+<DIV class=3Dtest_group_comments></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.5.1><SPAN=20
+class=3Dtest_case_heading_number>6.5.1</SPAN><SPAN =
+class=3Dtest_case_name> Block the=20
+same user twice </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.6>6.6 Functional Tests =
+Asyncronous=20
+Presence Queues (9 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>Functional dequeue test cases are intendend verify proper operation =
+of queues=20
+that are exposed to the xbox 1 and xenon clients. Operations are =
+performed which=20
+cause a Q_ADD on the appropriate PQUEUE type. The items that are added =
+to the=20
+queue are then dequeued using the QMSG_DEQUEUE XRL and validated on a =
+per item=20
+basis. </P>
+<DIV class=3Dtest_data_label>The queues that are available for dequeue =
+are as=20
+follows: </DIV>
+<UL>
+  <LI>XBOX 1 Clients
+  <UL>
+    <LI>PQUEUE_BUDDY_REQ
+    <LI>PQUEUE_LIST_CHANGE
+    <LI>PQUEUE_PRESENCE
+    <LI>PQUEUE_INVITE
+    <LI>PQUEUE_INVITE_ANSWER
+    <LI>PQUEUE_PEER_PRESENCE</LI></UL>
+  <LI>XENON Clients
+  <UL>
+    <LI>PQUEUE_BUDDY_REQ
+    <LI>PQUEUE_LIST_CHANGE
+    <LI>PQUEUE_INVITE
+    <LI>PQUEUE_INVITE_ANSWER
+    <LI>PQUEUE_PRESENCE_2</LI></UL></LI></UL>
+<P>In order to properly test interop issues and that the queues operate =
+properly=20
+for users or developers running consoles of different versions a variety =
+clients=20
+will be used in the tests with the following client version numbers. =
+</P>
+<DIV class=3Dtest_data_label>Xbox 1 clients: </DIV>
+<UL>
+  <LI>XboxA
+  <LI>XboxB</LI></UL>
+<DIV class=3Dtest_data_label>Xenon clients (Xenon flag is true): </DIV>
+<UL>
+  <LI>XboxC
+  <LI>XboxD</LI></UL>
+<P>Additionally the tests will involve scenarios putting 1-4 users on =
+each xbox=20
+and have them try to communicate back and forth using the asyncronous=20
+notification queues and the XRLs required to queue up queue items.=20
+</P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.1><SPAN=20
+class=3Dtest_case_heading_number>6.6.1</SPAN><SPAN =
+class=3Dtest_case_name> Dequeue a=20
+buddy request on the PQUEUE_BUDDY_REQUEST queue </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send a buddy =
+request from=20
+UserA to UserB. UserB waits on QFLAG_MASK_BUDDY_REQ for 30 seconds. =
+UserB will=20
+dequeue the P_LIST_CHANGE_ITEM and validate. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Ensure more than 0 items are =
+delivered=20
+on the PQUEUE_BUDDY_REQUEST queue. Per-field validation of =
+P_LIST_CHANGE_ITEM.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.2><SPAN=20
+class=3Dtest_case_heading_number>6.6.2</SPAN><SPAN =
+class=3Dtest_case_name> Dequeue a=20
+buddy list change on the PQUEUE_BUDDY_REQUEST queue </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>If UserA and UserB =
+are=20
+friends then we will delete their friend relationship or create if it =
+doesn't=20
+exist. UserB will wait on QFLAG_MASK_LIST_CHANGE for 30 seconds. When=20
+notification arrives the P_LIST_CHANGE_ITEM is dequeued and validated.=20
+</DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Ensure more than 0 items are =
+delivered=20
+on the PQUEUE_LIST_CHANGE queue. Per-field validation of the =
+P_LIST_CHANGE_ITEM.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.3><SPAN=20
+class=3Dtest_case_heading_number>6.6.3</SPAN><SPAN =
+class=3Dtest_case_name> Dequeue=20
+xbox 1 presence data on PQUEUE_PRESENCE queue. </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Simple description =
+of test.=20
+</DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Steps to verify test =
+succeeded.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.4><SPAN=20
+class=3Dtest_case_heading_number>6.6.4</SPAN><SPAN =
+class=3Dtest_case_name> Dequeue=20
+game session invite on PQUEUE_INVITE queue </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Create friends of =
+UserA and=20
+UserB. UserA invites UserB to a match session 0xaaaabbbbccccdddd. UserB =
+waits on=20
+QFLAG_MASK_INVITE for 30 seconds. UserB dequeues raw P_INVITE_ITEM off =
+of=20
+PQUEUE_INVITE queue. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>More than 0 items return in =
+dequeue.=20
+Per-field validation of invite answer. </VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.5><SPAN=20
+class=3Dtest_case_heading_number>6.6.5</SPAN><SPAN =
+class=3Dtest_case_name> Dequeue=20
+game session invite answer on PQUEUE_INVITE queue. </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Create friends of =
+UserA and=20
+UserB. UserA invites UserB to a match session 0xaaaabbbbccccdddd. UserB =
+waits on=20
+QFLAG_MASK_INVITE_ANSWER for 30 seconds. UserB dequeues raw =
+P_INVITE_ANSWER_ITEM=20
+off of PQUEUE_INVITE queue. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>More than 0 items returned in =
+dequeue.=20
+Per-field validation of invite answer. </VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.6><SPAN=20
+class=3Dtest_case_heading_number>6.6.6</SPAN><SPAN =
+class=3Dtest_case_name> Fail=20
+dequeue on the PQUEUE_TRANSIENT_MSGS queue. </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION>PQUEUE_TRANSIENT_MSGS =
+queue=20
+has been deprecated. Internally presence still uses this queue type for =
+invites=20
+and friend requests but it is not legal to dequeue on this queue any =
+more.=20
+</DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Dequeue call returns =
+E_INVALIDARG.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.7><SPAN=20
+class=3Dtest_case_heading_number>6.6.7</SPAN><SPAN =
+class=3Dtest_case_name> Dequeue=20
+xbox 1 peer presence data on the presence queue </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>UserB adds a peer=20
+subscription for UserA. UserA does a set state on the presence SG state =
+handler=20
+with a state flag, session ID and 4 bytes of title data. UserB waits for =
+
+QFLAG_MASK_PEER_PRESENCE for 30 seconds. Dequeue raw P_PRESENCE_ITEM =
+from the=20
+PQUEUE_PEER_PRESENCE queue and validate. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Ensure more than 0 =
+P_PRESENCE_ITEM=20
+items returned on dequeue calls. Per-field validation of the presence =
+item.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.8><SPAN=20
+class=3Dtest_case_heading_number>6.6.8</SPAN><SPAN =
+class=3Dtest_case_name> Dequeue=20
+peer rich presence data on the presence 2 queue </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>UserD adds a peer=20
+subscription for UserC. UserC does a set state on the presence SG state =
+handler=20
+with a GI blob. UserD waits for QFLAG_MASK_PRESENCE_2 for 30 seconds. =
+Dequeue=20
+raw P_PRESENCE_ITEM_2 and validate. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Ensure more than 0 =
+P_PRESENCE_ITEM_2=20
+items returned on dequeue call. Per-field validation of the presence =
+item.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.6.9><SPAN=20
+class=3Dtest_case_heading_number>6.6.9</SPAN><SPAN =
+class=3Dtest_case_name> Dequeue=20
+friend rich presence data on the presence 2 queue </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Make two friends =
+using users=20
+logged in on Xenon consoles. SetState on one user with a GI blob. Wait =
+for=20
+QFLAG_MASK_PRESENCE_2 qflag for 30 seconds. Dequeue the raw =
+P_PRESENCE_ITEM_2=20
+and validate. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Ensure more than 1 =
+P_PRESENCE_ITEM_2 is=20
+returned on the dequeue call. Per-field validation of the presence item. =
+
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.7>6.7 Functional Tests for =
+Invite,=20
+InviteAnswer and CancelInvite (29 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.1><SPAN=20
+class=3Dtest_case_heading_number>6.7.1</SPAN><SPAN =
+class=3Dtest_case_name> Ensure=20
+that invites transient messages are coalesced (BugId: XboxPlatform =
+#36384)=20
+</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.2><SPAN=20
+class=3Dtest_case_heading_number>6.7.2</SPAN><SPAN =
+class=3Dtest_case_name> Ensure=20
+that team invites are coalesced (BugID: XboxPlatform #36384) </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.3><SPAN=20
+class=3Dtest_case_heading_number>6.7.3</SPAN><SPAN =
+class=3Dtest_case_name> Send an=20
+Invite </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.4><SPAN=20
+class=3Dtest_case_heading_number>6.7.4</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+Multiple: No friends, No weblinked </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.5><SPAN=20
+class=3Dtest_case_heading_number>6.7.5</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+Multiple: No friends, Weblink all </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.6><SPAN=20
+class=3Dtest_case_heading_number>6.7.6</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+Multiple: No friends, Weblink some </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.7><SPAN=20
+class=3Dtest_case_heading_number>6.7.7</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+Multiple: All friends, Weblink none </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.8><SPAN=20
+class=3Dtest_case_heading_number>6.7.8</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+Multiple: All friends, Weblink all </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.9><SPAN=20
+class=3Dtest_case_heading_number>6.7.9</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+Multiple: All friends, Weblink some </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.10><SPAN=20
+class=3Dtest_case_heading_number>6.7.10</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+Multiple: Some friends, Weblink none </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.11><SPAN=20
+class=3Dtest_case_heading_number>6.7.11</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+Multiple: Some friends, Weblink all </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.12><SPAN=20
+class=3Dtest_case_heading_number>6.7.12</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+Multiple: Some friends, Weblink friends no others </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.13><SPAN=20
+class=3Dtest_case_heading_number>6.7.13</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+multiple: Some friends, Weblink all friends no others </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.14><SPAN=20
+class=3Dtest_case_heading_number>6.7.14</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+Multiple: Some friends, weblink no friends all others </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.15><SPAN=20
+class=3Dtest_case_heading_number>6.7.15</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+Multiple: Some friends, weblink no friends some others </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.16><SPAN=20
+class=3Dtest_case_heading_number>6.7.16</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+Multiple: Some Friends, weblink some friends, all others </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.17><SPAN=20
+class=3Dtest_case_heading_number>6.7.17</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+Multiple: Some friends, weblink some friends, no others </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.18><SPAN=20
+class=3Dtest_case_heading_number>6.7.18</SPAN><SPAN =
+class=3Dtest_case_name> Invite=20
+Multiple: Some friends, weblink some friends, some others </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.19><SPAN=20
+class=3Dtest_case_heading_number>6.7.19</SPAN><SPAN =
+class=3Dtest_case_name>=20
+InviteAnswer: Answer yes </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Answer Yes to =
+invite that has=20
+been received. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.20><SPAN=20
+class=3Dtest_case_heading_number>6.7.20</SPAN><SPAN =
+class=3Dtest_case_name>=20
+InviteAnswer: Answer yes not friends </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Answer Yes to =
+invite that has=20
+been received from non friend </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.21><SPAN=20
+class=3Dtest_case_heading_number>6.7.21</SPAN><SPAN =
+class=3Dtest_case_name>=20
+InviteAnswer: Answer no </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.22><SPAN=20
+class=3Dtest_case_heading_number>6.7.22</SPAN><SPAN =
+class=3Dtest_case_name>=20
+InviteAnswer: Answer no, not friends </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.23><SPAN=20
+class=3Dtest_case_heading_number>6.7.23</SPAN><SPAN =
+class=3Dtest_case_name>=20
+InviteAnswer: Answer never </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.24><SPAN=20
+class=3Dtest_case_heading_number>6.7.24</SPAN><SPAN =
+class=3Dtest_case_name>=20
+InviteAnswer: Delete and never sender </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.25><SPAN=20
+class=3Dtest_case_heading_number>6.7.25</SPAN><SPAN =
+class=3Dtest_case_name>=20
+InviteAnswer: Answer never, not friends </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.26><SPAN=20
+class=3Dtest_case_heading_number>6.7.26</SPAN><SPAN =
+class=3Dtest_case_name> Cancel=20
+Invite: Outstanding invite </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.27><SPAN=20
+class=3Dtest_case_heading_number>6.7.27</SPAN><SPAN =
+class=3Dtest_case_name> Cancel=20
+Invite: Auto-removed from never list </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.28><SPAN=20
+class=3Dtest_case_heading_number>6.7.28</SPAN><SPAN =
+class=3Dtest_case_name> Cancel=20
+Invite: Auto-removed from never list, not friends </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.7.29><SPAN=20
+class=3Dtest_case_heading_number>6.7.29</SPAN><SPAN =
+class=3Dtest_case_name> Cancel=20
+Invite: Buddy request nevered, not friends </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Invite then cancel =
+the invite=20
+just to get someone off your never list that's not a friend.=20
+</DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.8>6.8 Positive Functional =
+Tests for=20
+IsAffiliate (3 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>IsAffiliates query is used to determine if a single user is an =
+affiliate of=20
+another user. The XRL takes two user IDs that will be tested for any=20
+non-emulated affiliation (Friend list, Mute list and Block list do not =
+count).=20
+</P>
+<DIV class=3Dtest_data_label>IsAffiliate Request Format: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>ULONGLONG qwSenderID </TD>
+    <TD>Owner of affiliate list</TD></TR>
+  <TR>
+    <TD>ULONGLONG qwAffiliateID</TD>
+    <TD>Affiliate ID to test</TD></TR></TBODY></TABLE>
+<DIV class=3Dtest_data_label>IsAffiliate Reply Format: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>HRESULT hr </TD>
+    <TD>Result code returned of the query</TD></TR>
+  <TR>
+    <TD>ULONGLONG qwAffiliateID</TD>
+    <TD>Affiliate ID queried</TD></TR>
+  <TR>
+    <TD>DWORD dwListFlags </TD>
+    <TD>List flags that affiliate matched</TD></TR></TBODY></TABLE>
+<DIV class=3Dtest_data_label>IsAffiliate HRESULT Codes: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>S_OK </TD>
+    <TD>Operation succeeded, affiliate exists</TD></TR>
+  <TR>
+    <TD>S_FALSE </TD>
+    <TD>Operation succeeded, affiliate does not exists</TD></TR>
+  <TR>
+    <TD>ERROR_NO_SUCH_USER </TD>
+    <TD>User requested does not online</TD></TR>
+  <TR>
+    <TD>E_FAIL </TD>
+    <TD>SQL sproc failed unexpectably</TD></TR>
+  <TR>
+    <TD>E_OUTOFMEMORY </TD>
+    <TD>The server ran into a memory condition</TD></TR>
+  <TR>
+    <TD>E_INVALIDARG </TD>
+    <TD>An invalid affiliate list was =
+requested</TD></TR></TBODY></TABLE>
+<P>When affiliations do not exist IsAffiliate XRL returns S_FALSE. </P>
+<P>(See FuncQueryAffiliates on data formats, bit flags and notation for =
+those=20
+flags) </P>
+<P>The bulk of IsAffiliate tests are in the form of a matrix that uses a =
+user=20
+control set similar to query affiliates but only two user control sets =
+are used:=20
+</P>
+<DIV class=3Dtest_data_label>User control sets </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>Initiator control set </TD>
+    <TD>Users that will have affiliations added and will be initiators =
+of the=20
+      XRL call</TD></TR>
+  <TR>
+    <TD>Result control set </TD>
+    <TD>Users who will be the recipricol of the=20
+affiliation</TD></TR></TBODY></TABLE>
+<P>The last tests are performed to ensure that two users who are not =
+affiliated=20
+in any way do not return S_OK. </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.8.1><SPAN=20
+class=3Dtest_case_heading_number>6.8.1</SPAN><SPAN =
+class=3Dtest_case_name>=20
+IsAffiliate XRL matrix test </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Query for each user =
+in the=20
+initiator control set each user in the result control set. =
+</DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Validate for each user in the =
+initiator=20
+control set that each user in the result control set IsAffiliates XRL =
+return=20
+S_OK. </VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.8.2><SPAN=20
+class=3Dtest_case_heading_number>6.8.2</SPAN><SPAN =
+class=3Dtest_case_name> No=20
+affiliation test </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Get two clean users =
+and test=20
+their affiliation. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>S_FALSE HRESULT
+  <LI>0 qwAffiliateID</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.8.3><SPAN=20
+class=3Dtest_case_heading_number>6.8.3</SPAN><SPAN =
+class=3Dtest_case_name> Affiliate=20
+ID zero </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Get one clean user =
+and=20
+request affiliate matches for affiliate ID zero. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>HRESULT equal to S_FALSE
+  <LI>0 qwAffiliateID</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.9>6.9 Negative Functional =
+Tests for=20
+IsAffiliate (6 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.9.1><SPAN=20
+class=3Dtest_case_heading_number>6.9.1</SPAN><SPAN =
+class=3Dtest_case_name> User not=20
+online </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Request affiliate =
+query for=20
+offline user. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to E_NOSUCHUSER =
+
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.9.2><SPAN=20
+class=3Dtest_case_heading_number>6.9.2</SPAN><SPAN =
+class=3Dtest_case_name> User zero=20
+</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Request affiliate =
+query for=20
+user ID zero. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to E_NOSUCHUSER =
+
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.9.3><SPAN=20
+class=3Dtest_case_heading_number>6.9.3</SPAN><SPAN =
+class=3Dtest_case_name>=20
+IsAffilate mute list </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Request affiliate =
+query for a=20
+muted user. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to S_FALSE=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.9.4><SPAN=20
+class=3Dtest_case_heading_number>6.9.4</SPAN><SPAN =
+class=3Dtest_case_name>=20
+IsAffiliate block list </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Request affiliate =
+query for a=20
+blocked user. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to S_FALSE=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.9.5><SPAN=20
+class=3Dtest_case_heading_number>6.9.5</SPAN><SPAN =
+class=3Dtest_case_name> Query for=20
+affiliates without specifying a valid SG address in ticket </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Specify a zero SG =
+addr on the=20
+internet port of FD. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+XONLINE_E_SERVER_ERROR=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.9.6><SPAN=20
+class=3Dtest_case_heading_number>6.9.6</SPAN><SPAN =
+class=3Dtest_case_name> Query for=20
+affiliates with mismatched SG address in ticket </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Specify a =
+non-matched SG addr=20
+on the internet port of FD. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+XONLINE_E_SERVER_ERROR=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.10>6.10 Functional Tests for =
+XMGMT=20
+Presence Command Handlers (8 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>Cache control commands =
+have been=20
+added to the presence server. These new commands will get a base ammount =
+of=20
+coverage by these commands. The basic idea is to fire the command and =
+validate=20
+that it didn't crash the server. Additional validation would be nice to =
+add in=20
+the future. CacheStates are: CacheState.NotInMemory =3D 0=20
+CacheState.BaseRecordOnly =3D 1 CacheState.BaseAndOnlineRecord =3D 2 The =
+new=20
+commands tested here are: GetCacheState, Arguments: &lt;puid&gt; Returns =
+0,1,2=20
+based on current cache state. SetCacheState, Arguments: &lt;puid&gt;=20
+&lt;0|1|2&gt; Changes cache state of user if the are in a condition to =
+have=20
+their state changed. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.1><SPAN=20
+class=3Dtest_case_heading_number>6.10.1</SPAN><SPAN =
+class=3Dtest_case_name>=20
+GetCacheState: Online user </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Request the cache =
+state of a=20
+user who is alive with an online record. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Make sure the server didn't =
+crash.=20
+Verify GetCacheState returns CacheState.BaseAndOnlineRecord=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.2><SPAN=20
+class=3Dtest_case_heading_number>6.10.2</SPAN><SPAN =
+class=3Dtest_case_name>=20
+GetCacheState: Friend of online user </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Make two people =
+friends. Log=20
+them both off. Set their cache state to NotInMemory. Login the first =
+user.=20
+Request GetCacheState for user 2. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>. Make sure the server didn't =
+crash.=20
+Verify GetCacheState returns CacheState.BaseRecordOnly.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.3><SPAN=20
+class=3Dtest_case_heading_number>6.10.3</SPAN><SPAN =
+class=3Dtest_case_name>=20
+GetCacheState: user who has never logged in </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Create a new blank =
+user and=20
+call GetCacheState with their user ID. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Make sure the server didn't =
+crash.=20
+Verify GetCacheState returns CacheState.NotInMemory. =
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.4><SPAN=20
+class=3Dtest_case_heading_number>6.10.4</SPAN><SPAN =
+class=3Dtest_case_name>=20
+GetCacheState: just logged off </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Get the cache state =
+for a=20
+user who has just logged off. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Make sure the server didn't =
+crash.=20
+Verify that GetCacheState returns CacheState.BaseAndOnlineRecord.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.5><SPAN=20
+class=3Dtest_case_heading_number>6.10.5</SPAN><SPAN =
+class=3Dtest_case_name>=20
+SetCacheState: logged on to CacheState.BaseAndOnlineRecord (no-op) =
+</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>This should do =
+nothing, the=20
+user is online already. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Make sure the server didn't =
+crash. Use=20
+GetCacheState to check for CacheState.BaseAndOnlineRecord.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.6><SPAN=20
+class=3Dtest_case_heading_number>6.10.6</SPAN><SPAN =
+class=3Dtest_case_name>=20
+SetCacheState: logged on to CacheState.BaseRecordOnly </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Take a logged on =
+user and=20
+dump the online portion of thier record. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Make sure the server didn't =
+crash. Use=20
+GetCacheState to check for CacheState.BaseRecordOnly.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.7><SPAN=20
+class=3Dtest_case_heading_number>6.10.7</SPAN><SPAN =
+class=3Dtest_case_name>=20
+SetCacheState: logged on to CacheState.NotInMemory </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Take a logged in =
+user and=20
+dump them completely from memory. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Make sure the server didn't =
+crash. Use=20
+GetCacheState to check for CacheState.NotInMemory. =
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.10.8><SPAN=20
+class=3Dtest_case_heading_number>6.10.8</SPAN><SPAN =
+class=3Dtest_case_name>=20
+SetCacheState: Outstanding transient msgs to CacheState.NotInMemory =
+</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Users with =
+transient messages=20
+cannot be dumped from memory. This should fail. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>Make sure the server didn't =
+crash. Use=20
+GetCacheState to check for CacheState.BaseAndOnlineRecord.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.11>6.11 Functional Tests for =
+Peer=20
+Session Integration (1 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.11.1><SPAN=20
+class=3Dtest_case_heading_number>6.11.1</SPAN><SPAN =
+class=3Dtest_case_name> Mainline=20
+case, create a simple session between two users </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.12>6.12 Functional Test =
+Cases for=20
+PeerSubscribe (1 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.12.1><SPAN=20
+class=3Dtest_case_heading_number>6.12.1</SPAN><SPAN =
+class=3Dtest_case_name> Simple=20
+mainline case, peer subscribe to another user </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.13>6.13 Functional Tests for =
+Privilege=20
+Control Bits (2 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>Five privilege controls bits are used in presence to control certain=20
+communication code paths. The bits are loaded when a user alives and =
+will not=20
+change unless until the user has left the system and their online record =
+has=20
+been flushed from memory. </P>
+<DIV class=3Dtest_data_label>The five control bits used by presence are =
+as=20
+follows: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TH>Multiplayer Privilege </TH>
+    <TD></TD></TR>
+  <TR>
+    <TD>Define: </TD>
+    <TD>XONLINE_PRIVILEGE_MULTIPLAYER_SESSIONS</TD></TR>
+  <TR>
+    <TD>Description: </TD>
+    <TD>On if a player is able to participate in multiplayer =
+sessions.</TD></TR>
+  <TR>
+    <TD>Notation: </TD>
+    <TD>+M,-M</TD></TR>
+  <TR>
+    <TH>Communications Privilege </TH>
+    <TD></TD></TR>
+  <TR>
+    <TD>Define: </TD>
+    <TD>XONLINE_PRIVILEGE_COMMUNICATIONS</TD></TR>
+  <TR>
+    <TD>Description: </TD>
+    <TD>On if a player is able to communicate with anyone in the live=20
+    service.</TD></TR>
+  <TR>
+    <TD>Notation: </TD>
+    <TD>+C,-C</TD></TR>
+  <TR>
+    <TH>Friends Only Communication Privilege</TH>
+    <TD></TD></TR>
+  <TR>
+    <TD>Define: </TD>
+    <TD>XONLINE_PRIVILEGE_COMMUNICATIONS_FRIENDS_ONLY</TD></TR>
+  <TR>
+    <TD>Description: </TD>
+    <TD>On if the player is only able to communicate with members of =
+thier=20
+      friend list.</TD></TR>
+  <TR>
+    <TD>Notation: </TD>
+    <TD>+fC,-fC</TD></TR>
+  <TR>
+    <TH>Presence Privilege </TH>
+    <TD></TD></TR>
+  <TR>
+    <TD>Define: </TD>
+    <TD>XONLINE_PRIVILEGE_PRESENCE</TD></TR>
+  <TR>
+    <TD>Description: </TD>
+    <TD>On if the player will queue status changes to any =
+subscribers.</TD></TR>
+  <TR>
+    <TD>Notation: </TD>
+    <TD>+P,-P</TD></TR>
+  <TR>
+    <TH>Friends Only Presence Privilege </TH>
+    <TD></TD></TR>
+  <TR>
+    <TD>Define: </TD>
+    <TD>XONLINE_PRIVILEGE_PRESENCE_FRIENDS_ONLY</TD></TR>
+  <TR>
+    <TD>Description: </TD>
+    <TD>On if the payer will only queue status changes to subscribers in =
+thier=20
+      friend list.</TD></TR>
+  <TR>
+    <TD>Notation: </TD>
+    <TD>+fP,-fP</TD></TR></TBODY></TABLE>
+<P>In order to test the operation of these privileges in isolation a =
+seperate=20
+group of tests runs will call the affected APIs with the bits in effect. =
+</P>
+<P>The notation the test cases will adopt is to omit flags that are =
+disabled.=20
+</P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.13.1><SPAN=20
+class=3Dtest_case_heading_number>6.13.1</SPAN><SPAN =
+class=3Dtest_case_name> Game=20
+invite privilege bits test matrix </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P class=3Dtest_case_description_body>Game invites obey the M,C,fC =
+flags. Presence=20
+flags will have an impact on your disovery process of a game invite but =
+do not=20
+change the code path once you have succesfully selected a XUID in an =
+invite=20
+message. Game invites are delivered through the messaging system and =
+stored in=20
+memory as 'transient' messages. Respose to a game invite is delivered=20
+ansynchronously through the transient message queue in the form of=20
+P_INVITATION_ANSWER_ITEM. </P>
+<P class=3Dtest_case_description_body>There are eight possible bit =
+patterns=20
+possible for a recipient of a game invite. There will be a user =
+representing=20
+each bit pattern and one user to control the test: </P>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>User0: </TD>
+    <TD>-M-C-fC</TD></TR>
+  <TR>
+    <TD>User1: </TD>
+    <TD>-M-C+fC</TD></TR>
+  <TR>
+    <TD>User2: </TD>
+    <TD>-M+C-fC</TD></TR>
+  <TR>
+    <TD>User3: </TD>
+    <TD>-M+C+fC</TD></TR>
+  <TR>
+    <TD>User4: </TD>
+    <TD>+M-C-fC</TD></TR>
+  <TR>
+    <TD>User5: </TD>
+    <TD>+M-C+fC</TD></TR>
+  <TR>
+    <TD>User6: </TD>
+    <TD>+M+C-fC</TD></TR>
+  <TR>
+    <TD>User7: </TD>
+    <TD>+M+C+fC</TD></TR></TBODY></TABLE>
+<P class=3Dtest_case_description_body>The valid recipient patterns as =
+currently=20
+implemented by the invite code path are: </P>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>A:</TD>
+    <TD>Single friend</TD></TR>
+  <TR>
+    <TD>B:</TD>
+    <TD>Single non-friend</TD></TR>
+  <TR>
+    <TD>C:</TD>
+    <TD>Multiple friends</TD></TR>
+  <TR>
+    <TD>D:</TD>
+    <TD>Multiple non-friends</TD></TR>
+  <TR>
+    <TD>E:</TD>
+    <TD>Mix friends/non-friend</TD></TR></TBODY></TABLE>
+<P class=3Dtest_case_description_body>The tests will not try to combine =
+mixed=20
+in/out online record memory conditions since that condition must be =
+satisfied=20
+out of the main invite privilege condition. </P>
+<P class=3Dtest_case_description_body>To create the five recipient =
+patterns we=20
+will create four control users. Each controller has all bits on. We will =
+
+initiate each scenario with one of the controllers, except mix scenarios =
+where=20
+we require two control users. The relationship of the controller to the =
+users is=20
+as follows: </P>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>NonFriendSender: </TD>
+    <TD>+M+C+fC </TD>
+    <TD>None </TD>
+    <TD>(NFS)</TD></TR>
+  <TR>
+    <TD>FriendSender: </TD>
+    <TD>+M+C+fC </TD>
+    <TD>0,1,2,3,4,5,6,7 </TD>
+    <TD>(FS)</TD></TR>
+  <TR>
+    <TD>MixSenderA: </TD>
+    <TD>+M+C+fC </TD>
+    <TD>1,3,5,7 </TD>
+    <TD>(MSA)</TD></TR>
+  <TR>
+    <TD>MixSenderB: </TD>
+    <TD>+M+C+fC </TD>
+    <TD>0,2,4,6 </TD>
+    <TD>(MSB)</TD></TR></TBODY></TABLE>Each scenario will use a specific =
+query to=20
+grab controller(s) and recipients for that scenario. =
+</DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<P class=3Dtest_case_verify_body>Internally the server to server =
+messaging will=20
+populate an HR of XONLINE_E_MESSAGE_UNDELIVERABLE in the recipients list =
+when=20
+blocked. Unfortunately, this is not disoverable by the testing =
+framework. </P>
+<P class=3Dtest_case_verify_body>To detect a success the test will =
+answer any=20
+received invites with a positive YES answer the control users will =
+dequeue and=20
+collect all invite answer items. Once the QVAL timout has been hit the =
+test=20
+conditions should be satisfied. </P>
+<P class=3Dtest_case_verify_body>Each test will run until the QVAL =
+timeout=20
+interval has been reached. At that point each user participating in the =
+scenario=20
+will have their privilege bits verified against their relationship to =
+the=20
+controller. </P>
+<P class=3Dtest_case_verify_body>Validation table: </P>
+<P class=3Dtest_case_verify_body>+ Indicates invitatation answer item - =
+Indicates=20
+no invitation answer item </P>
+<UL>
+  <LI>Scenario A 'Single friend' Iterations:=20
+  <UL>
+    <LI>FS: -User0
+    <LI>FS: -User1
+    <LI>FS: -User2
+    <LI>FS: -User3
+    <LI>FS: -User4
+    <LI>FS: +User5
+    <LI>FS: +User6
+    <LI>FS: +User7</LI></UL>
+  <LI>Scenario B 'Single non-friend' Iterations:=20
+  <UL>
+    <LI>NFS: -User0
+    <LI>NFS: -User1
+    <LI>NFS: -User2
+    <LI>NFS: -User3
+    <LI>NFS: -User4
+    <LI>NFS: -User5
+    <LI>NFS: +User6
+    <LI>NFS: -User7</LI></UL>
+  <LI>Scenario C 'Multiple friends' Iterations:
+  <UL>
+    <LI>FS: -User0, -User1, -User2, -User3, -User4, +User5, +User6,=20
+  +User7</LI></UL>
+  <LI>Scenario D 'Multiple non-friends' Iterations:
+  <UL>
+    <LI>NFS: -User0, -User1, -User2, -User3, -User4, -User5, +User6,=20
+  -User7</LI></UL>
+  <LI>Scenario E 'Mix friends/non-friends' Iterations:=20
+  <UL>
+    <LI>MSA: -User0, -User1, -User2, -User3, -User4, +User5, +User6, =
++User7
+    <LI>MSB: -User0, -User1, -User2, -User3, -User4, -User5, +User6,=20
+  -User7</LI></UL></LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.13.2><SPAN=20
+class=3Dtest_case_heading_number>6.13.2</SPAN><SPAN =
+class=3Dtest_case_name> Send=20
+message privilege bits test matrix </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P class=3Dtest_case_description_body>Message sending only obeys the =
+C,fC flags.=20
+For each recipient of a message that is not a friend request the C and =
+fC=20
+privilege bits are tested. </P>
+<P class=3Dtest_case_description_body>There are four possible bit =
+combinations=20
+that control message send privilege code paths. For each of these =
+combinations=20
+we will create one user. </P>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>User0: </TD>
+    <TD>-C-fC</TD></TR>
+  <TR>
+    <TD>User1: </TD>
+    <TD>-C+fC</TD></TR>
+  <TR>
+    <TD>User2: </TD>
+    <TD>+C-fC</TD></TR>
+  <TR>
+    <TD>User3: </TD>
+    <TD>+C+fC</TD></TR></TBODY></TABLE>
+<P class=3Dtest_case_description_body>The valid recipient patterns as =
+currently=20
+implemented by the send message code path are: </P>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>A: </TD>
+    <TD>Single friend </TD></TR>
+  <TR>
+    <TD>B: </TD>
+    <TD>Single non-friend </TD></TR>
+  <TR>
+    <TD>C: </TD>
+    <TD>Multiple friends </TD></TR>
+  <TR>
+    <TD>D: </TD>
+    <TD>Multiple non-friends </TD></TR>
+  <TR>
+    <TD>E: </TD>
+    <TD>Mix friends/non-friends</TD></TR></TBODY></TABLE>
+<P class=3Dtest_case_description_body>To create the five recipient =
+patterns we=20
+will create four control users. Each controller has all bits on. We will =
+
+initiate each scenario with one of the controllers, except mix scenarios =
+where=20
+we require two control users. The relationship of the controller to the =
+users is=20
+as follows: </P>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>NonFriendSender: </TD>
+    <TD>+M+C+fC </TD>
+    <TD>None </TD>
+    <TD>(NFS)</TD></TR>
+  <TR>
+    <TD>FriendSender: </TD>
+    <TD>+M+C+fC </TD>
+    <TD>0,1,2,3,4,5,6,7 </TD>
+    <TD>(FS)</TD></TR>
+  <TR>
+    <TD>MixSenderA: </TD>
+    <TD>+M+C+fC </TD>
+    <TD>1,3,5,7 </TD>
+    <TD>(MSA)</TD></TR>
+  <TR>
+    <TD>MixSenderB: </TD>
+    <TD>+M+C+fC </TD>
+    <TD>0,2,4,6 </TD>
+    <TD>(MSB)</TD></TR></TBODY></TABLE>
+<P class=3Dtest_case_description_body>Each scenario will use a specific =
+query to=20
+grab controller(s) and recipients for that scenario. =
+</P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<P class=3Dtest_case_verify_body>To detect a success the test will =
+answer any=20
+received invites with a positive YES answer the control users will =
+dequeue and=20
+collect all invite answer items. Once the QVAL timout has been hit the =
+test=20
+conditions should be satisfied. </P>
+<P class=3Dtest_case_verify_body>Each test will run until the QVAL =
+timeout=20
+interval has been reached. At that point each user participating in the =
+scenario=20
+will have their privilege bits verified against their relationship to =
+the=20
+controller. </P>
+<P class=3Dtest_case_verify_body>Validation table: </P>
+<P class=3Dtest_case_verify_body>(+) Indicates invitatation answer item, =
+(-)=20
+Indicates no invitation answer item </P>
+<UL>
+  <LI>Scenario A 'Single friend' Iterations:
+  <UL>
+    <LI>FS: -User0
+    <LI>FS: -User1
+    <LI>FS: +User2
+    <LI>FS: +User3
+    <LI>FS: -User4
+    <LI>FS: -User5
+    <LI>FS: +User6
+    <LI>FS: +User7</LI></UL>
+  <LI>Scenario B 'Single non-friend' Iterations:
+  <UL>
+    <LI>NFS: -User0
+    <LI>NFS: -User1
+    <LI>NFS: +User2
+    <LI>NFS: -User3
+    <LI>NFS: -User4
+    <LI>NFS: -User5
+    <LI>NFS: +User6
+    <LI>NFS: -User7</LI></UL>
+  <LI>Scenario C 'Multiple friends' Iterations:
+  <UL>
+    <LI>FS: -User0, -User1, +User2, +User3, -User4, -User5, +User6,=20
+  +User7</LI></UL>
+  <LI>Scenario D 'Multiple non-friends' Iterations:
+  <UL>
+    <LI>NFS: -User0, -User1, +User2, -User3, -User4, -User5, +User6,=20
+  -User7</LI></UL>
+  <LI>Scenario E 'Mix friends/non-friends' Iterations:
+  <UL>
+    <LI>MSA: -User0, -User1, +User2, +User3, -User4, +User5, +User6, =
++User7
+    <LI>MSB: -User0, -User1, +User2, -User3, -User4, -User5, +User6,=20
+  -User7</LI></UL></LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.14>6.14 Positive Functional =
+Tests for=20
+QueryAffiliates (5 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>The QueryAffiliates call will be used both from the client and =
+internally=20
+within the service to serve a variety of purposes. Affiliate data items =
+are read=20
+from either actual affiliate lists: encountered, completed game, =
+positive and=20
+negative feedback or from implicit lists such friend, block and mute =
+lists.=20
+Affiliate data is always returned in the same format. </P>
+<DIV class=3Dtest_data_label>The parameters to the query are: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>Sender user ID </TD>
+    <TD>(64 bit unique ID)</TD></TR>
+  <TR>
+    <TD>Affiliate List Flags </TD>
+    <TD>(32 bit affiliate flags defined in xonline.x)</TD></TR>
+  <TR>
+    <TD>Query result limit </TD>
+    <TD>(32 bit unsigned count limit)</TD></TR>
+  <TR>
+    <TD>Live title ID </TD>
+    <TD>(32 bit LiveTitleID)</TD></TR></TBODY></TABLE>
+<DIV class=3Dtest_data_label>P_QUERY_AFFILIATES_REPLY message structure: =
+</DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>HRESULT hr </TD>
+    <TD>Result code of query</TD></TR>
+  <TR>
+    <TD>DWORD cdwResults </TD>
+    <TD>Number of items in rgResults</TD></TR>
+  <TR>
+    <TD>P_QUERY_AFFILIATES_REPLY_DATA_MSG [] rgResults</TD>
+    <TD>Result item payload</TD></TR></TBODY></TABLE>
+<DIV class=3Dtest_data_label>P_QUERY_AFFILIATES_REPLY_DATA_MSG message =
+structure:=20
+</DIV>
+<TABLE>
+  <TBODY>
+  <TR>
+    <TD>ULONGLONG qwAffiliateID </TD>
+    <TD>XUID of affiliate</TD></TR>
+  <TR>
+    <TD>DWORD dwListFlags </TD>
+    <TD>Flags of lists user is attached to</TD></TR>
+  <TR>
+    <TD>DWORD dwTitleID </TD>
+    <TD>Title ID from user record, set from login and title =
+change</TD></TR>
+  <TR>
+    <TD>ULONGLONG qwSessionID </TD>
+    <TD>Session ID from user record, set from client</TD></TR>
+  <TR>
+    <TD>MSGTIME mtDateUpdated </TD>
+    <TD>32 bit message timer</TD></TR>
+  <TR>
+    <TD>char szGamerTag[XONLINE_GAMERTAG_SIZE]</TD>
+    <TD>Puid mapped gamertag from xcache on front =
+door</TD></TR></TBODY></TABLE>
+<DIV class=3Dtest_data_label>Query Affiliates HRESULT Codes: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>S_OK</TD>
+    <TD>Operation succeeded</TD></TR>
+  <TR>
+    <TD>E_NOSUCHUSER</TD>
+    <TD>Operation succeeded</TD></TR>
+  <TR>
+    <TD>E_OUTOFMEMORY</TD>
+    <TD>Operation succeeded</TD></TR>
+  <TR>
+    <TD>S_OK</TD>
+    <TD>Operation succeeded</TD></TR>
+  <TR>
+    <TD>S_OK</TD>
+    <TD>Operation succeeded</TD></TR>
+  <TR>
+    <TD>S_OK</TD>
+    <TD>Operation succeeded</TD></TR></TBODY></TABLE>
+<P>Affiliate list flags can be any number from 0 to 0xffffffff but flags =
+that=20
+actually correspond to internal lists are defined in xonline.x =
+(0x0007001f).=20
+</P>
+<DIV class=3Dtest_data_label>Valid affiliate list flags: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TH>Friendly Name </TH>
+    <TH>Bit Flags </TH>
+    <TH>Notation</TH></TR>
+  <TR>
+    <TD>Encountered </TD>
+    <TD>0x00000001 </TD>
+    <TD>E</TD></TR>
+  <TR>
+    <TD>Completed Game </TD>
+    <TD>0x00000002 </TD>
+    <TD>C</TD></TR>
+  <TR>
+    <TD>Positive Feedback </TD>
+    <TD>0x00000004 </TD>
+    <TD>P</TD></TR>
+  <TR>
+    <TD>Negative Feedback </TD>
+    <TD>0x00000008 </TD>
+    <TD>N</TD></TR>
+  <TR>
+    <TD>Avoiding Me </TD>
+    <TD>0x00000010 </TD>
+    <TD>A</TD></TR>
+  <TR>
+    <TD>Friends </TD>
+    <TD>0x00010000 </TD>
+    <TD>F</TD></TR>
+  <TR>
+    <TD>Blocks </TD>
+    <TD>0x00020000 </TD>
+    <TD>B</TD></TR>
+  <TR>
+    <TD>Mutes </TD>
+    <TD>0x00040000 </TD>
+    <TD>M</TD></TR></TBODY></TABLE>
+<P>Query result limit can be passed as 0 which indicates that all =
+results should=20
+return. Otherwise, a limit will be imposed on the number of total =
+results=20
+returned. If this limit is returned the results will also be sorted by =
+the last=20
+time they were modified with the most recent items at the top of the =
+list. </P>
+<P>Tests will use a matrix approach for the flags but will seperate out =
+the=20
+values used for title ID and limit to provide different forms of =
+validation.=20
+</P>
+<P>In order to provide the data sets required for querying all =
+combination of=20
+affiliate list flags the test will pre-populate a user for each =
+combination of=20
+flags. The number of required users for each matrix is ~2^8. The =
+exception is=20
+the completed flag which will always enable an affiliate with the =
+encountered=20
+flag. These users are created and validated automatically by methods =
+that take a=20
+string format user name (using notation above), parse it for the =
+notation flags=20
+and setup or test queries for those flags. This is the query initiator =
+control=20
+group. </P>
+<P>Additionally, a negative control set of users is created that can be =
+placed=20
+outside of the query conditions to provide further validation against =
+the query=20
+parameters. </P>
+<P>The final set of users are the query result control set. These are =
+the users=20
+that are required to satisfy the conditions on each of the initiator =
+control set=20
+users. These users will not have any direct affiliations but will be =
+used for=20
+validating the recipricol affiliations (avoiding me). </P>
+<DIV class=3Dtest_data_label>User control sets: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>Initiator control set </TD>
+    <TD>Named with above notation and will contain affiliations =
+indicated by=20
+      their name =
+(UserPNCE=3DPositive,Negative,Completed,Encountered)</TD></TR>
+  <TR>
+    <TD>Negative control set </TD>
+    <TD>Users who are placed outside the parameters of the =
+query.</TD></TR>
+  <TR>
+    <TD>Result control set </TD>
+    <TD>Users who are the target of the affiliations. Used for testing=20
+      recipricol affiliation =
+conditions.</TD></TR></TBODY></TABLE></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.14.1><SPAN=20
+class=3Dtest_case_heading_number>6.14.1</SPAN><SPAN =
+class=3Dtest_case_name>=20
+QueryAffiliates: No limit, title specific, flags matrix </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P>This test specifies no limit for result count and a specific title. =
+</P>
+<P>A set of xboxes is created in a specific title ID and all of the =
+result=20
+control set users are connected to this set of xboxes. The negative =
+control set=20
+of users is connected to xboxes out of the title range. The initiator =
+control=20
+set are connected to a mix of in-title and out-of-title xboxes. </P>
+<P>The result set has a mix of in-session and out of session using the =
+set title=20
+data calls. </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>For each initiator validate the result set using their user =
+notation=20
+flags.
+  <UL>
+    <LI>Validate each affiliate result - AffiliateId
+    <LI>Validate each affiliate result - ListFlags
+    <LI>Validate each affiliate result - TitleId
+    <LI>Validate each affiliate result - SessionId
+    <LI>Validate each affiliate result - DateUpdated
+    <LI>Validate each affiliate result - GamerTag</LI></UL>
+  <LI>No puids returned in the negative control=20
+set.</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.14.2><SPAN=20
+class=3Dtest_case_heading_number>6.14.2</SPAN><SPAN =
+class=3Dtest_case_name>=20
+QueryAffiliates: Limit result count, title specific, flags matrix =
+</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P>This test specifies a 20 count limit for results and a specific =
+title. </P>
+<P>A set of xboxes is created in a specific title ID and all of the =
+result=20
+control set users are connected to this set of xboxes. The negative =
+control set=20
+of users is connected to xboxes out of the title range. The initiator =
+control=20
+set are connected to a mix of in-title and out-of-title xboxes. </P>
+<P>The result set has a mix of in-session and out of session using the =
+set title=20
+data calls. </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>Results sorted by DateUpdated.
+  <LI>For each initiator validate the result set using their user =
+notation=20
+flags.
+  <UL>
+    <LI>Validate each affiliate result - AffiliateId
+    <LI>Validate each affiliate result - ListFlags
+    <LI>Validate each affiliate result - TitleId
+    <LI>Validate each affiliate result - SessionId
+    <LI>Validate each affiliate result - DateUpdated
+    <LI>Validate each affiliate result - GamerTag</LI></UL>
+  <LI>No puids returned in the negative control=20
+set.</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.14.3><SPAN=20
+class=3Dtest_case_heading_number>6.14.3</SPAN><SPAN =
+class=3Dtest_case_name>=20
+QueryAffiliates: No limit, no title, flags matrix </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P>This test specifies no limit for result count and no title =
+limitation. </P>
+<P>A set of xboxes is created in random title IDs and all of the result =
+control=20
+set users are connected to this set of xboxes. The negative control set =
+is=20
+ignored in this test. The initiator control set are connected to random =
+title=20
+xboxes. </P>
+<P>The result set has a mix of in-session and out of session using the =
+set title=20
+data calls. </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>For each initiator validate the result set using their user =
+notation=20
+flags.
+  <UL>
+    <LI>Validate each affiliate result - AffiliateId
+    <LI>Validate each affiliate result - ListFlags
+    <LI>Validate each affiliate result - TitleId
+    <LI>Validate each affiliate result - SessionId
+    <LI>Validate each affiliate result - DateUpdated
+    <LI>Validate each affiliate result -=20
+GamerTag</LI></UL></LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.14.4><SPAN=20
+class=3Dtest_case_heading_number>6.14.4</SPAN><SPAN =
+class=3Dtest_case_name>=20
+QueryAffiliates: Limt result count, no title, flags matrix </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P>This test specifies a limit of 20 for result count and no title =
+limitation.=20
+</P>
+<P>A set of xboxes is created in random title IDs and all of the result =
+control=20
+set users are connected to this set of xboxes. The negative control set =
+is=20
+ignored in this test. The initiator control set are connected to random =
+title=20
+xboxes. </P>
+<P>The result set has a mix of in-session and out of session using the =
+set title=20
+data calls. </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>For each initiator validate the result set using their user =
+notation=20
+flags.
+  <UL>
+    <LI>Validate each affiliate result - AffiliateId
+    <LI>Validate each affiliate result - ListFlags
+    <LI>Validate each affiliate result - TitleId
+    <LI>Validate each affiliate result - SessionId
+    <LI>Validate each affiliate result - DateUpdated
+    <LI>Validate each affiliate result -=20
+GamerTag</LI></UL></LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.14.5><SPAN=20
+class=3Dtest_case_heading_number>6.14.5</SPAN><SPAN =
+class=3Dtest_case_name> Emulate=20
+a social match QueryAffiliates call on the datacenter port </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P>This test case uses the parameters of social match to perform a =
+sanity check=20
+test query against presence. </P>
+<P>All of the users from the result control set will be placed into =
+sessions in=20
+a specific title ID. </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>All users returned in query are not in negative list or avoiding =
+me list=20
+  of initiator.
+  <LI>All users returned in query have valid session IDs.
+  <LI>All users returned in query have valid title=20
+IDs.</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.15>6.15 Negative Functional =
+Tests for=20
+QueryAffiliates (6 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.15.1><SPAN=20
+class=3Dtest_case_heading_number>6.15.1</SPAN><SPAN =
+class=3Dtest_case_name> Sender=20
+ID is not online </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send affiliates =
+query with=20
+user ID set to a user who is valid but is not alive. =
+</DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+E_NOSUCHUSER.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.15.2><SPAN=20
+class=3Dtest_case_heading_number>6.15.2</SPAN><SPAN =
+class=3Dtest_case_name> Sender=20
+ID zero </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Send affiliates =
+query with=20
+user ID set to zero. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to=20
+XONLINE_E_NOTIFICATION_INVALID_PUID </VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.15.3><SPAN=20
+class=3Dtest_case_heading_number>6.15.3</SPAN><SPAN =
+class=3Dtest_case_name> Query=20
+affiliates on the mute list </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>The mute list is =
+not=20
+accessable via query. Try to access it. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equals E_INVALIDARG.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.15.4><SPAN=20
+class=3Dtest_case_heading_number>6.15.4</SPAN><SPAN =
+class=3Dtest_case_name> Query=20
+affiliates on the block list </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>The block list is =
+not=20
+accessable via query. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equald E_INVALIDARG.=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.15.5><SPAN=20
+class=3Dtest_case_heading_number>6.15.5</SPAN><SPAN =
+class=3Dtest_case_name> Query=20
+for affiliates without specifying a valid SG address in ticket =
+</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Specify a zero SG =
+addr on the=20
+internet port of FD. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+XONLINE_E_SERVER_ERROR=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.15.6><SPAN=20
+class=3Dtest_case_heading_number>6.15.6</SPAN><SPAN =
+class=3Dtest_case_name> Query=20
+for affiliates with mismatched SG address in ticket </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Specify a =
+non-matched SG addr=20
+on the internet port of FD. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>HRESULT equal to =
+XONLINE_E_SERVER_ERROR=20
+</VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.16>6.16 Functional Tests for =
+Reject (16=20
+Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.1><SPAN=20
+class=3Dtest_case_heading_number>6.16.1</SPAN><SPAN =
+class=3Dtest_case_name> Reject a=20
+valid buddy request </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.2><SPAN=20
+class=3Dtest_case_heading_number>6.16.2</SPAN><SPAN =
+class=3Dtest_case_name> Reject a=20
+valid buddy request twice </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.3><SPAN=20
+class=3Dtest_case_heading_number>6.16.3</SPAN><SPAN =
+class=3Dtest_case_name> Reject=20
+when there was no request, requestee id is vaild </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.4><SPAN=20
+class=3Dtest_case_heading_number>6.16.4</SPAN><SPAN =
+class=3Dtest_case_name> Reject=20
+when there was no request, requestor id is requestee </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.5><SPAN=20
+class=3Dtest_case_heading_number>6.16.5</SPAN><SPAN =
+class=3Dtest_case_name> Reject=20
+when there was no request, requestor id deosn't exist </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.6><SPAN=20
+class=3Dtest_case_heading_number>6.16.6</SPAN><SPAN =
+class=3Dtest_case_name> Reject a=20
+valid buddy request that has already been accepted </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.7><SPAN=20
+class=3Dtest_case_heading_number>6.16.7</SPAN><SPAN =
+class=3Dtest_case_name> Reject=20
+when there was no request, requestee has been muted </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.8><SPAN=20
+class=3Dtest_case_heading_number>6.16.8</SPAN><SPAN =
+class=3Dtest_case_name> Reject a=20
+valid request, requestee has been muted </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.9><SPAN=20
+class=3Dtest_case_heading_number>6.16.9</SPAN><SPAN =
+class=3Dtest_case_name> Reject=20
+when there was no request, requestor has been muted </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.10><SPAN=20
+class=3Dtest_case_heading_number>6.16.10</SPAN><SPAN =
+class=3Dtest_case_name> Reject=20
+a valid request, requestor has been muted </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.11><SPAN=20
+class=3Dtest_case_heading_number>6.16.11</SPAN><SPAN =
+class=3Dtest_case_name> Reject=20
+a request that was valid but has been deleded by requestor </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.12><SPAN=20
+class=3Dtest_case_heading_number>6.16.12</SPAN><SPAN =
+class=3Dtest_case_name> Reject=20
+a request that was valid but has been already deleded by requestee =
+</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.13><SPAN=20
+class=3Dtest_case_heading_number>6.16.13</SPAN><SPAN =
+class=3Dtest_case_name> Reject=20
+when there was no request, requestee id is invalid </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.14><SPAN=20
+class=3Dtest_case_heading_number>6.16.14</SPAN><SPAN =
+class=3Dtest_case_name> Reject=20
+when there was no request, requestor id is invalid </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.15><SPAN=20
+class=3Dtest_case_heading_number>6.16.15</SPAN><SPAN =
+class=3Dtest_case_name> Add too=20
+many friends </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.16.16><SPAN=20
+class=3Dtest_case_heading_number>6.16.16</SPAN><SPAN =
+class=3Dtest_case_name> Do a=20
+ton of adds for a single user from multiple threads </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.17>6.17 Functional Tests for =
+Rich=20
+Presence/GI/String Formatting/config (5 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>Xenon introduces the concept of rich presence that provides more =
+information=20
+on what a user is doing and in a way that is easy for a game to provide =
+rich=20
+descriptions of the user state across titles. </P>
+<P>To populate this data a new type of schematized structure is =
+supported for=20
+games under the name Game Instrumetation (GI). The format of the data in =
+the=20
+client to SG pulse and SG to presence FD is represented internally in =
+these=20
+tests as a GI Blob that allows properties and contexts to be read, =
+written,=20
+serialized and deserialized. </P>
+<P>The format of the properties in the blob, the specs for these context =
+and=20
+property types are below. </P>
+<DIV class=3Dtest_data_label>GI_CONTEXT Format: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>DWORD id </TD>
+    <TD>Context name</TD></TR>
+  <TR>
+    <TD>DWORD value </TD>
+    <TD>Context value</TD></TR></TBODY></TABLE>
+<DIV class=3Dtest_data_label>GI_PROPERTY Format: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>DWORD id </TD>
+    <TD>Property name and type encoding</TD></TR>
+  <TR>
+    <TD>BYTE rgbValue[] </TD>
+    <TD>Property value, type specific</TD></TR></TBODY></TABLE>
+<DIV class=3Dtest_data_label>GI Property Type Formats (high byte): =
+</DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TH>Symbolic Name </TH>
+    <TH>Hex code </TH>
+    <TH>Encoding</TH></TR>
+  <TR>
+    <TD>XONLINE_STAT_NULL </TD>
+    <TD>0x00000000</TD>
+    <TD>no encoding, not a valid property</TD></TR>
+  <TR>
+    <TD>XONLINE_STAT_LONG </TD>
+    <TD>0x10000000</TD>
+    <TD>32 bit integral</TD></TR>
+  <TR>
+    <TD>XONLINE_STAT_LONGLONG </TD>
+    <TD>0x20000000</TD>
+    <TD>64 bit integral</TD></TR>
+  <TR>
+    <TD>XONLINE_STAT_DOUBLE </TD>
+    <TD>0x30000000</TD>
+    <TD>64 bit IEEE double</TD></TR>
+  <TR>
+    <TD>XONLINE_STAT_LPCWSTR </TD>
+    <TD>0x40000000</TD>
+    <TD>16 bit count followed by (count) UTF 8 encoded bytes</TD></TR>
+  <TR>
+    <TD>XONLINE_STAT_FLOAT </TD>
+    <TD>0x50000000</TD>
+    <TD>32 bit IEEE float</TD></TR>
+  <TR>
+    <TD>XONLINE_STAT_BINARY </TD>
+    <TD>0x60000000</TD>
+    <TD>16 bit count followed by (count) UTF 8 encoded bytes</TD></TR>
+  <TR>
+    <TD>XONLINE_STAT_DATETIME </TD>
+    <TD>0x70000000</TD>
+    <TD>32 bit float</TD></TR></TBODY></TABLE>
+<P>Rich presence when dequeued is sent through a string formatter on the =
+front=20
+door that is configured by a title specific formatting config. This =
+config can=20
+have a number of formatting strings that are selected with the title =
+presence=20
+DWORD. Each formatting string is configured to pick up on contexts and=20
+properties and insert language specific strings with the values =
+requested user's=20
+GI blob placed into the string in intelligent places. </P>
+<P>Some tests use the GetState internal XRL to query GI blobs directly =
+from the=20
+FD skipping the string transformation. Other tests use the dequeue =
+method to=20
+pull the formatted string from the FD. </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.17.1><SPAN=20
+class=3Dtest_case_heading_number>6.17.1</SPAN><SPAN =
+class=3Dtest_case_name> Rich=20
+Presence: Xbox 1 and Xenon interop </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P>Create two users: UserA on a Xbox 1 client and UserB on a Xenon =
+client. </P>
+<P>UserB queues a blob of GI data and UserA queus a blob of title data.=20
+</P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>UserA cannot dequeue Xenon data.
+  <LI>UserB cannot dequeue Xbox 1 =
+data.</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.17.2><SPAN=20
+class=3Dtest_case_heading_number>6.17.2</SPAN><SPAN =
+class=3Dtest_case_name> Exercise=20
+all GI property types </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P>Create a GI blob with every supported property type. Populate the =
+properties=20
+with various reasonable values. Dequeue that data on another client. =
+</P>
+<P>Create individual GI blob with each single property type. Populate =
+the=20
+properties with reasonable values. Set state and dequeue on the invidual =
+
+property types. </P></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>S_OK from GetState
+  <LI>GetState BLOB matches locally created GI=20
+BLOB</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.17.3><SPAN=20
+class=3Dtest_case_heading_number>6.17.3</SPAN><SPAN =
+class=3Dtest_case_name> Exercise=20
+the rich presence state size limit </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Overload the =
+ammount of the=20
+rich presence title data (256 byts). </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>GetState for rich presence data returns =
+XONLINE_E_NOTIFICATION_NO_DATA.
+  <LI>0 properties returned.
+  <LI>0 contexts returned.</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.17.4><SPAN=20
+class=3Dtest_case_heading_number>6.17.4</SPAN><SPAN =
+class=3Dtest_case_name> Basic=20
+rich presence request, read formatted string </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Populate some GI =
+data in a=20
+state update for the Pong title ID (0x123545abc). Request that data in a =
+
+dequeue. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>QFlag delivered from state update.
+  <LI>Notification delievered on PRESENCE_2 queue.
+  <LI>Presence contains rich-formatted=20
+string.</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.17.5><SPAN=20
+class=3Dtest_case_heading_number>6.17.5</SPAN><SPAN =
+class=3Dtest_case_name> Test=20
+default properties set by game config </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Populate the GI =
+blob with=20
+points and wins but not losses. This value should default to zero and be =
+
+delivered in the rich presence string. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>QFLAGS delivered for rich presence.
+  <LI>S_OK for presence item delievery.
+  <LI>Presence item non-zero length.
+  <LI>Rich presence string containing losses =3D=20
+0.</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.18>6.18 Positive Functional =
+Tests for=20
+the Rich Presence String Formatter (15 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>
+<P>These tests operate by shimming a test harness around the rich =
+presence=20
+formatter object and making it think that it is actually talking to a =
+database=20
+and npdb config. Once the formatter is sufficiently fooled we populate =
+internal=20
+mock tables, load it up good and bad data and abuse it. </P>
+<DIV class=3Dtest_data_label>Inputs to the formatter are of the =
+following: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TH>Contexts</TH>
+    <TD>Numeric values, a context has an ordinal ID and a value. This =
+value is=20
+      used for looking up strings in config data.</TD></TR>
+  <TR>
+    <TH>Properties</TH>
+    <TD>Variable format data. Properties can be of the type: Long, =
+LongLong,=20
+      Double, Prefix:LPCWSTR, Prefix:Binary, Float, DateTime</TD></TR>
+  <TR>
+    <TH>Format strings</TH>
+    <TD>A modification of String.Format() rules has the form of=20
+      "{(p|c)id[,alignment][:formatString]}"</TD></TR></TBODY></TABLE>
+<P>Property and context indexes in the format string can be of a decimal =
+of=20
+hexidecimal format. These index into the ordinal Ids of the GI property =
+blob=20
+that are part of the input of the formatter. If a game has not yet set a =
+
+property in the GI blob it must be handled by a default value of the =
+GIProperty=20
+object. There is a special case for this in the formatter. </P>
+<DIV class=3Dtest_data_label>Default values for properties during string =
+
+formatting: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TD>XONLINE_STAT_FLOAT</TD>
+    <TD>0.0</TD></TR>
+  <TR>
+    <TD>XONLINE_STAT_DATETIME</TD>
+    <TD>0.0</TD></TR>
+  <TR>
+    <TD>XONLINE_STAT_DOUBLE</TD>
+    <TD>0.0</TD></TR>
+  <TR>
+    <TD>XONLINE_STAT_LONG</TD>
+    <TD>0.0</TD></TR>
+  <TR>
+    <TD>XONLINE_STAT_LONGLONG</TD>
+    <TD>0.0</TD></TR>
+  <TR>
+    <TD>XONLINE_STAT_LPCWSTR</TD>
+    <TD>0.0</TD></TR>
+  <TR>
+    <TD>XONLINE_STAT_FLOAT</TD>
+    <TD>0.0</TD></TR></TBODY></TABLE>
+<P>When new title config data is propped to NPDB config will notify a =
+delegate=20
+on the presence FD which is responsible for loading all title =
+configuration data=20
+directly from the database. These rows in the database contain the title =
+ID,=20
+last changed date and a text blob of XML. This XML data is loaded and =
+parsed by=20
+the string formatter class. </P>
+<DIV class=3Dtest_data_label>The portions of the document that are =
+meaningful to=20
+rich presence are: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TH>Element </TH>
+    <TH>Attributes </TH>
+    <TH>Description</TH></TR>
+  <TR>
+    <TD>GameConfigProject </TD>
+    <TD>@titleId </TD>
+    <TD>Game config project aggregate, there must be one or more per =
+xlast=20
+      submission, title ID is specified here.</TD></TR>
+  <TR>
+    <TD>GameConfigProject/LocalizedStrings </TD>
+    <TD>@defaultLocale </TD>
+    <TD>Localized string block, there must be one or more per=20
+      GameConfigProject, default locale is specified here.</TD></TR>
+  <TR>
+    <TD>GameConfigProject/LocalizedStrings/LocalizedString</TD>
+    <TD>@id (stringId), @locale </TD>
+    <TD>These strings are indexed by string id and reference by =
+PresenceModes,=20
+      ContextValues and Properties per locale</TD></TR>
+  <TR>
+    <TD>GameConfigProject/Presence/Presence </TD>
+    <TD>@defaultPresenceMode </TD>
+    <TD>Need definition</TD></TR>
+  <TR>
+    <TD>GameConfigProject/Presence/PresenceMode </TD>
+    <TD>@contextValue, @stringId </TD>
+    <TD>These modes index localed format strings and are indexed to =
+internal=20
+      cache entries with the key HEXTITLEID:Fmt:LOCALE</TD></TR>
+  <TR>
+    <TD>GameConfigProject/Contexts/Context </TD>
+    <TD>@id, @stringId </TD>
+    <TD>The name of the enumerator this is stored while the context =
+values are=20
+      indexed</TD></TR>
+  <TR>
+    <TD>GameConfigProject/Contexts/Context/ContextValue </TD>
+    <TD>@value, @stringId</TD>
+    <TD>Each context value is cached with the key built from the context =
+
+      enumeration id and locale for each localized context=20
+string</TD></TR></TBODY></TABLE>
+<DIV class=3Dtest_data_label>Supported locales: </DIV>
+<TABLE class=3Dtest_data>
+  <TBODY>
+  <TR>
+    <TH>Locale</TH></TR>
+  <TR>
+    <TD>de-DE</TD></TR>
+  <TR>
+    <TD>en-US</TD></TR>
+  <TR>
+    <TD>es-ES</TD></TR>
+  <TR>
+    <TD>fr-FR</TD></TR>
+  <TR>
+    <TD>it-IT</TD></TR>
+  <TR>
+    <TD>jp-JP</TD></TR>
+  <TR>
+    <TD>ko-KR</TD></TR>
+  <TR>
+    <TD>pt-PT</TD></TR>
+  <TR>
+    <TD>zh-CHT</TD></TR></TBODY></TABLE></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.1><SPAN=20
+class=3Dtest_case_heading_number>6.18.1</SPAN><SPAN =
+class=3Dtest_case_name> Rich=20
+presence formatting matrix with contexts from different locales =
+</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV=20
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV></DIV=
+></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.2><SPAN=20
+class=3Dtest_case_heading_number>6.18.2</SPAN><SPAN =
+class=3Dtest_case_name> Rich=20
+presence formatting matrix: LONG </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P>Each iteration will cover 1 available presence modes for each locale. =
+See=20
+postive description block for senumerated locales. </P>
+<DIV class=3Dtest_data_label>The following format strings will be tested =
+for the=20
+long type </DIV>
+<UL>
+  <LI>Currency: c
+  <LI>Decimal: d
+  <LI>General: g
+  <LI>Number: n
+  <LI>Percent: p
+  <LI>Hexidecimal: x</LI></UL></DESCRIPTION></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.3><SPAN=20
+class=3Dtest_case_heading_number>6.18.3</SPAN><SPAN =
+class=3Dtest_case_name> Rich=20
+presence formatting matrix: LONGLONG </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P>Each iteration will cover 1 available presence modes for each locale. =
+See=20
+postive description block for senumerated locales. </P>
+<P>LONGLONGs can be used in place of filetimes so we will also run date =
+times=20
+through the date tests. </P>
+<DIV class=3Dtest_data_label>The following format strings will be tested =
+for the=20
+float type </DIV>
+<UL>
+  <LI>Currency: c
+  <LI>Decimal: d
+  <LI>General: g
+  <LI>Number: n
+  <LI>Percent: p
+  <LI>Hexidecimal: x
+  <LI>Short date: d
+  <LI>Long date: D
+  <LI>Short time: t
+  <LI>Long time: T
+  <LI>Full date/time (short): f
+  <LI>Full date/time (long): F
+  <LI>General date/time: g
+  <LI>Month day: m
+  <LI>RFC1123: r
+  <LI>Sortable: s
+  <LI>Universal sortable: U
+  <LI>Year/month: Y</LI></UL></DESCRIPTION></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.4><SPAN=20
+class=3Dtest_case_heading_number>6.18.4</SPAN><SPAN =
+class=3Dtest_case_name> Rich=20
+presence formatting matrix: DOUBLE </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P>Each iteration will cover 1 available presence modes for each locale. =
+See=20
+postive description block for senumerated locales. </P>
+<DIV class=3Dtest_data_label>The following format strings will be tested =
+for the=20
+double type </DIV>
+<UL>
+  <LI>Currency: c
+  <LI>Float trunc: g
+  <LI>Float float: f
+  <LI>Float noprec: f
+  <LI>Float .4prec: f
+  <LI>Float .16prec: f
+  <LI>Float .16prec: f
+  <LI>Decimal: d
+  <LI>General: g
+  <LI>Number: n
+  <LI>Percent: p
+  <LI>Hexidecimal: x</LI></UL></DESCRIPTION></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.5><SPAN=20
+class=3Dtest_case_heading_number>6.18.5</SPAN><SPAN =
+class=3Dtest_case_name> Rich=20
+presence formatting matrix: LPCWSTR </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P>Each iteration will cover 1 available presence modes for each locale. =
+See=20
+postive description block for senumerated locales. </P>
+<DIV class=3Dtest_data_label>The following format strings will be tested =
+for the=20
+string type </DIV>
+<UL>
+  <LI>String: s</LI></UL></DESCRIPTION></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.6><SPAN=20
+class=3Dtest_case_heading_number>6.18.6</SPAN><SPAN =
+class=3Dtest_case_name> Rich=20
+presence formatting matrix: FLOAT </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P>Each iteration will cover 1 available presence modes for each locale. =
+See=20
+postive description block for senumerated locales. </P>
+<DIV class=3Dtest_data_label>The following format strings will be tested =
+for the=20
+float type </DIV>
+<UL>
+  <LI>Currency: c
+  <LI>Fixed: f
+  <LI>Fixed .4prec: f
+  <LI>Fixed .16prec: f
+  <LI>Fixed .16prec: f
+  <LI>Decimal: d
+  <LI>General: g
+  <LI>Number: n
+  <LI>Percent: p
+  <LI>Hexidecimal: x</LI></UL></DESCRIPTION></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.7><SPAN=20
+class=3Dtest_case_heading_number>6.18.7</SPAN><SPAN =
+class=3Dtest_case_name> Rich=20
+presence formatting matrix: DATETIME </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>
+<P>Each iteration will cover 1 available presence modes for each locale. =
+See=20
+postive description block for senumerated locales. </P>
+<DIV class=3Dtest_data_label>The following format strings will be tested =
+for the=20
+datetime type </DIV>
+<UL>
+  <LI>Short date: d
+  <LI>Long date: D
+  <LI>Short time: t
+  <LI>Long time: T
+  <LI>Full date/time (short): f
+  <LI>Full date/time (long): F
+  <LI>General date/time: g
+  <LI>Month day: m
+  <LI>RFC1123: r
+  <LI>Sortable: s
+  <LI>Universal sortable: U
+  <LI>Year/month: Y</LI></UL></DESCRIPTION></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.8><SPAN=20
+class=3Dtest_case_heading_number>6.18.8</SPAN><SPAN =
+class=3Dtest_case_name> Run a=20
+mix of format strings and GI blob configurations </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV=20
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV></DIV=
+></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.9><SPAN=20
+class=3Dtest_case_heading_number>6.18.9</SPAN><SPAN =
+class=3Dtest_case_name> Run the=20
+formatter on a GI blob with a context that has not been loaded =
+</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.10><SPAN=20
+class=3Dtest_case_heading_number>6.18.10</SPAN><SPAN =
+class=3Dtest_case_name> Run the=20
+formatter on GI blob with title mode of 1 without loading presence modes =
+for=20
+that title </SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.11><SPAN=20
+class=3Dtest_case_heading_number>6.18.11</SPAN><SPAN =
+class=3Dtest_case_name> Run the=20
+formatter on a GI blob with a fall through on the presence mode locale =
+to=20
+default </SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.12><SPAN=20
+class=3Dtest_case_heading_number>6.18.12</SPAN><SPAN =
+class=3Dtest_case_name> Run the=20
+formatter on a GI blob with a fall through on a context locale to =
+default=20
+</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.13><SPAN=20
+class=3Dtest_case_heading_number>6.18.13</SPAN><SPAN =
+class=3Dtest_case_name> Run the=20
+formatter with a presence mode that is outside the range of valid modes=20
+</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.14><SPAN=20
+class=3Dtest_case_heading_number>6.18.14</SPAN><SPAN =
+class=3Dtest_case_name> Run the=20
+formatter with a format context {c###} outside context range bounds =
+</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.18.15><SPAN=20
+class=3Dtest_case_heading_number>6.18.15</SPAN><SPAN =
+class=3Dtest_case_name> Run the=20
+formatter with a format property {p###} outside context range bounds =
+</SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.19>6.19 Negative Functional =
+Tests for=20
+the Rich Presence String Formatter (5 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.19.1><SPAN=20
+class=3Dtest_case_heading_number>6.19.1</SPAN><SPAN =
+class=3Dtest_case_name> Attempt=20
+to load an unsupported locale string </SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.19.2><SPAN=20
+class=3Dtest_case_heading_number>6.19.2</SPAN><SPAN =
+class=3Dtest_case_name> Overflow=20
+the format string with 9 contexts </SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.19.3><SPAN=20
+class=3Dtest_case_heading_number>6.19.3</SPAN><SPAN =
+class=3Dtest_case_name> Overflow=20
+the format string with 9 properties </SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.19.4><SPAN=20
+class=3Dtest_case_heading_number>6.19.4</SPAN><SPAN =
+class=3Dtest_case_name> Overflow=20
+the format string with 1 property </SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.19.5><SPAN=20
+class=3Dtest_case_heading_number>6.19.5</SPAN><SPAN =
+class=3Dtest_case_name> Overflow=20
+the format string with 1 context </SPAN></A>
+<DIV class=3Dtest_case_content_box></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.20>6.20 Functional Tests for =
+
+SgCliNotifyUpdate (1 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments><DESCRIPTION>This functional group =
+tests the=20
+specific code path for batch state updates in the presence FD =
+SgCliNotifyUpdate=20
+</DESCRIPTION></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.20.1><SPAN=20
+class=3Dtest_case_heading_number>6.20.1</SPAN><SPAN =
+class=3Dtest_case_name>=20
+SgCliNotifyUpdate handler sanity check on presence FD </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV class=3Dtest_case_description_body><DESCRIPTION>Invoke a state =
+update=20
+impersonating the SG on the SgCliNotifyUpdate XRL. </DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY>
+<UL>
+  <LI>User who sent state update delivered queue item to friend.
+  <LI>Raw item delivered matches item queried from GetState=20
+call.</LI></UL></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_group_heading><A name=3D6.21>6.21 Functional Tests for =
+WebFriends=20
+(4 Test Cases) </A></DIV>
+<DIV class=3Dtest_group_comments></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.21.1><SPAN=20
+class=3Dtest_case_heading_number>6.21.1</SPAN><SPAN =
+class=3Dtest_case_name> Request=20
+web friends data for a user who has been peer subscribed while offline=20
+</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.21.2><SPAN=20
+class=3Dtest_case_heading_number>6.21.2</SPAN><SPAN =
+class=3Dtest_case_name> Request=20
+web friends data for a friend who is online </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.21.3><SPAN=20
+class=3Dtest_case_heading_number>6.21.3</SPAN><SPAN =
+class=3Dtest_case_name> Request=20
+a large block of web friends </SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV>
+<DIV class=3Dtest_case_box><A name=3D6.21.4><SPAN=20
+class=3Dtest_case_heading_number>6.21.4</SPAN><SPAN =
+class=3Dtest_case_name> Spam the=20
+webfriends call to check for memory leaks. </SPAN><SPAN=20
+class=3Dtest_case_name_disabled>[Disabled]</SPAN></A>
+<DIV class=3Dtest_case_content_box>
+<DIV class=3Dtest_case_description_header>Description:</DIV>
+<DIV =
+class=3Dtest_case_description_body><DESCRIPTION></DESCRIPTION></DIV>
+<DIV class=3Dtest_case_verify_header>Verify:</DIV>
+<DIV=20
+class=3Dtest_case_verify_body><VERIFY></VERIFY></DIV></DIV></DIV></BODY><=
+/HTML>
+
+------=_NextPart_000_0005_01C52FD4.EB991EA0
+Content-Type: text/css;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+Content-Location: http://jacobr1/docgen/default.css
+
+DIV {
+	FONT-SIZE: 10pt; FONT-FAMILY: Trebuchet MS
+}
+TR {
+	FONT-SIZE: 10pt; FONT-FAMILY: Trebuchet MS
+}
+A {
+	COLOR: darkblue
+}
+A:visited {
+	COLOR: darkblue
+}
+DIV.verify_rule_failure {
+=09
+}
+DIV.debug_info {
+=09
+}
+DIV.doc_parse_failure {
+=09
+}
+BODY.test_plan {
+	FONT-SIZE: 10pt; FONT-FAMILY: Trebuchet MS
+}
+DIV.test_plan_title {
+	FONT-SIZE: 14pt; TEXT-ALIGN: center
+}
+DIV.test_plan_owner {
+	PADDING-LEFT: 20px
+}
+TABLE.test_plan_toc {
+=09
+}
+TR.test_plan_toc_heading {
+=09
+}
+TD.test_plan_toc_heading_index {
+	TEXT-ALIGN: right
+}
+TD.test_plan_toc_heading_name {
+	FONT-WEIGHT: bold; FONT-SIZE: 14pt
+}
+DIV.test_plan_heading {
+	FONT-WEIGHT: bold; FONT-SIZE: 18pt; PADDING-TOP: 10px
+}
+DIV.test_plan_sub_heading {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt; PADDING-TOP: 5px
+}
+DIV.test_plan_description {
+	PADDING-LEFT: 20px
+}
+DIV.test_plan_goal {
+	PADDING-LEFT: 20px
+}
+DIV.test_plan_non_goal {
+	PADDING-LEFT: 20px
+}
+TR.test_group_toc {
+=09
+}
+TD.test_group_toc_index {
+	TEXT-ALIGN: right
+}
+TD.test_group_toc_name {
+	FONT-WEIGHT: bold; FONT-SIZE: 12pt
+}
+A.test_group_toc_link:link A.test_group_toc_link:visited =
+A.test_group_toc_link:active {
+	WHITE-SPACE: pre; TEXT-DECORATION: none
+}
+DIV.test_group_api_box {
+=09
+}
+DIV.test_group_api {
+=09
+}
+DIV.test_group_heading {
+	FONT-WEIGHT: bold; FONT-SIZE: 16pt; TEXT-DECORATION: underline
+}
+DIV.test_group_comments {
+	PADDING-LEFT: 10px
+}
+TR.test_case_toc {
+=09
+}
+TD.test_case_toc_index {
+	TEXT-ALIGN: right
+}
+TD.test_case_toc_description {
+=09
+}
+A.test_case_toc_link:link A.test_case_toc_link:visited =
+A.test_case_toc_link:active {
+	TEXT-DECORATION: none
+}
+SPAN.test_case_heading_number {
+	FONT-WEIGHT: bold; FONT-SIZE: 14pt
+}
+SPAN.test_case_name {
+	PADDING-LEFT: 10px; FONT-WEIGHT: bold; FONT-SIZE: 14pt
+}
+SPAN.test_case_name_disabled {
+=09
+}
+DIV.test_case_box {
+	PADDING-RIGHT: 10px; PADDING-LEFT: 10px; PADDING-BOTTOM: 10px; =
+PADDING-TOP: 10px
+}
+DIV.test_case_content_box {
+	PADDING-RIGHT: 5px; PADDING-LEFT: 5px; PADDING-BOTTOM: 5px; =
+PADDING-TOP: 5px
+}
+DIV.test_case_description_header {
+	PADDING-LEFT: 10px; FONT-WEIGHT: bold; FONT-SIZE: 12pt; FONT-FAMILY: =
+Courier New
+}
+DIV.test_case_description_body {
+	PADDING-LEFT: 20px; FONT-SIZE: 10pt; FONT-FAMILY: Courier New; =
+WHITE-SPACE: pre
+}
+DIV.test_case_verify_header {
+	PADDING-LEFT: 10px; FONT-WEIGHT: bold; FONT-SIZE: 12pt; FONT-FAMILY: =
+Courier New
+}
+DIV.test_case_verify_body {
+	PADDING-LEFT: 20px; FONT-SIZE: 10pt; FONT-FAMILY: Courier New; =
+WHITE-SPACE: pre
+}
+.test_data_label {
+	FONT-WEIGHT: bold; FONT-SIZE: 10pt; TEXT-DECORATION: underline
+}
+TABLE {
+	BORDER-RIGHT: #eeeeee 1px solid; PADDING-RIGHT: 8px; BORDER-TOP: =
+#eeeeee 1px solid; PADDING-LEFT: 8px; MARGIN-BOTTOM: 6px; =
+PADDING-BOTTOM: 2px; BORDER-LEFT: #eeeeee 1px solid; PADDING-TOP: 2px; =
+BORDER-BOTTOM: #eeeeee 1px solid; BORDER-COLLAPSE: collapse; =
+empty-cells: hide
+}
+TH {
+	BORDER-RIGHT: #eeeeee 1px solid; PADDING-RIGHT: 8px; BORDER-TOP: =
+#eeeeee 1px solid; PADDING-LEFT: 8px; MARGIN-BOTTOM: 6px; =
+PADDING-BOTTOM: 2px; BORDER-LEFT: #eeeeee 1px solid; PADDING-TOP: 2px; =
+BORDER-BOTTOM: #eeeeee 1px solid; BORDER-COLLAPSE: collapse; =
+empty-cells: hide
+}
+TD {
+	BORDER-RIGHT: #eeeeee 1px solid; PADDING-RIGHT: 8px; BORDER-TOP: =
+#eeeeee 1px solid; PADDING-LEFT: 8px; MARGIN-BOTTOM: 6px; =
+PADDING-BOTTOM: 2px; BORDER-LEFT: #eeeeee 1px solid; PADDING-TOP: 2px; =
+BORDER-BOTTOM: #eeeeee 1px solid; BORDER-COLLAPSE: collapse; =
+empty-cells: hide
+}
+P {
+	TEXT-INDENT: 20px
+}
+
+------=_NextPart_000_0005_01C52FD4.EB991EA0--

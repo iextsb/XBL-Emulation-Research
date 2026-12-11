@@ -1,0 +1,67 @@
+<configuration>
+  <!-- 
+  
+        READ THIS: Run GenerateRoleConfigs.cmd whenever this template web.config is updated to ensure that the generated role specific configuration files packaged
+                  in the MSI are upto date. If a new role is added / role specific app settings, config sections or HTTP modules need to be changed,
+                  update RoleConfigurationManifest.xml accordingly
+                  
+  -->
+  <configSections>
+    <!-- 
+        Add any configSection entries that are common to all roles here. If unsure, add the definition to each current role in RoleConfigurationManifest.xml.
+        configSection entries in RoleConfigurationManifest.xml are appended to entries set here.
+    -->
+  </configSections>
+  <appSettings file="authsgsettings.xml">
+    <!-- Add any LOCAL appsettings to the settings file (see file attribute). This will allow the settings to be read during installation
+         when installutil loads authsg.dll. -->
+    <clear />
+  </appSettings>
+  <!-- 
+    Without aspNetCompatibilityEnabled=true, any WCF services behind the AuthSG
+    will break here. The ASP.NET pipeline in the AuthSG sees the .svc extension and 
+    forks the pipeline, trying to create a WCF service in-process. When this happens,
+    it still calls AuthenticateRequest, but seems to not call PostAuthenticateRequest,
+    instead returning a bland 404 Not Found. With aspNetCompatibilityEnabled=true,
+    the request does not get processed by the SVC handler and the aamodule and authsg
+    work as designed.
+    -->
+  <system.serviceModel>
+    <serviceHostingEnvironment aspNetCompatibilityEnabled="true" />
+  </system.serviceModel>
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <probing privatePath="bin;throttleBin;" />
+    </assemblyBinding>
+  </runtime>
+  <system.web>
+    <customErrors mode="Off" />
+    <sessionState mode="Off" />
+    <!-- We do our own eventing, remove default rules added in global web.config
+             see http://msdn2.microsoft.com/en-us/library/fe5wyxa0.aspx -->
+    <healthMonitoring>
+      <rules>
+        <remove name="All Errors Default" />
+        <remove name="Failure Audits Default" />
+      </rules>
+    </healthMonitoring>
+  </system.web>
+  <system.webServer>
+    <modules>
+      <!-- 
+            Add any modules that are common to all roles here. If unsure, add the module to each current role in RoleConfigurationManifest.xml.
+            Modules in RoleConfigurationManifest.xml are appended to modules set here.
+        -->
+      <add name="XblAuthProtocolModule" type="Microsoft.XboxLive.Auth.Protocol.XblAuthProtocolModule, Microsoft.XboxLive.Auth " />
+      <add name="ActiveAuthModule" type="xonline.server.activeauth.module.ActiveAuthModule, aamodule, Version=%ProductMajorNumber%.%ProductMinorNumber%.%BuildMajorNumber%.%BuildMinorNumber%, Culture=neutral, PublicKeyToken=1c793896f4718871" />
+      <add name="ThrottleModule" type="Microsoft.Xbox.Throttling.HttpModule.ThrottleModule, Microsoft.Xbox.Throttling.HttpModule.ThrottleModule" />
+    </modules>
+    <handlers>
+      <add name="health.ashx_*" path="health.ashx" verb="*" type="xonline.server.activeauth.gateway.AuthsgHealthcheck,authsg" preCondition="integratedMode,runtimeVersionv2.0" />
+      <add name="*_*" path="*" verb="*" type="xonline.server.activeauth.gateway.GatewayRequest,authsg" preCondition="integratedMode,runtimeVersionv2.0" />
+    </handlers>
+  </system.webServer>
+  <!-- 
+        Config section definitions will be added here after processing the role in RoleConfigurationManifest.xml
+    -->
+</configuration>

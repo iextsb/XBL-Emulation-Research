@@ -1,0 +1,6 @@
+; NCipherWrap.def : Declares the module parameters.
+
+LIBRARY      "NCipherWrap.dll"
+
+EXPORTS
+    NCW_EncryptBlobWithKey

@@ -1,0 +1,1 @@
+powershell.exe .\GenerateRoleConfigs.ps1 .\web.config.hf .\RoleConfigurationManifest.xml .\Generated

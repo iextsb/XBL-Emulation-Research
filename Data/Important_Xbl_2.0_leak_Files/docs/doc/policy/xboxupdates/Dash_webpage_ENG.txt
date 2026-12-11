@@ -1,0 +1,14 @@
+Xbox Live Communication
+ 
+If you connect your Xbox to the Internet, it may communicate occasionally with the Xbox Live service for a number of reasons:
+ 
+•         To see if updates are available for your Xbox Live Dashboard.
+•         To see if updates or new content (for example, levels or characters) are available for your games.
+•         To help configure your network settings if you are modifying them
+•         When you attempt to set up a new Xbox Live account or manage/recover an existing account.
+ 
+Dashboard updates are intended to enhance security, provide additional Dashboard functionality, and/or provide sign-up support as Xbox Live is launched in new markets. As part of the Xbox Live Dashboard update process, certain files and directories in the Dashboard system area will be deleted and new files created. This will not affect saved games, accounts, downloaded content, or soundtracks currently accessible from a game or the Xbox Dashboard.  
+ 
+Whenever the Xbox needs to communicate with the Xbox Live service, it will need to send the service your unique Xbox serial number. To preserve the integrity and security of the Xbox Live service, this serial number is sent to the service with every communication. This number is used to create a unique machine account for your Xbox, enabling the Xbox Live service to confirm that a valid Xbox is attempting to communicate. This serial number information is not used for any other purpose. 
+ 
+Note: These communications occur only if your Xbox is connected to the Internet. To prevent communication with the Xbox Live service from happening, you will need to disconnect your Xbox from the Internet. 

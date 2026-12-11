@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<stf>
+    <interfaces>
+    <!--
+    Interfaces
+    You can override NPDB interfaces in this section. This applies for IP and VIP entries.
+    Please refer to the following files for lists of possible interfaces:
+
+        VirtualInterface.cs - for VIP overrides
+        Interface.cs        - for IP overrides
+        Component.cs        - for components (no overrides but used in some XConfig calls)
+        
+        t_server_nics                   - for real machine IP addresses
+        t_site_virtual_interface_ips    - for VIP addresses
+        
+    Sample override for both VIP (all machines) and IP (direct machine)
+        
+        <interface name='xmatchfd' port='10060'>
+            <vip>10.198.102.82</vip>
+            <ip>10.20.1.9</ip>
+        </interface>
+    -->
+
+
+    </interfaces>
+    <config>
+        <stress>
+            <option name='resultshtml' value='false' />
+            <option name='filereport' value='false' />
+        </stress>
+        <integration>
+            <environments>
+                <environment url="http://bscriver-pc03/stfhost/stfhost.asmx" timeout="45" />
+            </environments>
+        </integration>
+        <regressiondb>
+            <ip>10.198.102.240,3074</ip>
+            <ip>10.20.2.62</ip>
+        </regressiondb>
+        <stfcontroller ip="10.198.102.240" port="65450" />
+        
+        <!--    
+        List all possible NPDB ip addresses for all environments. The user will be given a chance to 
+        select one of these in the GUI, so provide a useful "environment" attribute to help her out.
+        -->
+        <configdb ip="10.20.206.204" environment="TestNet" name="npdb" />
+        <configdb ip="10.20.3.201" environment="BvtNet" name="npdb" />
+        <configdb ip="10.20.5.201" environment="QfeNet" name="npdb" />
+        <configdb ip="#XBLOB_IP#" environment="Xblob" name="npdb" />
+
+        <!-- 
+        The <editor> tag allows you to double-click on an exception and have that source file opened 
+        in your favorite editor. The "args" attribute must contain {0} and {1}, representing the 
+        filename and line number, respectively. The first valid editor that exists on your hard drive 
+        will be used. Feel free to specify additional fallback ones in order of preference.
+        
+        <sourcemapping> will let you map the filenames to new locations, since the full source
+        filename is dependent on the build machine, not necessarily the machine running the test.
+        A common scenario would be to map from a filename to a network share with the original files:
+            <sourcemapping pathfrom='c:\sd\main' pathto='\\kgoodier\c$\sd\main' />
+        Leave blank if you build and run from the same computer.
+        -->
+        <editor path='C:\vim\vim64\gvim.exe' args='{0} +{1}' />
+        <editor path='C:\Program Files\Source Insight 3\insight3.exe' args='+{1} {0}' />
+        <editor path='C:\Program Files\Microsoft Visual Studio .NET 2003\Common7\IDE\devenv.exe' args='{0} /Command "Edit.GoTo {1}"' />
+        <sourcemapping pathfrom='' pathto='' />
+
+        <!--
+        The "bulkusers" tag lets you specify a set of users, created with the CreateBulkUsers tool,
+        to be used in your tests.  The "tag" attribute is optional and only assists you in differentiating
+        sets of users.  Samples:
+        
+        <bulkusers basepuid="0x9000000019daa" count="200000" prefix="bu" tag="xenon" />
+        <bulkusers basepuid="0x90000001ecd58" count="200000" prefix="bu" tag="xbox1" />
+        -->
+
+        
+    </config>
+</stf>

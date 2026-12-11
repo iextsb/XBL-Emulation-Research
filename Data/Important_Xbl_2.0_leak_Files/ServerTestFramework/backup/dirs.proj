@@ -1,0 +1,13 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <Import Project="$(NTMAKEENV)\Microsoft.Build.settings" />
+    
+    <ItemGroup Condition="'$(SkipTestCode)' != '1'">
+        <ProjectFile Include="STFCore\STFCore.csproj"/>
+        <ProjectFile Include="STFLiveConfig\STFLiveConfig.csproj"/>
+        <ProjectFile Include="STFLive\STFLive.csproj"/>
+        <ProjectFile Include="STFLiveTools\STFLiveTools.csproj"/>
+    </ItemGroup>
+   
+   <Import Project="$(NTMAKEENV)\Microsoft.Build.Traversal.targets" />
+</Project>
+

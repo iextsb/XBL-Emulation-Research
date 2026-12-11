@@ -1,0 +1,159 @@
+BUILD: Examining j:\xonline_main\private\server\xds\server directory for files to compile.
+Executing prebuild scripts  *************
+1>Performing prebuild steps..  *************
+1>'J:\XONLINE_MAIN\public\ext\tools\build_pre_process.cmd '
+1>build_pre_process.cmd: nmake /nologo /f j:\xonline_main\makefil0 versions
+1>Compiling j:\xonline_main\private\server\xds\server *************
+1>'nmake /nologo BUILDMSG=Stop. /nologo /f j:\xonline_main\public\ext\tools\makefile.def BUILD_PASS=PASS1 NOLINK=1 MAKEDIR_RELATIVE_TO_BASEDIR=private\server\xds\server'
+1>j:\xonline_main\private\server\xds\server: TARGETPATH is obj
+1>j:\xonline_main\private\server\xds\server: TARGETPATH is obj
+1>LCG: BUILD_LCE_FILE: 0
+1>SOURCE_ASMMETA (xds.asmmeta) 
+1>_O_ASMMETA (j:\xonline_main\private\server\xds\server\objd\i386\xds.asmmeta) 
+1>_O_ASMMETA_OUTPUT (j:\xonline_main\private\server\xds\server\objd\i386\xds.asmmeta_ver_pass2) 
+1>ASMMETA_INPUT (objd\i386\xds.exe) 
+1>'j:\xonline_main\private\server\xds\server\objd\i386\_asmid.inc' is up-to-date
+1>LCG: BUILD_LCE_FILE: 0
+1>SOURCE_ASMMETA (xds.asmmeta) 
+1>_O_ASMMETA (j:\xonline_main\private\server\xds\server\objd\i386\xds.asmmeta) 
+1>_O_ASMMETA_OUTPUT (j:\xonline_main\private\server\xds\server\objd\i386\xds.asmmeta_ver_pass2) 
+1>ASMMETA_INPUT (objd\i386\xds.exe) 
+1> cl.exe /nologo @j:\xonline_main\private\server\xds\server\objd\i386\cl.rsp
+1>xdsmain.cpp
+1>j:\xonline_main\private\server\xds\server PASS1_BINPLACE= xds.exe.manifest  xds.exe.config
+1>j:\xonline_main\private\server\xds\server MUI= 0
+1>j:\xonline_main\private\server\xds\server MUI_COMMENT= MUI unused by default for Xbox Live
+1>j:\xonline_main\private\server\xds\server MISC_MUI_OFF= 
+1> perl -e "my $muioff;open MISCMUIOFF,'j:\xonline_main\private\server\xds\server\objd\i386\misc_mui_off';while (<MISCMUIOFF>){$muioff .= $_;}close MISCMUIOFF;open EXCLUDE, '>>j:\xonline_main\private\server\xds\server\objd\i386\pass1_binp_mui_exclude';foreach $i (split(';',$muioff)){$i=~ s/,.+$//;$i=~ s/^\s*//;$i=~ s/\s*$//;print EXCLUDE qq($i\n);}close EXCLUDE;"
+1> set LANGUAGE_NEUTRAL_EXCLUDE_FILE=j:\xonline_main\private\server\xds\server\objd\i386\pass1_binp_mui_exclude
+1>Build_Status Postbuild Preplace - xds.exe.manifest.
+1> "J:\XONLINE_MAIN\tools\build\buildtypes\preplace.cmd" xds.exe.manifest --no-postbuild-cover-targets=,J:\XONLINE_MAIN\public\ext\xonline-ext\webstore\6.0.1217.0001\SDK64\release\dll\wstclient.dll, /R J:\XONLINE_MAIN\drop\debug\. /:DBG /j /:NOCV /P placefile -R J:\XONLINE_MAIN\drop\debug /:CVTCIL xds.exe.manifest xds.exe.config
+1>Build_Status Postbuild Preplace - xds.exe.config.
+1> "J:\XONLINE_MAIN\tools\build\buildtypes\preplace.cmd" xds.exe.config --no-postbuild-cover-targets=,J:\XONLINE_MAIN\public\ext\xonline-ext\webstore\6.0.1217.0001\SDK64\release\dll\wstclient.dll, /R J:\XONLINE_MAIN\drop\debug\. /:DBG /j /:NOCV /P placefile -R J:\XONLINE_MAIN\drop\debug /:CVTCIL xds.exe.manifest xds.exe.config
+1>Build_Status Binplace - 2 file(s).
+1> binplace.exe /R J:\XONLINE_MAIN\drop\debug\. /:DBG /j /:NOCV /P placefile -R J:\XONLINE_MAIN\drop\debug /:CVTCIL xds.exe.manifest xds.exe.config
+1>Build_Status Postbuild Postplace - xds.exe.manifest.
+1> "J:\XONLINE_MAIN\tools\build\buildtypes\binplace.cmd" xds.exe.manifest --no-postbuild-cover-targets=,J:\XONLINE_MAIN\public\ext\xonline-ext\webstore\6.0.1217.0001\SDK64\release\dll\wstclient.dll, /R J:\XONLINE_MAIN\drop\debug\. /:DBG /j /:NOCV /P placefile -R J:\XONLINE_MAIN\drop\debug /:CVTCIL xds.exe.manifest xds.exe.config
+1>Build_Status Postbuild Postplace - xds.exe.config.
+1> "J:\XONLINE_MAIN\tools\build\buildtypes\binplace.cmd" xds.exe.config --no-postbuild-cover-targets=,J:\XONLINE_MAIN\public\ext\xonline-ext\webstore\6.0.1217.0001\SDK64\release\dll\wstclient.dll, /R J:\XONLINE_MAIN\drop\debug\. /:DBG /j /:NOCV /P placefile -R J:\XONLINE_MAIN\drop\debug /:CVTCIL xds.exe.manifest xds.exe.config
+1> set LANGUAGE_NEUTRAL_EXCLUDE_FILE=
+1>j:\xonline_main\private\server\xds\server BINPLACE_MISCFILES=J:\XONLINE_MAIN\public\ext\xonline-ext\webstore\6.0.1217.0001\SDK64\release\dll\wstclient.dll
+1>Build_Status Postbuild Preplace - J:\XONLINE_MAIN\public\ext\xonline-ext\webstore\6.0.1217.0001\SDK64\release\dll\wstclient.dll.
+1> "J:\XONLINE_MAIN\tools\build\buildtypes\preplace.cmd" J:\XONLINE_MAIN\public\ext\xonline-ext\webstore\6.0.1217.0001\SDK64\release\dll\wstclient.dll --no-postbuild-cover-targets=,J:\XONLINE_MAIN\public\ext\xonline-ext\webstore\6.0.1217.0001\SDK64\release\dll\wstclient.dll, /R J:\XONLINE_MAIN\drop\debug\. /:DBG /j /:NOCV /P placefile -R J:\XONLINE_MAIN\drop\debug /:CVTCIL J:\XONLINE_MAIN\public\ext\xonline-ext\webstore\6.0.1217.0001\SDK64\release\dll\wstclient.dll
+1>Build_Status Binplace - 1 file(s).
+1> binplace.exe /R J:\XONLINE_MAIN\drop\debug\. /:DBG /j /:NOCV /P placefile -R J:\XONLINE_MAIN\drop\debug /:CVTCIL J:\XONLINE_MAIN\public\ext\xonline-ext\webstore\6.0.1217.0001\SDK64\release\dll\wstclient.dll
+1>Build_Status Postbuild Postplace - J:\XONLINE_MAIN\public\ext\xonline-ext\webstore\6.0.1217.0001\SDK64\release\dll\wstclient.dll.
+1> "J:\XONLINE_MAIN\tools\build\buildtypes\binplace.cmd" J:\XONLINE_MAIN\public\ext\xonline-ext\webstore\6.0.1217.0001\SDK64\release\dll\wstclient.dll --no-postbuild-cover-targets=,J:\XONLINE_MAIN\public\ext\xonline-ext\webstore\6.0.1217.0001\SDK64\release\dll\wstclient.dll, /R J:\XONLINE_MAIN\drop\debug\. /:DBG /j /:NOCV /P placefile -R J:\XONLINE_MAIN\drop\debug /:CVTCIL J:\XONLINE_MAIN\public\ext\xonline-ext\webstore\6.0.1217.0001\SDK64\release\dll\wstclient.dll
+1>Linking for j:\xonline_main\private\server\xds\server *************
+1>'nmake /nologo BUILDMSG=Stop. /nologo /f j:\xonline_main\public\ext\tools\makefile.def BUILD_PASS=PASS2 LINKONLY=1 NOPASS0=1 MAKEDIR_RELATIVE_TO_BASEDIR=private\server\xds\server'
+1>j:\xonline_main\private\server\xds\server: TARGETPATH is obj
+1>j:\xonline_main\private\server\xds\server: TARGETPATH is obj
+1>LCG: BUILD_LCE_FILE: 0
+1>SOURCE_ASMMETA (xds.asmmeta) 
+1>_O_ASMMETA (j:\xonline_main\private\server\xds\server\objd\i386\xds.asmmeta) 
+1>_O_ASMMETA_OUTPUT (j:\xonline_main\private\server\xds\server\objd\i386\xds.asmmeta_ver_pass2) 
+1>ASMMETA_INPUT (objd\i386\xds.exe) 
+1>'j:\xonline_main\private\server\xds\server\objd\i386\_asmid.inc' is up-to-date
+1>LCG: BUILD_LCE_FILE: 0
+1>SOURCE_ASMMETA (xds.asmmeta) 
+1>_O_ASMMETA (j:\xonline_main\private\server\xds\server\objd\i386\xds.asmmeta) 
+1>_O_ASMMETA_OUTPUT (j:\xonline_main\private\server\xds\server\objd\i386\xds.asmmeta_ver_pass2) 
+1>ASMMETA_INPUT (objd\i386\xds.exe) 
+1> link.exe /out:objd\i386\xds.exe /machine:ix86 @j:\xonline_main\private\server\xds\server\objd\i386\nm306E.tmp
+1>Microsoft (R) Incremental Linker Version 9.00.30729.4984
+1>Copyright (C) Microsoft Corporation.  All rights reserved.
+1>/SAFESEH 
+1>/DYNAMICBASE 
+1>/MERGE:_PAGE=PAGE 
+1>/MERGE:_TEXT=.text 
+1>/SECTION:INIT,d 
+1>/OPT:REF 
+1>/OPT:ICF 
+1>/IGNORE:4010,4037,4039,4065,4070,4078,4087,4089,4221,4198 
+1>/INCREMENTAL:NO 
+1>/FULLBUILD 
+1>/release 
+1>/NODEFAULTLIB 
+1>/WX:NO 
+1>/debug 
+1>/debugtype:cv 
+1>/version:6.0 
+1>/osversion:6.0 
+1>/functionpadmin:5 
+1>/safeseh 
+1>/nxcompat 
+1>/merge:.rdata=.text 
+1>/pdbcompress 
+1>/STACK:0x40000,0x2000 
+1>/tsaware 
+1>/dynamicbase 
+1>/subsystem:console,6.00 
+1>/base:@J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\coffbase.txt,usermode 
+1>/entry:wmainCRTStartup 
+1>objd\i386\stdafx.obj 
+1>objd\i386\xds.res 
+1>objd\i386\tcpipxsum.obj 
+1>objd\i386\nicmgr.obj 
+1>objd\i386\mgmtinterface.obj 
+1>objd\i386\xdsperfctrs.obj 
+1>objd\i386\xdsaction.obj 
+1>objd\i386\xdscache.obj 
+1>objd\i386\xdsmain.obj 
+1>objd\i386\xds.obj 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\advapi32.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\kernel32.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\atlsd.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\crt\lib\libcpmtd.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\crt\lib\libcmtd.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\kernel32.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\user32.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\advapi32.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\shell32.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\gdi32.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\comdlg32.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\comctl32.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\ole32.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\oleacc.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\oleaut32.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\uuid.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\version.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\ws2_32.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\mswsock.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\iphlpapi.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\dbghelp.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\ShLwApi.Lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\loadperf.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\xolehlp.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\crypt32.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\winspool.lib 
+1>J:\XONLINE_MAIN\private\common\servhlp\xheap\xheap\objd\i386\xheap.lib 
+1>J:\XONLINE_MAIN\private\common\servhlp\xhash\objd\i386\xhash.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\win2k8\ddk\lib\i386\ntdll.lib 
+1>J:\XONLINE_MAIN\private\server\perfapp\xdsperf\objd\i386\xdsperf.lib 
+1>J:\XONLINE_MAIN\public\ext\xonline-ext\rsa\i386\rsa32.lib 
+1>J:\XONLINE_MAIN\public\ext\xonline-ext\rsa\i386\randlib.lib 
+1>J:\XONLINE_MAIN\private\common\servhlp\ntsvc\rockall\objd\i386\servhlp.lib 
+1>J:\XONLINE_MAIN\private\common\servhlp\dstruct\objd\i386\dstruct.lib 
+1>J:\XONLINE_MAIN\private\common\xmgmtlib\rockall\objd\i386\xmgmtlib.lib 
+1>J:\XONLINE_MAIN\private\common\security\crypto\helperlib\objd\i386\cryptohelper.lib 
+1>J:\XONLINE_MAIN\public\ext\nfast\lib\i386\libtnfkm.lib 
+1>J:\XONLINE_MAIN\private\common\security\crypto\XeCrypto\objd\i386\XeCrypto.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\crt\lib\oldnames.lib 
+1>J:\XONLINE_MAIN\private\server\sg\rawnic\lib\lib\objd\i386\rawnic.lib 
+1>J:\XONLINE_MAIN\public\ext\sdk\VS9SP1\sdk\lib\setupapi.lib 
+1>J:\XONLINE_MAIN\private\common\servhlp\cutil\lib\objd\i386\cutil.lib 
+1> if exist objd\i386\xds.exe.manifest ( echo Build_Status Embedding Manifest in objd\i386\xds.exe & mt.exe -manifest objd\i386\xds.exe.manifest -outputresource:objd\i386\xds.exe;#1 | perl -n -p -e "$_ =~ s/mt.exe : general warning 810100b3:.*/MT - Resign Required : $_/gi"  )
+1>Build_Status Postbuild Preplace - objd\i386\xds.exe.
+1> "J:\XONLINE_MAIN\tools\build\buildtypes\preplace.cmd" objd\i386\xds.exe --no-postbuild-cover-targets=, /R J:\XONLINE_MAIN\drop\debug\. /:DBG /j /:NOCV /P placefile -R J:\XONLINE_MAIN\drop\debug /:CVTCIL objd\i386\xds.exe
+1>Build_Status Binplace - 1 file(s).
+1> binplace.exe /R J:\XONLINE_MAIN\drop\debug\. /:DBG /j /:NOCV /P placefile -R J:\XONLINE_MAIN\drop\debug /:CVTCIL objd\i386\xds.exe
+1>binplace j:\xonline_main\private\server\xds\server\objd\i386\xds.exe
+1>Build_Status Postbuild Postplace - objd\i386\xds.exe.
+1> "J:\XONLINE_MAIN\tools\build\buildtypes\binplace.cmd" objd\i386\xds.exe --no-postbuild-cover-targets=, /R J:\XONLINE_MAIN\drop\debug\. /:DBG /j /:NOCV /P placefile -R J:\XONLINE_MAIN\drop\debug /:CVTCIL objd\i386\xds.exe
+1> if not exist objd\i386\xds.exe.mui (  if not exist objd\i386\xds.exe.mui.notloc (  echo Build_Status  LN_MUI_STS: LGNSTS_MUIOFF xds.exe &&  echo Build_Status  MUI_COMMENT: MUI unused by default for Xbox Live xds.exe  )  )
+1>Build_Status LN_MUI_STS: LGNSTS_MUIOFF xds.exe 
+1>Build_Status MUI_COMMENT: MUI unused by default for Xbox Live xds.exe 
+Executing post build scripts  *************
+Fix Public Change
+1>'J:\XONLINE_MAIN\public\ext\tools\buildpost.cmd '
+1>Running scripts in J:\XONLINE_MAIN\target\debug\i386\PostBuildScripts

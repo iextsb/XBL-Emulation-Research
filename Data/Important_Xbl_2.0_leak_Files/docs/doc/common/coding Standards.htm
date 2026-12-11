@@ -1,0 +1,3449 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 11">
+<meta name=Originator content="Microsoft Word 11">
+<link rel=File-List href="coding%20Standards_files/filelist.xml">
+<title>Xbox Live - Coding Stanards</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>slamb</o:Author>
+  <o:Template>DesignDocTemplate.dot</o:Template>
+  <o:LastAuthor>Peter Hansen</o:LastAuthor>
+  <o:Revision>25</o:Revision>
+  <o:TotalTime>1020</o:TotalTime>
+  <o:LastPrinted>2000-09-20T00:06:00Z</o:LastPrinted>
+  <o:Created>2000-09-20T00:07:00Z</o:Created>
+  <o:LastSaved>2004-06-04T19:59:00Z</o:LastSaved>
+  <o:Pages>1</o:Pages>
+  <o:Words>5993</o:Words>
+  <o:Characters>34165</o:Characters>
+  <o:Company>Microsoft Corporation</o:Company>
+  <o:Lines>284</o:Lines>
+  <o:Paragraphs>80</o:Paragraphs>
+  <o:CharactersWithSpaces>40078</o:CharactersWithSpaces>
+  <o:Version>11.5606</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:ValidateAgainstSchemas/>
+  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>
+  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>
+  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>
+  <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel>
+ </w:WordDocument>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:LatentStyles DefLockedState="false" LatentStyleCount="156">
+ </w:LatentStyles>
+</xml><![endif]-->
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Verdana;
+	panose-1:2 11 6 4 3 5 4 4 2 4;
+	mso-font-charset:0;
+	mso-generic-font-family:swiss;
+	mso-font-pitch:variable;
+	mso-font-signature:536871559 0 0 0 415 0;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin-top:10.0pt;
+	margin-right:.5in;
+	margin-bottom:10.0pt;
+	margin-left:.5in;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:Verdana;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+h1
+	{mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:.2in;
+	margin-bottom:0in;
+	margin-left:.2in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	mso-outline-level:1;
+	background:#3366FF;
+	border:none;
+	mso-border-alt:solid #3366FF .5pt;
+	padding:0in;
+	mso-padding-alt:3.0pt 5.0pt 3.0pt 5.0pt;
+	font-size:20.0pt;
+	mso-bidi-font-size:16.0pt;
+	font-family:Arial;
+	color:white;
+	mso-font-kerning:16.0pt;
+	font-weight:bold;}
+h2
+	{mso-style-parent:"Heading 1";
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:.2in;
+	margin-bottom:0in;
+	margin-left:.2in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	mso-outline-level:2;
+	background:#3366FF;
+	border:none;
+	mso-border-alt:solid #3366FF .5pt;
+	padding:0in;
+	mso-padding-alt:2.0pt 5.0pt 2.0pt 5.0pt;
+	font-size:16.0pt;
+	mso-bidi-font-size:14.0pt;
+	font-family:Arial;
+	color:white;
+	mso-font-kerning:16.0pt;
+	font-weight:bold;
+	mso-bidi-font-weight:normal;
+	mso-bidi-font-style:italic;}
+h3
+	{mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:.5in;
+	margin-bottom:3.0pt;
+	margin-left:.2in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:3;
+	font-size:8.0pt;
+	mso-bidi-font-size:13.0pt;
+	font-family:Arial;
+	font-weight:bold;}
+h4
+	{mso-style-next:Normal;
+	margin-top:10.0pt;
+	margin-right:.5in;
+	margin-bottom:10.0pt;
+	margin-left:.5in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:4;
+	font-size:8.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:Verdana;
+	font-weight:normal;
+	font-style:italic;}
+p.MsoToc1, li.MsoToc1, div.MsoToc1
+	{mso-style-update:auto;
+	mso-style-next:Normal;
+	margin-top:6.0pt;
+	margin-right:.5in;
+	margin-bottom:6.0pt;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:Verdana;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";
+	font-weight:bold;}
+p.MsoToc2, li.MsoToc2, div.MsoToc2
+	{mso-style-update:auto;
+	mso-style-next:Normal;
+	margin-top:5.0pt;
+	margin-right:.5in;
+	margin-bottom:0in;
+	margin-left:7.9pt;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:Verdana;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";
+	font-weight:bold;
+	mso-bidi-font-weight:normal;}
+p.MsoToc3, li.MsoToc3, div.MsoToc3
+	{mso-style-update:auto;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:.5in;
+	margin-bottom:0in;
+	margin-left:16.0pt;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:Verdana;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";
+	font-style:italic;}
+p.MsoToc4, li.MsoToc4, div.MsoToc4
+	{mso-style-update:auto;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:.5in;
+	margin-bottom:0in;
+	margin-left:24.0pt;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:10.5pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoToc5, li.MsoToc5, div.MsoToc5
+	{mso-style-update:auto;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:.5in;
+	margin-bottom:0in;
+	margin-left:32.0pt;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:10.5pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoToc6, li.MsoToc6, div.MsoToc6
+	{mso-style-update:auto;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:.5in;
+	margin-bottom:0in;
+	margin-left:40.0pt;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:10.5pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoToc7, li.MsoToc7, div.MsoToc7
+	{mso-style-update:auto;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:.5in;
+	margin-bottom:0in;
+	margin-left:48.0pt;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:10.5pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoToc8, li.MsoToc8, div.MsoToc8
+	{mso-style-update:auto;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:.5in;
+	margin-bottom:0in;
+	margin-left:56.0pt;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:10.5pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoToc9, li.MsoToc9, div.MsoToc9
+	{mso-style-update:auto;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:.5in;
+	margin-bottom:0in;
+	margin-left:64.0pt;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:10.5pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoList, li.MsoList, div.MsoList
+	{margin-top:0in;
+	margin-right:.5in;
+	margin-bottom:0in;
+	margin-left:.75in;
+	margin-bottom:.0001pt;
+	text-indent:-.25in;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:Verdana;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+p.MsoBlockText, li.MsoBlockText, div.MsoBlockText
+	{margin-top:10.0pt;
+	margin-right:.5in;
+	margin-bottom:10.0pt;
+	margin-left:.5in;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:Verdana;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;
+	text-underline:single;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;
+	text-underline:single;}
+p
+	{mso-margin-top-alt:auto;
+	margin-right:.5in;
+	mso-margin-bottom-alt:auto;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+code
+	{font-family:"Courier New";
+	mso-ascii-font-family:"Courier New";
+	mso-fareast-font-family:"Courier New";
+	mso-hansi-font-family:"Courier New";
+	mso-bidi-font-family:"Courier New";}
+pre
+	{margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	tab-stops:45.8pt 91.6pt 137.4pt 183.2pt 229.0pt 274.8pt 320.6pt 366.4pt 412.2pt 458.0pt 503.8pt 549.6pt 595.4pt 641.2pt 687.0pt 732.8pt;
+	font-size:10.0pt;
+	font-family:"Courier New";
+	mso-fareast-font-family:"Courier New";}
+p.TableHeader, li.TableHeader, div.TableHeader
+	{mso-style-name:"Table Header";
+	margin-top:3.0pt;
+	margin-right:.5in;
+	margin-bottom:3.0pt;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:Verdana;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";
+	font-weight:bold;
+	mso-bidi-font-weight:normal;}
+p.TableCell, li.TableCell, div.TableCell
+	{mso-style-name:"Table Cell";
+	margin-top:3.0pt;
+	margin-right:.5in;
+	margin-bottom:3.0pt;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:Verdana;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+p.Code, li.Code, div.Code
+	{mso-style-name:Code;
+	mso-style-parent:List;
+	margin-top:0in;
+	margin-right:.5in;
+	margin-bottom:0in;
+	margin-left:.75in;
+	margin-bottom:.0001pt;
+	text-indent:-.25in;
+	mso-pagination:widow-orphan;
+	font-size:8.0pt;
+	mso-bidi-font-size:12.0pt;
+	font-family:"Courier New";
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;
+	mso-header-margin:.5in;
+	mso-footer-margin:.5in;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+-->
+</style>
+<!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Table Normal";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0in 5.4pt 0in 5.4pt;
+	mso-para-margin:0in;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+</style>
+<![endif]--><!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="2050"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body lang=EN-US link=blue vlink=purple style='tab-interval:.5in'>
+
+<div class=Section1>
+
+<div style='border:solid #3366FF 1.0pt;mso-border-alt:solid #3366FF .5pt;
+padding:3.0pt 5.0pt 3.0pt 5.0pt'>
+
+<div style='mso-element:para-border-div;border:solid #3366FF 1.0pt;mso-border-alt:
+solid #3366FF .5pt;padding:3.0pt 5.0pt 3.0pt 5.0pt;background:#3366FF;
+margin-left:.2in;margin-right:.2in'>
+
+<h1 style='margin:0in;margin-bottom:.0001pt;background:#3366FF'>Xbox Live –
+Coding Style Guide</h1>
+
+</div>
+
+</div>
+
+<p class=MsoList>&nbsp;</p>
+
+<p class=MsoList>9/19/2000</p>
+
+<p class=MsoList>Specification 1.0</p>
+
+<p class=MsoList>slamb</p>
+
+<h3><a name="_Toc494273053">Revision History</a></h3>
+
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0
+ style='margin-left:.5in;border-collapse:collapse;border:none;mso-border-top-alt:
+ double #3366FF 1.5pt;mso-border-left-alt:solid white .5pt;mso-border-bottom-alt:
+ double #3366FF 1.5pt;mso-border-right-alt:solid white .5pt;mso-padding-alt:
+ 0in 5.4pt 0in 5.4pt'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;height:17.4pt'>
+  <td width=197 valign=top style='width:2.05in;border-top:double #3366FF 1.5pt;
+  border-left:solid white 1.0pt;border-bottom:double #3366FF 1.5pt;border-right:
+  solid white 1.0pt;mso-border-top-alt:double #3366FF 1.5pt;mso-border-left-alt:
+  solid white .5pt;mso-border-bottom-alt:double #3366FF 1.5pt;mso-border-right-alt:
+  solid white .5pt;padding:0in 5.4pt 0in 5.4pt;height:17.4pt'>
+  <p class=TableHeader>Date</p>
+  </td>
+  <td width=197 valign=top style='width:2.05in;border-top:double #3366FF 1.5pt;
+  border-left:none;border-bottom:double #3366FF 1.5pt;border-right:solid white 1.0pt;
+  mso-border-left-alt:solid white .5pt;mso-border-top-alt:double #3366FF 1.5pt;
+  mso-border-left-alt:solid white .5pt;mso-border-bottom-alt:double #3366FF 1.5pt;
+  mso-border-right-alt:solid white .5pt;padding:0in 5.4pt 0in 5.4pt;height:
+  17.4pt'>
+  <p class=TableHeader>Author</p>
+  </td>
+  <td width=197 valign=top style='width:2.05in;border-top:double #3366FF 1.5pt;
+  border-left:none;border-bottom:double #3366FF 1.5pt;border-right:solid white 1.0pt;
+  mso-border-left-alt:solid white .5pt;mso-border-top-alt:double #3366FF 1.5pt;
+  mso-border-left-alt:solid white .5pt;mso-border-bottom-alt:double #3366FF 1.5pt;
+  mso-border-right-alt:solid white .5pt;padding:0in 5.4pt 0in 5.4pt;height:
+  17.4pt'>
+  <p class=TableHeader>Change</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:1'>
+  <td width=197 valign=top style='width:2.05in;border-top:none;border-left:
+  solid white 1.0pt;border-bottom:double #3366FF 1.5pt;border-right:solid white 1.0pt;
+  mso-border-top-alt:double #3366FF 1.5pt;mso-border-top-alt:double #3366FF 1.5pt;
+  mso-border-left-alt:solid white .5pt;mso-border-bottom-alt:double #3366FF 1.5pt;
+  mso-border-right-alt:solid white .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>9/19/2000</p>
+  </td>
+  <td width=197 valign=top style='width:2.05in;border-top:none;border-left:
+  none;border-bottom:double #3366FF 1.5pt;border-right:solid white 1.0pt;
+  mso-border-top-alt:double #3366FF 1.5pt;mso-border-left-alt:solid white .5pt;
+  mso-border-top-alt:double #3366FF 1.5pt;mso-border-left-alt:solid white .5pt;
+  mso-border-bottom-alt:double #3366FF 1.5pt;mso-border-right-alt:solid white .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Slamb</p>
+  </td>
+  <td width=197 valign=top style='width:2.05in;border-top:none;border-left:
+  none;border-bottom:double #3366FF 1.5pt;border-right:solid white 1.0pt;
+  mso-border-top-alt:double #3366FF 1.5pt;mso-border-left-alt:solid white .5pt;
+  mso-border-top-alt:double #3366FF 1.5pt;mso-border-left-alt:solid white .5pt;
+  mso-border-bottom-alt:double #3366FF 1.5pt;mso-border-right-alt:solid white .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Created</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:2;mso-yfti-lastrow:yes'>
+  <td width=197 valign=top style='width:2.05in;border-top:none;border-left:
+  solid white 1.0pt;border-bottom:double #3366FF 1.5pt;border-right:solid white 1.0pt;
+  mso-border-top-alt:double #3366FF 1.5pt;mso-border-top-alt:double #3366FF 1.5pt;
+  mso-border-left-alt:solid white .5pt;mso-border-bottom-alt:double #3366FF 1.5pt;
+  mso-border-right-alt:solid white .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>5/31/2004</p>
+  </td>
+  <td width=197 valign=top style='width:2.05in;border-top:none;border-left:
+  none;border-bottom:double #3366FF 1.5pt;border-right:solid white 1.0pt;
+  mso-border-top-alt:double #3366FF 1.5pt;mso-border-left-alt:solid white .5pt;
+  mso-border-top-alt:double #3366FF 1.5pt;mso-border-left-alt:solid white .5pt;
+  mso-border-bottom-alt:double #3366FF 1.5pt;mso-border-right-alt:solid white .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>PHansen</p>
+  </td>
+  <td width=197 valign=top style='width:2.05in;border-top:none;border-left:
+  none;border-bottom:double #3366FF 1.5pt;border-right:solid white 1.0pt;
+  mso-border-top-alt:double #3366FF 1.5pt;mso-border-left-alt:solid white .5pt;
+  mso-border-top-alt:double #3366FF 1.5pt;mso-border-left-alt:solid white .5pt;
+  mso-border-bottom-alt:double #3366FF 1.5pt;mso-border-right-alt:solid white .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Update for Xbox Live</p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<div style='border:solid #3366FF 1.0pt;mso-border-alt:solid #3366FF .5pt;
+padding:2.0pt 5.0pt 2.0pt 5.0pt'>
+
+<div style='mso-element:para-border-div;border:solid #3366FF 1.0pt;mso-border-alt:
+solid #3366FF .5pt;padding:2.0pt 5.0pt 2.0pt 5.0pt;background:#3366FF;
+margin-left:.2in;margin-right:.2in'>
+
+<h2 style='margin:0in;margin-bottom:.0001pt;background:#3366FF'><a
+name="_Toc494273054">Table of Contents</a></h2>
+
+</div>
+
+</div>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><!--[if supportFields]><span
+style='mso-element:field-begin'></span><span
+style='mso-spacerun:yes'> </span>TOC \o &quot;2-3&quot; \h \z <span
+style='mso-element:field-separator'></span><![endif]--><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273053"><span
+style='mso-bidi-font-size:8.0pt'>Revision History</span><span style='color:
+windowtext;display:none;mso-hide:screen;text-decoration:none;text-underline:
+none'><span style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273053 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>1<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000350033000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc2 style='margin-left:27.9pt'><span class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273054"><span
+style='mso-bidi-font-size:16.0pt'>Table of Contents</span><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-tab-count:1'>  </span><span
+style='mso-field-code:" PAGEREF _Toc494273054 \\h "'>1<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000350034000000</w:data>
+</xml><![endif]--></span></span></a></span><span style='font-size:12.0pt;
+font-family:"Times New Roman";font-weight:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc2 style='margin-left:27.9pt'><span class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273055"><span
+style='mso-bidi-font-size:16.0pt'>Overview</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1'>   </span><span style='mso-field-code:" PAGEREF _Toc494273055 \\h "'>1<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000350035000000</w:data>
+</xml><![endif]--></span></span></a></span><span style='font-size:12.0pt;
+font-family:"Times New Roman";font-weight:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc2 style='margin-left:27.9pt'><span class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273056"><span
+style='mso-bidi-font-size:16.0pt'>C# naming conventions</span><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-tab-count:1'>  </span><span
+style='mso-field-code:" PAGEREF _Toc494273056 \\h "'>2<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000350036000000</w:data>
+</xml><![endif]--></span></span></a></span><span style='font-size:12.0pt;
+font-family:"Times New Roman";font-weight:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273057"><span
+style='mso-bidi-font-size:8.0pt'>Casing</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273057 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>2<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000350037000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273058"><span
+style='mso-bidi-font-size:8.0pt'>Word Choice</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273058 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>2<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000350038000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273059"><span
+style='mso-bidi-font-size:8.0pt'>Namespaces</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273059 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>3<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000350039000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273060"><span
+style='mso-bidi-font-size:8.0pt'>Class Names</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273060 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>3<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000360030000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273061"><span
+style='mso-bidi-font-size:8.0pt'>Member variables</span><span style='color:
+windowtext;display:none;mso-hide:screen;text-decoration:none;text-underline:
+none'><span style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273061 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>3<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000360031000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273062"><span
+style='mso-bidi-font-size:8.0pt'>Parameters</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273062 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>3<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000360032000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273063"><span
+style='mso-bidi-font-size:8.0pt'>Properties</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273063 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>3<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000360033000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273064"><span
+style='mso-bidi-font-size:8.0pt'>Methods</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273064 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>3<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000360034000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273065"><span
+style='mso-bidi-font-size:8.0pt'>Events</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273065 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>4<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000360035000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273066"><span
+style='mso-bidi-font-size:8.0pt'>Interfaces</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273066 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>4<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000360036000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273067"><span
+style='mso-bidi-font-size:8.0pt'>Enums</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273067 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>4<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000360037000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc2 style='margin-left:27.9pt'><span class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273068"><span
+style='mso-bidi-font-size:16.0pt'>Code Layout</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1'> </span><span style='mso-field-code:" PAGEREF _Toc494273068 \\h "'>5<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000360038000000</w:data>
+</xml><![endif]--></span></span></a></span><span style='font-size:12.0pt;
+font-family:"Times New Roman";font-weight:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273069"><span
+style='mso-bidi-font-size:8.0pt'>C# Files</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273069 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>5<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000360039000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273070"><span
+style='mso-bidi-font-size:8.0pt'>ASP+ files</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273070 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>5<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000370030000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273071"><span
+style='mso-bidi-font-size:8.0pt'>SQL files</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273071 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>5<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000370031000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273072"><span
+style='mso-bidi-font-size:8.0pt'>Comments</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273072 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>5<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000370032000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273073"><span
+style='mso-bidi-font-size:8.0pt'>Indenting</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273073 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>6<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000370033000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273074"><span
+style='mso-bidi-font-size:8.0pt'>Bracketing</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273074 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>6<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000370034000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc2 style='margin-left:27.9pt'><span class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273075"><span
+style='mso-bidi-font-size:16.0pt'>Class design guidelines</span><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-tab-count:1'>  </span><span
+style='mso-field-code:" PAGEREF _Toc494273075 \\h "'>6<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000370035000000</w:data>
+</xml><![endif]--></span></span></a></span><span style='font-size:12.0pt;
+font-family:"Times New Roman";font-weight:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273076"><span
+style='mso-bidi-font-size:8.0pt'>Base classes</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273076 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>6<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000370036000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273077"><span
+style='mso-bidi-font-size:8.0pt'>Properties vs. Methods</span><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273077 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>7<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000370037000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273078"><span
+style='mso-bidi-font-size:8.0pt'>Properties</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273078 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>8<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000370038000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273079"><span
+style='mso-bidi-font-size:8.0pt'>Indexed Properties</span><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273079 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>8<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000370039000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273080"><span
+style='mso-bidi-font-size:8.0pt'>Methods</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273080 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>8<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000380030000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273081"><span
+style='mso-bidi-font-size:8.0pt'>Constructors</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273081 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>8<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000380031000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273082"><span
+style='mso-bidi-font-size:8.0pt'>Structs</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273082 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>9<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000380032000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc2 style='margin-left:27.9pt'><span class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273083"><span
+style='mso-bidi-font-size:16.0pt'>Error handling</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1'>  </span><span style='mso-field-code:" PAGEREF _Toc494273083 \\h "'>9<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000380033000000</w:data>
+</xml><![endif]--></span></span></a></span><span style='font-size:12.0pt;
+font-family:"Times New Roman";font-weight:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273084"><span
+style='mso-bidi-font-size:8.0pt'>Throwing Exceptions</span><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273084 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>9<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000380034000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273085"><span
+style='mso-bidi-font-size:8.0pt'>Creating new exceptions</span><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273085 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>9<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000380035000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273086"><span
+style='mso-bidi-font-size:8.0pt'>Handling exceptions</span><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273086 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>10<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000380036000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc2 style='margin-left:27.9pt'><span class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273087"><span
+style='mso-bidi-font-size:16.0pt'>Common Design Patterns</span><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-tab-count:1'>  </span><span
+style='mso-field-code:" PAGEREF _Toc494273087 \\h "'>10<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000380037000000</w:data>
+</xml><![endif]--></span></span></a></span><span style='font-size:12.0pt;
+font-family:"Times New Roman";font-weight:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273088"><span
+style='mso-bidi-font-size:8.0pt'>Collections and Arrays</span><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273088 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>10<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000380038000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273089"><span
+style='mso-bidi-font-size:8.0pt'>Constructors and Open()</span><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-tab-count:1 dotted'> </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273089 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>10<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000380039000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273090"><span
+style='mso-bidi-font-size:8.0pt'>Save,<span style='mso-spacerun:yes'> 
+</span>Dispose and Finalize</span><span style='color:windowtext;display:none;
+mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273090 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>11<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000390030000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc2 style='margin-left:27.9pt'><span class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273091"><span
+style='mso-bidi-font-size:16.0pt'>SQL naming conventions</span><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-tab-count:1'>  </span><span
+style='mso-field-code:" PAGEREF _Toc494273091 \\h "'>11<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000390031000000</w:data>
+</xml><![endif]--></span></span></a></span><span style='font-size:12.0pt;
+font-family:"Times New Roman";font-weight:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273092"><span
+style='mso-bidi-font-size:8.0pt'>Column names</span><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273092 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>11<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000390032000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc3 style='margin-left:.5in;tab-stops:right dotted 431.5pt'><span
+class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273093"><span
+style='mso-bidi-font-size:8.0pt'>Stored procedures</span><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-tab-count:1 dotted'>. </span></span><!--[if supportFields]><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-element:field-begin'></span> PAGEREF
+_Toc494273093 \h </span><span style='color:windowtext;text-decoration:none;
+text-underline:none'><span style='display:none;mso-hide:screen'><span
+style='mso-element:field-separator'></span></span></span><![endif]--><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'>12<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000390033000000</w:data>
+</xml><![endif]--></span><!--[if supportFields]><span style='color:windowtext;
+display:none;mso-hide:screen;text-decoration:none;text-underline:none'><span
+style='mso-element:field-end'></span></span><![endif]--></a></span><span
+style='font-size:12.0pt;font-family:"Times New Roman";font-style:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc2 style='margin-left:27.9pt'><span class=MsoHyperlink><a
+href="file:///C:\Documents%20and%20Settings\phansen\Local%20Settings\Temporary%20Internet%20Files\OLK13B7\Coding%20Standards.htm#_Toc494273094"><span
+style='mso-bidi-font-size:16.0pt'>SQL query design guidelines</span><span
+style='color:windowtext;display:none;mso-hide:screen;text-decoration:none;
+text-underline:none'><span style='mso-tab-count:1'>  </span><span
+style='mso-field-code:" PAGEREF _Toc494273094 \\h "'>12<!--[if gte mso 9]><xml>
+ <w:data>08D0C9EA79F9BACE118C8200AA004BA90B02000000080000000E0000005F0054006F0063003400390034003200370033003000390034000000</w:data>
+</xml><![endif]--></span></span></a></span><span style='font-size:12.0pt;
+font-family:"Times New Roman";font-weight:normal'><o:p></o:p></span></p>
+
+<p class=MsoToc2 style='margin-left:27.9pt'><!--[if supportFields]><span
+style='mso-element:field-end'></span><![endif]-->&nbsp;</p>
+
+<div style='border:solid #3366FF 1.0pt;mso-border-alt:solid #3366FF .5pt;
+padding:0in 5.0pt 2.0pt 5.0pt'>
+
+<div style='mso-element:para-border-div;border:solid #3366FF 1.0pt;mso-border-alt:
+solid #3366FF .5pt;padding:0in 5.0pt 2.0pt 5.0pt;background:#3366FF;margin-left:
+.2in;margin-right:.2in'>
+
+<h2 style='margin:0in;margin-bottom:.0001pt;background:#3366FF;border:none;
+mso-border-alt:solid #3366FF .5pt;padding:0in;mso-padding-alt:0in 5.0pt 2.0pt 5.0pt'><a
+name="_Toc494273055">Overview</a></h2>
+
+</div>
+
+</div>
+
+<p class=MsoBlockText>The goal of this document is to define a set of
+guidelines that will help bring consistency and predictability to any classes
+written in managed code by the Xbox Live team, and to outline a set of
+high-level ‘best practices’ when designing class libraries.<span
+style='mso-spacerun:yes'>  </span>It’s widely observed that developer
+productivity can be seriously hampered by an inconsistent design, whether it is
+from irregular design patterns or something as simple as inconsistent naming
+conventions.<span style='mso-spacerun:yes'>   </span>It’s the purpose of this
+document to loosely define what a well-written managed class library would look
+like, and to make implementation decisions easier and more efficient.</p>
+
+<p class=MsoNormal>Naturally, there are situations where it makes sense to
+stray from these guidelines; however, the intention of this document is to
+force designers to make an explicit decision to violate these guidelines and
+for these violations to be rare and not far from the spirit of this document.<span
+style='mso-tab-count:1'>          </span></p>
+
+<p class=MsoNormal>A well-designed managed class library is:</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><b>Consistent</b>:
+Similar design patterns exist across libraries</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><b>Predicable</b>:
+Functionality is easily discoverable.<span style='mso-spacerun:yes'>  
+</span>There’s typically only one way to perform a given task. </p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><b>Reusable</b>:
+a given library is easily adaptable to many situations.</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><b>Efficient</b>:
+proven design patterns are well known and widely used.</p>
+
+<p class=MsoList style='text-indent:0in'>&nbsp;</p>
+
+<p class=MsoList style='margin-left:.5in;text-indent:0in'>Much of this document
+is based on (or shamelessly plagiarized from) the conventions established in
+the NGWS SDK Frameworks spec, and thus code written in compliance with this
+document should also be consistent with the .NET class libraries. </p>
+
+<p class=MsoList style='text-indent:0in'><b>&nbsp;<o:p></o:p></b></p>
+
+<p class=MsoList style='text-indent:0in'>&nbsp;</p>
+
+<div style='border:solid #3366FF 1.0pt;mso-border-alt:solid #3366FF .5pt;
+padding:2.0pt 5.0pt 2.0pt 5.0pt'>
+
+<div style='mso-element:para-border-div;border:solid #3366FF 1.0pt;mso-border-alt:
+solid #3366FF .5pt;padding:2.0pt 5.0pt 2.0pt 5.0pt;background:#3366FF;
+margin-left:.2in;margin-right:.2in'>
+
+<h2 style='margin:0in;margin-bottom:.0001pt;background:#3366FF'><a
+name="_Toc494273056">C# naming conventions</a></h2>
+
+</div>
+
+</div>
+
+<p class=MsoNormal>One of the most important elements of predictability and
+discoverability is the use of a consistent naming pattern.<span
+style='mso-spacerun:yes'>   </span>The wide and consistent usage of these
+conventions will help facilitate code maintainability and reuse, code that’s
+easy to read and looks good. There are three elements of naming guidelines:</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Casing
+– use of the correct capitalization style</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Mechanical<b>
+</b>-- use nouns for classes, verbs for methods, etc.</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Word<b>
+</b>choice<b> </b>-- use consistent terms across libraries.</p>
+
+<p class=MsoBlockText>The following section lays out rules for the first two
+elements, and some philosophy for the third.</p>
+
+<h3><a name="_Toc494273057">Casing</a></h3>
+
+<p class=MsoNormal>The following describes different ways of capitalizing
+identifiers.<span style='mso-spacerun:yes'>  </span>We will refer to these
+terms throughout the rest of this document.</p>
+
+<p class=MsoList>Pascal Casing: capitalizing the first letter of each word. For
+example:</p>
+
+<p class=MsoList style='text-indent:0in'><b>B</b>ack<b>C</b>olor</p>
+
+<p class=MsoList style='text-indent:0in'>&nbsp;</p>
+
+<p class=MsoList>Camel Casing: capitalizing the first letter of each word,
+except the first.<span style='mso-spacerun:yes'>  </span>For example:</p>
+
+<p class=MsoList style='text-indent:0in'><b>b</b>ack<b>C</b>olor</p>
+
+<p class=MsoList style='text-indent:0in'>&nbsp;</p>
+
+<p class=MsoList>Upper Case: all letters are capitalized.<span
+style='mso-spacerun:yes'>  </span>For example:</p>
+
+<p class=MsoList style='text-indent:0in'>System.<b>IO<o:p></o:p></b></p>
+
+<p class=MsoList style='margin-left:.5in;text-indent:0in'><b>&nbsp;<o:p></o:p></b></p>
+
+<p class=MsoList style='margin-left:.5in;text-indent:0in'>We’ll use the
+following styles in our classes:</p>
+
+<p class=MsoList style='margin-left:.5in;text-indent:0in'>&nbsp;</p>
+
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 width="74%"
+ style='width:74.4%;mso-cellspacing:0in;margin-left:70.1pt;border:solid windowtext 1.0pt;
+ mso-border-alt:solid windowtext .5pt;mso-padding-alt:0in 0in 0in 0in'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;background:#D9D9D9;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableHeader>Type<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;background:#D9D9D9;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableHeader>Case<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;background:#D9D9D9;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableHeader>Notes<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:1'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>Class<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>PascalCase<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;&nbsp;<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:2'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>Enum values<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>PascalCase<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;&nbsp;<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:3'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>Enum type<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>PascalCase<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;&nbsp;<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:4'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>Callbacks</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>PascalCase</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>Ends with <b>Callback<o:p></o:p></b></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:5'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>Event handlers</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>PascalCase</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>Ends with <b>EventHandler</b></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:6'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>Event argument classes<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>PascalCase<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>ends with <b>EventArgs</b>&nbsp;&nbsp;<span
+  style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:7'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>exception class<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>PascalCase<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>ends with <b>Exception</b><span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:8'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>interface<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>PascalCase<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>starts with <b>I</b><span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:9'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>Method<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>PascalCase<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;&nbsp;<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:10'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>namespace<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>PascalCase<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;&nbsp;<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:11'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>property<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>PascalCase<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;&nbsp;<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:12'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>parameter<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>camelCase<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;&nbsp;<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:13'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>Local variables</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>camelCase</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;<b><o:p></o:p></b></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:14'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>Private member variables</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>camelCase</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>Starts with _</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:15;mso-yfti-lastrow:yes'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>Public (static) member variables</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>PascalCase</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Do not use casing to differentiate between variables.<span
+style='mso-spacerun:yes'>    </span>Doing so will break compatibility with
+non-case sensitive languages such as VB. </p>
+
+<h3><a name="_Toc494273058">Word Choice</a></h3>
+
+<p class=MsoNormal>Do not use class names duplicated in heavily used
+namespaces.<span style='mso-spacerun:yes'>  </span>For instance, don’t use the
+following for a class name:</p>
+
+<p class=MsoNormal style='text-indent:.5in'><span style='font-family:"Courier New"'>System<span
+style='mso-tab-count:2'>        </span>Collection<span style='mso-tab-count:
+1'>    </span>Forms<span style='mso-tab-count:2'>         </span>UI<span
+style='mso-tab-count:2'>            </span>Music<o:p></o:p></span></p>
+
+<p class=MsoList style='margin-left:.5in;text-indent:0in'>Do not use
+identifiers that conflict with common keywords.</p>
+
+<p class=MsoBlockText>Do not use abbreviations in identifiers, other than those
+very commonly used.<span style='mso-spacerun:yes'>    </span>For example, the
+following abbreviations with the given casing are ok:</p>
+
+<p class=MsoBlockText><span style='mso-tab-count:1'>            </span>IO<span
+style='mso-tab-count:1'>         </span>Url<span style='mso-tab-count:1'>        </span>Http<span
+style='mso-tab-count:1'>      </span>UI<span style='mso-tab-count:1'>         </span>DB<span
+style='mso-tab-count:1'>        </span>Net<span style='mso-tab-count:1'>       </span>Html<span
+style='mso-tab-count:1'>      </span>ID</p>
+
+<h3><a name="_Toc494273059">Namespaces</a></h3>
+
+<p class=MsoBlockText>Classes written by the Xbox Live team should have the
+root namespace of <b>xonline. <o:p></o:p></b></p>
+
+<p class=MsoBlockText><span style='mso-bidi-font-weight:bold'>Further</span>more,
+namespaces should match the directory structure for where the file is in the
+code tree. For example <b style='mso-bidi-font-weight:normal'>xonline.server.comps.query</b>
+is in the \private\server\comps\query directory. </p>
+
+<p class=MsoBlockText>Do not use the same name for both classes and
+namespaces.<span style='mso-spacerun:yes'>   </span>For example, don’t use
+“Debug” for a namespace and “Debug” for a class name. </p>
+
+<h3><a name="_Toc494273060">Class Names</a></h3>
+
+<p class=MsoNormal>Name classes using nouns or noun phrases. </p>
+
+<p class=MsoNormal>Do not use any class prefix (such as “C”)</p>
+
+<p class=MsoNormal>Do not use underscores. </p>
+
+<p class=Code style='margin-left:1.0in'>public class <b>FileStream <o:p></o:p></b></p>
+
+<p class=Code style='margin-left:1.0in'>{</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<p class=Code style='margin-left:1.0in'>public class <b>Button <o:p></o:p></b></p>
+
+<p class=Code style='margin-left:1.0in'>{</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<p class=Code style='margin-left:1.0in'>public class <b>String <o:p></o:p></b></p>
+
+<p class=Code style='margin-left:1.0in'>{</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<p class=Code style='margin-left:1.0in'>&nbsp;</p>
+
+<h3><a name="_Toc494273061">Member variables</a></h3>
+
+<p class=MsoNormal>Name member variables using nouns or noun phrases.</p>
+
+<p class=MsoNormal>Do not use Hungarian notation.</p>
+
+<p class=MsoNormal>Use descriptive variable names.<span
+style='mso-spacerun:yes'>   </span>Variable names should be descriptive enough
+that in most scenarios the name of the variable and its type can be used to
+determine its meaning.</p>
+
+<p class=MsoNormal>Do not expose member variables directly.<span
+style='mso-spacerun:yes'>   </span>Use property assessors instead; the compiler
+will optimize the function call out where possible.<span
+style='mso-spacerun:yes'>  </span></p>
+
+<p class=MsoNormal>Prefix private member variables with an underscore. </p>
+
+<p class=Code style='margin-left:1.0in'>public class <b>String </b>{</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-tab-count:1'>   </span>private
+string _value;</p>
+
+<p class=Code style='margin-left:1.0in'>&nbsp;</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-tab-count:1'>   </span>public
+string Value </p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-tab-count:1'>   </span>{</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-tab-count:2'>          </span>set
+{ _value = value; }</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-tab-count:2'>          </span>get
+{ return _value; }</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-tab-count:1'>   </span>}</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<h3><a name="_Toc494273062">Parameters</a></h3>
+
+<p class=MsoNormal>Use descriptive parameter names. Parameter names should be
+descriptive enough that in most scenarios the name of the parameter and its
+type can be used to determine its meaning.</p>
+
+<p class=MsoNormal>Try to use names based on a parameter’s meaning instead of
+names based on the parameter’s type.<span style='mso-spacerun:yes'> 
+</span>Development tools should provide the information about type in a handy
+manner, so the parameter name can be put to better use describing semantics
+rather than type. Occasional use of type-based parameter names is ok.</p>
+
+<p class=Code style='margin-left:1.0in'>Type GetType (string <b>typeName</b>)</p>
+
+<p class=Code style='margin-left:1.0in'>string Format (string <b>format</b>,
+object [] <b>args</b>)</p>
+
+<h3><a name="_Toc494273063">Properties</a></h3>
+
+<p class=MsoNormal>Name properties with nouns or noun phrases.</p>
+
+<p class=MsoNormal>Provide property accessors instead of using mutable public
+member variables, even if they’re basic get/set.<span
+style='mso-spacerun:yes'>   </span>It provides better maintainability and
+upwards compatibility, and the compiler will optimize out the function call in
+the basic cases. </p>
+
+<p class=Code style='margin-left:1.25in'>Text, LastIndex, Value[5]</p>
+
+<p class=Code style='margin-left:1.25in'>&nbsp;</p>
+
+<p class=MsoBlockText>Read-only static properties can be exposed directly.</p>
+
+<h3><a name="_Toc494273064">Methods</a></h3>
+
+<p class=MsoNormal>Name methods with verbs or verb phrases.</p>
+
+<p class=Code style='margin-left:1.25in'>RemoveAll(), GetCharArray(), Invoke()</p>
+
+<h3><a name="_Toc494273065">Events</a></h3>
+
+<p class=MsoNormal>Name event handlers with the “EventHandler” suffix.</p>
+
+<p class=MsoNormal>Name event argument classes with the “EventArgs” suffix.</p>
+
+<p class=MsoNormal>Always use two parameters, named <i>sender</i> and <i>e</i>.<span
+style='mso-spacerun:yes'>   </span>The sender parameter represents the object that
+raised the event. The sender parameter is always of type object, even if it is
+possible to employ a more specific type.<span style='mso-spacerun:yes'>  
+</span>The state associated with the event is encapsulated in an instance of an
+event class named e. Use an appropriate and specific event class for its type.</p>
+
+<p class=MsoNormal>Use present and past tense for pre and post events.<span
+style='mso-spacerun:yes'>  </span>For example, a close event that could be
+canceled would have a Closing and Closed event.</p>
+
+<p class=MsoNormal>Consider naming events with a verb.</p>
+
+<p class=Code style='margin-left:1.0in'>public delegate void <b>MouseEventHandler</b>(object
+<b>sender</b>, MouseEventArgs <b>e</b>);</p>
+
+<p class=Code style='margin-left:1.0in'>public class <b>MouseEventArgs </b>:
+EventArgs {</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>int x;</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>int y;</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>public MouseEventArgs(int x, int y) </p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>      
+</span>{ this.x = x; this.y = y; }</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>public int X { get { return x; } } </p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>public int Y { get { return y; } }</p>
+
+<p class=Code>&nbsp;</p>
+
+<p class=Code>&nbsp;</p>
+
+<h3><a name="_Toc494273066">Interfaces</a></h3>
+
+<p class=MsoNormal>Name interfaces with nouns or noun phrases, or adjectives
+describing behavior. E.g., <span style='font-family:"Courier New";mso-bidi-font-family:
+"Times New Roman"'>IComponent</span> (descriptive noun), <span
+style='font-family:"Courier New";mso-bidi-font-family:"Times New Roman"'>ICustomAttributeProvider</span>
+(noun phrase), and <span style='font-family:"Courier New";mso-bidi-font-family:
+"Times New Roman"'>IPersistable</span> (adjective).</p>
+
+<p class=MsoNormal>Prefix interfaces with “I”, to indicate the type is an
+interface.<span style='mso-spacerun:yes'>  </span></p>
+
+<p class=MsoNormal>Do not use underscores.</p>
+
+<p class=MsoNormal>Do use similar names when defining a class/interface pair
+where the class is a standard implementation of the interface. The names should
+differ only by the “I” prefix on the interface name. E.g., these guidelines are
+used for the interface IComponent and its standard implementation, the class
+Component. </p>
+
+<p class=Code style='margin-left:1.0in'>public interface <b>IComponent</b> {</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<p class=Code style='margin-left:1.0in'>public class Component : <b>IComponent</b>
+{</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<p class=Code style='margin-left:1.0in'>public interface <b>IServiceProvider</b>{</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<p class=Code style='margin-left:1.0in'>public interface <b>IFormatable</b> {</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<p class=Code>&nbsp;</p>
+
+<h3><a name="_Toc494273067">Enums</a></h3>
+
+<p class=MsoNormal>Use a singular name for single-value enums.<span
+style='mso-spacerun:yes'>  </span>Use a plural name for bitfield enums.</p>
+
+<p class=MsoNormal>Use the Flags custom attribute if the values are meant to be
+or’ed together.<span style='mso-spacerun:yes'>  </span></p>
+
+<p class=MsoNormal>Do not use enums for open sets (such as product version).</p>
+
+<p class=Code style='margin-left:1.0in'>public enum <b>FileMode</b>{</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>Create,</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'> 
+</span><span style='mso-spacerun:yes'>  </span>CreateNew,</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>Open,</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>OpenOrCreate,</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>Truncate</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<p class=Code style='margin-left:1.0in'>&nbsp;</p>
+
+<p class=Code style='margin-left:1.0in'><b>[Flags]<o:p></o:p></b></p>
+
+<p class=Code style='margin-left:1.0in'>public enum <b>Bindings</b> {</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>CreateInstance = 0x01,</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>DefaultBinding = 0x02,</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>ExcatBinding<span style='mso-spacerun:yes'>   </span>= 0x04,</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>GetField<span style='mso-spacerun:yes'>       </span>= 0x08,</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>GetProperty<span style='mso-spacerun:yes'>    </span>= 0x10</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<p class=Code style='margin-left:1.0in'>&nbsp;</p>
+
+<p class=Code style='margin-left:1.0in'>&nbsp;</p>
+
+<div style='border:solid #3366FF 1.0pt;mso-border-alt:solid #3366FF .5pt;
+padding:2.0pt 5.0pt 2.0pt 5.0pt'>
+
+<div style='mso-element:para-border-div;border:solid #3366FF 1.0pt;mso-border-alt:
+solid #3366FF .5pt;padding:2.0pt 5.0pt 2.0pt 5.0pt;background:#3366FF;
+margin-left:.2in;margin-right:.2in'>
+
+<h2 style='margin:0in;margin-bottom:.0001pt;background:#3366FF'><a
+name="_Toc494273068">Code Layout</a><span style='mso-tab-count:1'>        </span></h2>
+
+</div>
+
+</div>
+
+<h3><a name="_Toc494273069">C# Files</a></h3>
+
+<p class=MsoNormal>In general, there should be one class per file.<span
+style='mso-spacerun:yes'>  </span>Exceptions to this would be closely related
+classes, i.e. a class and a collection class specific to the individual class
+might be within the same file. </p>
+
+<h3><a name="_Toc494273070">ASP+ files</a></h3>
+
+<p class=MsoNormal>With ASP+, don’t combine the code and html.<span
+style='mso-spacerun:yes'>    </span><span style='mso-spacerun:yes'> </span>It’s
+preferred you use the Inherits tag for your page, to better enable testing and
+localization.<span style='mso-spacerun:yes'>  </span>(This may become a
+requirement, depending on BVT tools).<span style='mso-spacerun:yes'>  </span>At
+the minimum, use the codebehind tag.</p>
+
+<h3><a name="_Toc494273071">SQL files</a></h3>
+
+<p class=MsoNormal>Stored procedures should each be in their own file.<span
+style='mso-spacerun:yes'>    </span>That file should be named the same as the
+stored procedure, with a .sql file extension.<span style='mso-spacerun:yes'> 
+</span>This allows us to maintain history on each procedure individually.<span
+style='mso-spacerun:yes'>   </span>The build process will walk through the .sql
+files in a given directory, attempt to drop the procedure with the same name as
+the filename, then execute the .sql file.’</p>
+
+<p class=MsoNormal>[TBD: table creation scripts in their own files, or separate
+files?]</p>
+
+<h3><a name="_Toc494273072">Comments</a></h3>
+
+<p class=MsoBlockText>Comment <b><u>ALL</u> </b>classes, methods, properties,
+and enums. </p>
+
+<p class=MsoBlockText>C# provides some great functionality for generating
+documentation from comments that start with ///.<span
+style='mso-spacerun:yes'>   </span>Since comments are so close to the code,
+they should be considered the most accurate source of information.<span
+style='mso-spacerun:yes'>   </span></p>
+
+<p class=MsoBlockText>We will generate and publish comments to interested
+parties.<span style='mso-spacerun:yes'>   </span>Please make sure they’re
+useful, accurate, and descriptive.</p>
+
+<p class=MsoBlockText>A list of the comment comment tags:</p>
+
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0
+ style='margin-left:.5in;border-collapse:collapse;border:none;mso-border-alt:
+ solid windowtext .5pt;mso-padding-alt:0in 5.4pt 0in 5.4pt'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>&lt;summary&gt;…&lt;/summary&gt;</p>
+  </td>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-left:none;mso-border-left-alt:solid windowtext .5pt;mso-border-alt:
+  solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Use to provide short descriptions</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:1'>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>&lt;remarks&gt;…&lt;/remarks&gt;</p>
+  </td>
+  <td width=295 valign=top style='width:221.4pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Use to provide longer more detailed descriptions</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:2'>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>&lt;param name=’name’&gt;…&lt;/param&gt;</p>
+  </td>
+  <td width=295 valign=top style='width:221.4pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Use within the comment for a method declaration to
+  describe the parameter of the given name. </p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:3'>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>&lt;paramref name=’name’&gt;…&lt;/paramref&gt;</p>
+  </td>
+  <td width=295 valign=top style='width:221.4pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Used to reference a parameter in a method’s comments.</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:4'>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>&lt;returns&gt;…&lt;returns&gt;</p>
+  </td>
+  <td width=295 valign=top style='width:221.4pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Used to describe the return value.</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:5'>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>&lt;value&gt;…&lt;/value&gt;</p>
+  </td>
+  <td width=295 valign=top style='width:221.4pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Used to describe a property.</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:6'>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>&lt;c&gt;…&lt;/c&gt;</p>
+  </td>
+  <td width=295 valign=top style='width:221.4pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Used to indicate text within a description should be
+  marked as code.<span style='mso-spacerun:yes'>  </span>Use &lt;code&gt; to
+  indicate multiple lines as code.</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:7'>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>&lt;code&gt;…&lt;/code&gt;</p>
+  </td>
+  <td width=295 valign=top style='width:221.4pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Used to indiciate multiple lines as code.</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:8'>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>&lt;example&gt;…&lt;/example&gt;</p>
+  </td>
+  <td width=295 valign=top style='width:221.4pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Used to specify an example of how to use the method or
+  class being documented.<span style='mso-spacerun:yes'>   </span>Typically
+  followed by a block of &lt;code&gt;</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:9'>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>&lt;list type=”bullet” | “number” | “table”&gt;</p>
+  <p class=TableCell><span style='mso-spacerun:yes'>  
+  </span>&lt;listheader&gt;</p>
+  <p class=TableCell><span style='mso-spacerun:yes'>     </span><span
+  style='mso-spacerun:yes'> </span>&lt;term&gt;…&lt;/term&gt;</p>
+  <p class=TableCell><span style='mso-spacerun:yes'>     
+  </span>&lt;description&gt;…&lt;/description&gt;</p>
+  <p class=TableCell><span style='mso-spacerun:yes'>  
+  </span>&lt;/listheader&gt;</p>
+  <p class=TableCell><span style='mso-spacerun:yes'>   </span>&lt;item&gt;</p>
+  <p class=TableCell><span style='mso-spacerun:yes'>     
+  </span>&lt;term&gt;…&lt;/term&gt;</p>
+  <p class=TableCell><span style='mso-spacerun:yes'>     
+  </span>&lt;description&gt;…&lt;/description&gt;</p>
+  <p class=TableCell><span style='mso-spacerun:yes'>     
+  </span>&lt;term&gt;…&lt;/term&gt;</p>
+  <p class=TableCell><span style='mso-spacerun:yes'>     
+  </span>&lt;description&gt;…&lt;/description&gt;</p>
+  <p class=TableCell><span style='mso-spacerun:yes'>   </span>&lt;/item&gt;</p>
+  <p class=TableCell>&lt;/list&gt;</p>
+  </td>
+  <td width=295 valign=top style='width:221.4pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Used to create a list of the give type.<span
+  style='mso-spacerun:yes'>   </span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:10'>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>&lt;exception cref=&quot;member&quot;&gt; description
+  &lt;/exception&gt;</p>
+  </td>
+  <td width=295 valign=top style='width:221.4pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Used to describe an exception class.<span
+  style='mso-spacerun:yes'>  </span>Cref is used to reference the documentation
+  of another class within the current compilation environment.</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:11'>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>&lt;see cref=”member” /&gt;</p>
+  </td>
+  <td width=295 valign=top style='width:221.4pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Used to add an inline link to the specified member.</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:12;mso-yfti-lastrow:yes'>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-top:none;mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>&lt;seealso cref=”member” /&gt;</p>
+  </td>
+  <td width=295 valign=top style='width:221.4pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-left-alt:solid windowtext .5pt;
+  mso-border-alt:solid windowtext .5pt;padding:0in 5.4pt 0in 5.4pt'>
+  <p class=TableCell>Used to add a link to the given member within a separate
+  ‘See Also’ section. </p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoBlockText><i>[TODO: provide an example of how these should be used
+within a class.]</i><sub><o:p></o:p></sub></p>
+
+<h3><a name="_Toc494273073">Indenting</a></h3>
+
+<p class=MsoNormal>Everyone MUST use 4-space indents.<span
+style='mso-spacerun:yes'>  </span>Don’t use tabs.<span
+style='mso-spacerun:yes'>  </span>Set your editor to use spaces.<span
+style='mso-spacerun:yes'>   </span>This is really important given the variety
+of editors we’ll likely use within the group.</p>
+
+<p class=MsoNormal>Start an indent <i>after</i> the bracket.<span
+style='mso-spacerun:yes'>  </span>However, don’t indent after the bracket for
+the namespace declaration.</p>
+
+<p class=MsoNormal>See the bracketing example below for an example of proper
+usage of indenting. </p>
+
+<h3><a name="_Toc494273074">Bracketing</a></h3>
+
+<p class=MsoNormal>Bracket placement all too often becomes a meaningless
+religious issue.<span style='mso-spacerun:yes'>     </span>One word for you
+fanatics: chill.</p>
+
+<p class=MsoNormal>What’s important is consistency.<span
+style='mso-spacerun:yes'>   </span>Use the same style throughout your code;
+it’ll look better, and thus be easier to read, maintain and generally be more
+pleasing to the eye.</p>
+
+<p class=MsoNormal>If you’re editing someone else’s code, use the same style
+they do. </p>
+
+<h4>Always <span style='font-style:normal'>put brackets on conditionals</span>,
+<span style='font-style:normal'>even if they’re one-liners.<span
+style='mso-spacerun:yes'>   </span>Don’t allow your laziness to tempt the bug
+demons. <o:p></o:p></span></h4>
+
+<p class=MsoNormal>In the hopes of being consistent across the group, here are
+some positioning guidelines.<span style='mso-spacerun:yes'>  </span>Follow
+them, if you can bring yourself to it. </p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Classes,
+methods, property brackets: on a line of their own.</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Conditionals,
+looping constructs, try/catch/finally, “set” and “get”, and other bracketed
+groups within a property or method: open bracket goes on same line, close
+bracket on a line of its own. </p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>It’s
+ok to have conditionals, loops, and “set”/”get”s on a single line, as long as
+there aren’t an excessive number of statements within the brackets, and it’s
+done to make the code look better.<span style='mso-spacerun:yes'>   </span>So
+line up your brackets, operators, etc.<span style='mso-spacerun:yes'>  
+</span>Make it look good.</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Example:</p>
+
+<p class=Code style='margin-left:1.25in'>&nbsp;</p>
+
+<p class=Code style='margin-left:1.25in'>class Brackets</p>
+
+<p class=Code style='margin-left:1.25in'>{</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:1'>   </span>public
+Brackets()</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:1'>   </span>{</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:1'>   </span>}</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:1'>   </span></p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:1'>   </span>public
+string Foo</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:1'>   </span>{</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:2'>       </span>set
+{ _foo = value; }</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:2'>       </span>get
+{ return _foo;<span style='mso-spacerun:yes'>  </span>}</p>
+
+<p class=Code style='margin-left:1.25in'><span
+style='mso-spacerun:yes'> </span><span style='mso-tab-count:1'>  </span>}</p>
+
+<p class=Code style='margin-left:1.25in'>&nbsp;</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:1'>   </span>public
+void FooMethod</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:1'>   </span>{</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:2'>       </span>if
+(_foo == “”) {</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:3'>              </span>Console.WriteLine(“Foo
+is empty”);</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:2'>       </span>}</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:2'>       </span>else
+{</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:3'>              </span>Console.WriteLine(“Foo
+is “ + _foo);</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:2'>       </span>}</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:1'>   </span>}</p>
+
+<p class=Code style='margin-left:1.25in'>}</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=Code>&nbsp;</p>
+
+<div style='border:solid #3366FF 1.0pt;mso-border-alt:solid #3366FF .5pt;
+padding:2.0pt 5.0pt 2.0pt 5.0pt'>
+
+<div style='mso-element:para-border-div;border:solid #3366FF 1.0pt;mso-border-alt:
+solid #3366FF .5pt;padding:2.0pt 5.0pt 2.0pt 5.0pt;background:#3366FF;
+margin-left:.2in;margin-right:.2in'>
+
+<h2 style='margin:0in;margin-bottom:.0001pt;background:#3366FF'><a
+name="_Toc494273075">Class design guidelines</a></h2>
+
+</div>
+
+</div>
+
+<p class=MsoNormal>Favor using classes over any other type.<span
+style='mso-spacerun:yes'>  </span>In the managed world, classes are the most
+commonly used element.</p>
+
+<h3><a name="_Toc494273076">Base classes</a></h3>
+
+<p class=MsoNormal>Base classes are useful way to group objects that share a
+common set of functionality. Base classes can provide a default set of
+functionality, while allowing customization though extension. </p>
+
+<p class=MsoNormal>Abstract classes are inherently more versionable than
+interfaces because methods can be added with a default implementation without
+requiring all the derived classes to implement the method. </p>
+
+<p class=MsoNormal>However, this is only appropriate where the object that
+needs to implement the interface would not have any other base class. For
+example, make IByteStream an interface so a class an implement multiple stream
+types. Make ValueEditor an abstract class because ValueEditor subclasses
+classes have no other purpose than to edit values.</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Consider providing customization through family (protected)
+methods. </p>
+
+<p class=MsoBlockText>The public interface of a base class should provide a
+rich set of functionality for the consumer of that class. However, customizers
+of that class often want to implement the fewest methods possible to provide
+that rich set of functionality to the consumer. To meet this goal provide a set
+of sealed public methods that call through to a single family method with the
+“Impl” suffix that provides implementations for such a method. </p>
+
+<p class=Code style='margin-left:1.0in'>Public Control</p>
+
+<p class=Code style='margin-left:1.0in'>{</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>  
+</span>//…</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>       
+</span>public void sealed SetBounds(int x, int y, int width, int height)</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>        
+</span>{</p>
+
+<p class=Code style='margin-left:1.0in'><span
+style='mso-spacerun:yes'>           </span>….</p>
+
+<p class=Code style='margin-left:1.0in'><span
+style='mso-spacerun:yes'>           </span>SetBoundsImpl (…);</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>        
+</span>}</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>       
+</span>public void sealed<span style='mso-spacerun:yes'>  </span>SetBounds(int
+x, int y, int width, int height, BoundsSpecified specified) </p>
+
+<p class=Code style='margin-left:1.0in'>&nbsp;</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>        
+</span>{</p>
+
+<p class=Code style='margin-left:1.0in'><span
+style='mso-spacerun:yes'>           </span>….</p>
+
+<p class=Code style='margin-left:1.0in'><span
+style='mso-spacerun:yes'>           </span>SetBoundsImpl (…);</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>        
+</span>}</p>
+
+<p class=Code style='margin-left:1.0in'>&nbsp;</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>       
+</span>protected virtual void SetBoundsImpl(int x, int y, int width, int
+height, BoundsSpecified specified)</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>      
+</span>{</p>
+
+<p class=Code style='margin-left:1.0in'><span
+style='mso-spacerun:yes'>           </span>//do the real work here.</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>      
+</span>}</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<h3><a name="_Toc494273077">Properties vs. Methods</a></h3>
+
+<p class=MsoNormal>Use properties:</p>
+
+<p class=MsoList style='margin-top:10.0pt;margin-right:.5in;margin-bottom:10.0pt;
+margin-left:.75in;tab-stops:list .75in'><span style='font-family:Symbol'>·</span><span
+style='font-size:7.0pt;font-family:"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>When the member has a logical backing store.</p>
+
+<p class=MsoNormal style='margin-left:.25in;text-indent:.25in'>For example:</p>
+
+<p class=Code style='margin-left:1.0in'>string Type.Name<span
+style='mso-spacerun:yes'>  </span></p>
+
+<p class=Code style='margin-left:1.0in'>//should be a property, string Name
+because the name logical attribute of a //class but:</p>
+
+<p class=Code style='margin-left:1.0in'>Guid Guid.GetNext() </p>
+
+<p class=Code style='margin-left:1.0in'>//should not be a property, because a
+Guids don’t naturally have a “next” Guid.<span style='mso-spacerun:yes'> 
+</span></p>
+
+<p class=MsoBlockText>Use methods if:</p>
+
+<p class=MsoNormal style='margin-left:.75in;text-indent:-.25in;tab-stops:list .75in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>The
+operation is a conversion (such as Object.ToString()).</p>
+
+<p class=MsoNormal style='margin-left:.75in;text-indent:-.25in;tab-stops:list .75in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>The
+getter has an observable side effect.</p>
+
+<p class=MsoNormal style='margin-left:.75in;text-indent:-.25in;tab-stops:list .75in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Calling
+the member twice in succession results in different results.</p>
+
+<p class=MsoNormal style='margin-left:.75in;text-indent:-.25in;tab-stops:list .75in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Order
+of execution is important:</p>
+
+<p class=Code style='margin-left:1.0in;text-indent:0in'>class Connection</p>
+
+<p class=Code style='margin-left:1.0in;text-indent:0in'>{</p>
+
+<p class=Code style='margin-left:1.5in;text-indent:0in'>//It’s good for these three
+to be properites as they can be set in any order</p>
+
+<p class=Code style='margin-left:1.5in;text-indent:0in'>String DNSName
+{get{};set{};}</p>
+
+<p class=Code style='margin-left:1.5in;text-indent:0in'>String UserName
+{get{};set{};}</p>
+
+<p class=Code style='margin-left:1.5in;text-indent:0in'>String Password
+{get{};set{};}</p>
+
+<p class=Code style='margin-left:1.0in;text-indent:0in'>&nbsp;</p>
+
+<p class=Code style='margin-left:1.5in;text-indent:0in'>//Howver, it would be
+bad for this to be a properity because it has to be done in a particular
+order<span style='mso-spacerun:yes'>  </span></p>
+
+<p class=Code style='margin-left:1.5in;text-indent:0in'>//(namly after the
+others have been set).<span style='mso-spacerun:yes'>  </span>We use a method
+here.</p>
+
+<p class=Code style='margin-left:1.5in;text-indent:0in'>bool Execute ();</p>
+
+<p class=Code style='margin-left:1.0in;text-indent:0in'>}</p>
+
+<p class=MsoBlockText style='margin-left:.75in;text-indent:-.25in;tab-stops:
+list .75in 1.0in'><span style='font-family:Symbol'>·</span><span
+style='font-size:7.0pt;font-family:"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>If member is static but returns a mutable value.</p>
+
+<p class=MsoNormal style='margin-left:.75in;text-indent:-.25in;tab-stops:list .75in 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>If
+the member must return an array.</p>
+
+<p class=MsoNormal style='margin-left:.75in'>Properties that return arrays can
+be very misleading. Usually it is necessary to return a copy of the internal
+array so that the user cannot change internal state. This, coupled with the
+fact that a user could easily assume it's an indexed property, leads to really
+inefficient code such as: </p>
+
+<p class=Code style='margin-left:1.25in'>Type type = object.GetType()</p>
+
+<p class=Code style='margin-left:1.25in'>for (int i = 0; i &lt; type.<b>Methods</b>.Length;
+i++)</p>
+
+<p class=Code style='margin-left:1.25in'>{</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-spacerun:yes'>  
+</span>if (type.<b>Methods[i]</b>.Name.Equals (&quot;foo&quot;))</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-spacerun:yes'>  
+</span>{...}</p>
+
+<p class=Code style='margin-left:1.25in'>}</p>
+
+<p class=MsoBlockText style='margin-left:.75in'>In this code example, each call
+to the Methods property creates a copy of the array. That would be n+1 copies
+for this loop.</p>
+
+<h3><a name="_Toc494273078">Properties</a></h3>
+
+<p class=MsoNormal>Preserve the previous value if a property set throws an
+exception. [code review item]</p>
+
+<p class=MsoNormal>Allow properties to be set in any order.<span
+style='mso-spacerun:yes'>   </span>Properties should be stateless respective to
+other properties.<span style='mso-spacerun:yes'>  </span>[code review item]</p>
+
+<p class=MsoNormal>Do not use write-only properties.</p>
+
+<p class=MsoBlockText>Use read-only static fields instead of properties where
+the value is a global constant. </p>
+
+<p class=Code style='margin-left:1.0in'>public struct Int32</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'> 
+</span>public static readonly int MaxValue = 2147483647</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'> 
+</span>public static readonly int MinValue = -2147483648</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<h3><a name="_Toc494273079">Indexed Properties</a></h3>
+
+<p class=MsoNormal>Try to use only one indexed property per class and make it
+the default property for that class.</p>
+
+<p class=MsoNormal>Use the name “Item” for indexed properties unless there is
+obviously a better name.<span style='mso-spacerun:yes'>  </span>(i.e. Chars
+property on String)</p>
+
+<p class=MsoNormal>Use indexed properties when the logical backing store is an
+array.</p>
+
+<p class=MsoBlockText>Do not mix indexed properties and overloaded methods.</p>
+
+<p class=Code style='margin-left:1.0in'>MethodInfo Type.Method[string name]</p>
+
+<p class=Code style='margin-left:1.0in'>MethodInfo Type.GetMethod (string name,
+boolean ignoreCase)</p>
+
+<p class=Code>&nbsp;</p>
+
+<h3><a name="_Toc494273080">Methods</a></h3>
+
+<p class=MsoNormal>Check all arguments on every public or family method for
+validity.<span style='mso-spacerun:yes'>  </span>Use the appropriate
+System.ArgumentException for invalid arguments.<span style='mso-spacerun:yes'> 
+</span>Note that the actual checking does not necessarily have to happen in the
+public/protected (family) method itself (e.g. it could happen at a lower level
+in some private routines). The bottom line is that the entire surface area that
+is exposed to developers checks for valid arguments.</p>
+
+<p class=MsoNormal>Use overloading when providing different methods that do
+schematically the same thing.</p>
+
+<p class=MsoNormal>Use overloading instead of default arguments (as default
+arguments are not in the CLS)</p>
+
+<p class=MsoNormal>Simulate default values correctly.<span
+style='mso-spacerun:yes'>   </span>In a family of overloaded methods the
+complex method should use parameter names that indicate a change from the
+default state assumed in the simple method.<span style='mso-spacerun:yes'>  
+</span>For instance, in the example below, method one assumes the look-up will
+not be case sensitive.<span style='mso-spacerun:yes'>  </span>In method two we
+choice the name “ignoreCase” rather than “caseSensitive” because the former
+indicates how we are changing from the default behavior. </p>
+
+<p class=Code style='margin-left:1.0in'>1: MethodInfo Type.GetMethod(String
+name);<span style='mso-spacerun:yes'>  </span>//ignoreCase = false</p>
+
+<p class=Code style='margin-left:1.0in'>2: MethodInfo Type.GetMethod (String
+name, boolean ignoreCase);</p>
+
+<p class=MsoNormal>It is very common to use a zero’ed state for the default
+value (such as: 0, 0.0, false, “”, etc).</p>
+
+<h3><a name="_Toc494273081">Constructors</a></h3>
+
+<p class=MsoNormal>Have only a private constructor if the class only contains
+static members:</p>
+
+<p class=Code style='margin-left:1.0in'>public sealed class Runtime</p>
+
+<p class=Code style='margin-left:1.0in'>{</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>  
+</span>private Runtime(); //prevents the class from being created</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>  
+</span>//…</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<p class=MsoNormal>Do minimal work in the constructor.<span
+style='mso-spacerun:yes'>  </span>Delay the cost of any initialization work for
+as long as possible.<span style='mso-spacerun:yes'>   </span></p>
+
+<p class=MsoNormal>Provide a protected (family) constructor for subclass-able
+types.</p>
+
+<p class=MsoNormal>Don’t have an empty constructor for structs (value
+types).<span style='mso-spacerun:yes'>   </span>If no constructor is supplied
+the runtime will zero init all the fields of the structs. This makes array and
+static field creation faster.</p>
+
+<p class=MsoNormal>Use parameters in constructors as shortcuts for setting
+properties.<span style='mso-spacerun:yes'>    </span>This becomes especially
+important for remoteable or WebService (SOAP) classes.<span
+style='mso-spacerun:yes'>  </span>There should be no difference in semantics
+between using the empty constructor followed by some property sets, or by using
+a constructor with multiple arguments. For example, the following is
+equivalent: </p>
+
+<p class=Code style='margin-left:1.0in'>Foo foo = new Foo();</p>
+
+<p class=Code style='margin-left:1.0in'>foo.A = &quot;a&quot;;</p>
+
+<p class=Code style='margin-left:1.0in'>foo.B = &quot;b&quot;;</p>
+
+<p class=Code style='margin-left:1.0in'>&nbsp;</p>
+
+<p class=Code style='margin-left:1.0in'>Foo foo = new Foo(&quot;a&quot;);</p>
+
+<p class=Code style='margin-left:1.0in'>foo.B = &quot;b&quot;;</p>
+
+<p class=Code style='margin-left:1.0in'>&nbsp;</p>
+
+<p class=Code style='margin-left:1.0in'>Foo foo = new Foo(&quot;a&quot;,
+&quot;b&quot;);</p>
+
+<h3><a name="_Toc494273082">Structs</a></h3>
+
+<p class=MsoNormal>Use structs instead of a class when it meets the following
+criteria:</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Acts
+like a primitive type, </p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Has
+an instance size under 16 bytes </p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Is
+immutable</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Value
+semantics are desirable</p>
+
+<p class=MsoList style='text-indent:0in'>&nbsp;</p>
+
+<p class=MsoNormal>Do not provide a default constructor. The runtime will “insert”
+one that initializes the value to an all zero state. This allows arrays of
+structs to be created more efficiently.</p>
+
+<p class=MsoNormal>Allow a state where all instance data is zero filled to be
+valid.</p>
+
+<p class=Code>&nbsp;</p>
+
+<div style='border:solid #3366FF 1.0pt;mso-border-alt:solid #3366FF .5pt;
+padding:2.0pt 5.0pt 2.0pt 5.0pt'>
+
+<div style='mso-element:para-border-div;border:solid #3366FF 1.0pt;mso-border-alt:
+solid #3366FF .5pt;padding:2.0pt 5.0pt 2.0pt 5.0pt;background:#3366FF;
+margin-left:.2in;margin-right:.2in'>
+
+<h2 style='margin:0in;margin-bottom:.0001pt;background:#3366FF'><a
+name="_Toc494273083">Error handling</a></h2>
+
+</div>
+
+</div>
+
+<h3><a name="_Toc494273084">Throwing Exceptions</a></h3>
+
+<p class=MsoNormal>Throw exceptions <i>only</i> in exceptional cases. </p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Do
+not use exceptions for normal or expected errors. </p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Do
+not use exceptions for normal flow of control.</p>
+
+<p class=MsoBlockText>Consider returning null for extremely common error cases.
+For example, File.Open returns a null if the file is not found, but throws and
+exception if the file is locked.</p>
+
+<p class=MsoBlockText>Design classes such that in the normal coarse of use
+there will never be an exception thrown. For example, a FileStream class
+exposes another way of determining if the end of file has been reached to avoid
+the exception that will be thrown if the developer reads past the end of the
+file.</p>
+
+<p class=MsoBlockText>Consider using predefined exception types wherever it
+makes sense.<span style='mso-spacerun:yes'>  </span>Introduce a new exception
+class so a programmer can take a different action in code based the exception
+class. Do not define a new exception class unless there is a scenario for a
+developer needing the exception class.</p>
+
+<p class=MsoBlockText>Commonly thrown exceptions:</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><b>InvalidOperationException:</b>
+thrown if the property set or method call is not appropriate given the objects
+current state. </p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><b>ArgumentException:
+</b>thrown when bad parameters are detected. </p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol;mso-bidi-font-weight:bold'>·</span><span
+style='font-size:7.0pt;font-family:"Times New Roman";mso-bidi-font-weight:bold'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span><b>ArgumentNullException: </b>thrown when a parameter is passed as null
+but the method does not allow it.<b><o:p></o:p></b></p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol;mso-bidi-font-weight:bold'>·</span><span
+style='font-size:7.0pt;font-family:"Times New Roman";mso-bidi-font-weight:bold'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span><b>ArgumentOutOfRangeException:</b> thrown by a methods which verify
+arguments are in a given range.<b><o:p></o:p></b></p>
+
+<p class=MsoList>&nbsp;</p>
+
+<p class=MsoBlockText>Don’t write methods<i> </i>that throw
+NullReferenceException or IndexOutOfRangeException.<span
+style='mso-spacerun:yes'>  </span></p>
+
+<p class=MsoBlockText>Generally do argument checking on protected (family)
+members. Unless otherwise stated, assume argument checking is done. Sometimes,
+there may be performance gains in not doing argument checking.<span
+style='mso-spacerun:yes'>  </span>Clearly state in the documentation if the
+protected method does not do argument checking.<span style='mso-spacerun:yes'> 
+</span></p>
+
+<p class=MsoBlockText>Recognize that the stack trace starts at the throw.<span
+style='mso-spacerun:yes'>   </span>The stack trace is from where the exception
+is thrown, not where it is newed. Be aware of this fact when deciding where to
+throw.</p>
+
+<p class=MsoBlockText>Clean up intermediate results when throwing an exception.
+Callers should be able assume that there are no side-effects when an exception
+is thrown from a function.<span style='mso-spacerun:yes'>   </span>Example: If
+Hashtable.Insert throws an exception, then the caller can assume that the item
+was not added to the Hashtable (the current hashtable implementation actually
+breaks this rule, but that's another issue).</p>
+
+<h3><a name="_Toc494273085">Creating new exceptions</a></h3>
+
+<p class=MsoNormal>Group new exception classes with the related namespace.</p>
+
+<p class=MsoNormal>Use a localized description string.<span
+style='mso-spacerun:yes'>   </span>Assume the user will see the error message
+thrown. </p>
+
+<p class=MsoNormal>Consider using exception builder methods.<span
+style='mso-spacerun:yes'>  </span>It's common for a class to throw the same
+exception from different places in its implementation. To avoid code bloat, use
+helper methods that new the exception and return it. For example: </p>
+
+<p class=Code style='margin-left:1.0in'>class File {</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>string fileName;</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'> 
+</span></p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>public byte[] Read(int bytes) {</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>       
+</span>if (!ReadFile(handle, bytes))</p>
+
+<p class=Code style='margin-left:1.0in'><span
+style='mso-spacerun:yes'>            </span>throw NewFileIOException();</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>}</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'> 
+</span></p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>   
+</span>FileException NewFileIOException() {</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>       
+</span>string description = // build localized string, including fileName</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>       
+</span>return new FileException(description);</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>    
+</span>}</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<p class=MsoNormal>Another alternative is to use the constructor of the exception
+to build the exception. This is more appropriate for global exception classes
+like ArgumentException. </p>
+
+<p class=MsoNormal>Include a description string in every exception.</p>
+
+<p class=MsoNormal>Use meaningful message text targeted at the developer in the
+exception.</p>
+
+<p class=MsoNormal>End exception class names in “Exception”.</p>
+
+<p class=MsoNormal>Consider using at least these three common constructors:</p>
+
+<p class=Code style='text-indent:0in'>public class FooException : Exception {</p>
+
+<p class=Code style='text-indent:.25in'>FooException() { }</p>
+
+<p class=Code style='text-indent:.25in'>FooException(string message) { }</p>
+
+<p class=Code style='margin-left:.5in;text-indent:.5in'>FooException(string
+message, Exception inner) { }</p>
+
+<p class=Code style='margin-left:1.0in'>}</p>
+
+<p class=MsoNormal>Provide Exception properties for programmatic access.
+Include extra information in an exception (besides the description string) only
+when there is a programmatic scenario where that additional information is
+useful. It's rare to need to include additional information in an exception.<span
+style='mso-tab-count:1'>        </span></p>
+
+<h3><a name="_Toc494273086">Handling exceptions</a></h3>
+
+<p class=MsoBlockText>In a web environment, only handle exceptions when you can
+do something about it or in response to it.<span style='mso-spacerun:yes'> 
+</span>IIS provides a default error page for unhandeled exceptions, where we
+can expose error information to the user in the way we choose (i.e. a stack
+trace in html comments) as well as do any server-side processing necessary
+(i.e. log an event in the NT event log).<span style='mso-spacerun:yes'> 
+</span></p>
+
+<p class=MsoNormal>Do handle exceptions when an error page would cause abnormal
+behavior, i.e. in generating a playlist or doing activity within a hidden
+frame.<span style='mso-spacerun:yes'>  </span>Be sure to execute any standard
+error handling mechanisms normally done by the default error page.<span
+style='mso-spacerun:yes'>  </span>In most cases, you should also set the
+correct server response code (500).<span style='mso-spacerun:yes'>   </span><i>Make
+sure all pages handled in this way are well known and documented.<o:p></o:p></i></p>
+
+<p class=MsoNormal><i>TODO: define and document standard error handling
+mechanism.</i></p>
+
+<p class=MsoNormal>Of course, in non-web environments, one should handle all
+exceptions.<span style='mso-spacerun:yes'>  </span></p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<div style='border:solid #3366FF 1.0pt;mso-border-alt:solid #3366FF .5pt;
+padding:2.0pt 5.0pt 2.0pt 5.0pt'>
+
+<div style='mso-element:para-border-div;border:solid #3366FF 1.0pt;mso-border-alt:
+solid #3366FF .5pt;padding:2.0pt 5.0pt 2.0pt 5.0pt;background:#3366FF;
+margin-left:.2in;margin-right:.2in'>
+
+<h2 style='margin:0in;margin-bottom:.0001pt;background:#3366FF'><span
+style='mso-spacerun:yes'> </span><a name="_Toc494273087">Common Design Patterns</a></h2>
+
+</div>
+
+</div>
+
+<h3><a name="_Toc494273088">Collections and Arrays</a></h3>
+
+<p class=MsoNormal>Use a collection when Add, Remove or other methods for
+manipulating the collection are supported. This scopes all related methods to
+the collection.</p>
+
+<p class=MsoNormal>The indexer method on a collection should almost always be
+named ‘Item’, and be the default member of the collection class or interface.</p>
+
+<p class=MsoNormal>Do not create families of functions like this. Use a
+collection instead.</p>
+
+<p class=Code style='margin-left:1.0in'>int FooCount { get; }</p>
+
+<p class=Code style='margin-left:1.0in'>SomeType Foo[int index] { set; get; }</p>
+
+<p class=Code style='margin-left:1.0in'>void ApppendFoo(SomeType foo)</p>
+
+<p class=MsoBlockText>Consider using collections (thus supporting for-each) to
+avoid the inefficiencies in the following naive code:</p>
+
+<p class=Code style='margin-left:1.0in'>for (int i = 0; i &lt; obj.Foo.Count;
+i++)</p>
+
+<p class=Code style='margin-left:1.0in'><span style='mso-spacerun:yes'>     
+</span>DoSomething(obj.Foo[i])</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Nulls should only be returned by “reference” properties
+(i.e. things that refer to another object or component). String and Array
+properties should never return null. The reason for this is that class
+consumers don’t understand null in this context. They always assume the
+following code will work:</p>
+
+<p class=Code><span style='mso-spacerun:yes'>   </span>public void
+DoSomething(…) </p>
+
+<p class=Code><span style='mso-spacerun:yes'>   </span>{</p>
+
+<p class=Code><span style='mso-spacerun:yes'>      </span>string s =
+SomeOtherFunc();</p>
+
+<p class=Code><span style='mso-spacerun:yes'>      </span>if (s.Length &gt; 0)
+{</p>
+
+<p class=Code><span style='mso-spacerun:yes'>         </span>// do something
+else</p>
+
+<p class=Code><span style='mso-spacerun:yes'>      </span>}</p>
+
+<p class=Code><span style='mso-spacerun:yes'>   </span>}</p>
+
+<p class=MsoNormal>The general rule is that null, empty string, and empty (0
+item) arrays should effectively be treated the same. </p>
+
+<h3><a name="_Toc494273089">Constructors and Open()</a></h3>
+
+<p class=MsoNormal>A type of class we will commonly implement is one that wraps
+a database table or recordset.<span style='mso-spacerun:yes'>   </span>The
+preferred method of populating this class is gain the necessary initialization
+data (connection string, query parameters, etc) within the constructor or by
+setting those properties on a created object, then actually executing the query
+within an<b> Open</b> method.<span style='mso-spacerun:yes'>   </span>This
+allows the class consumer to delay the expensive aspects of initialization
+until it’s needed.</p>
+
+<p class=MsoNormal>In addition, consider designing the class to call it’s own <b>Open
+</b>method if a property is accessed and the object has not already been
+opened.<span style='mso-spacerun:yes'>  </span>This will help avoid errors from
+class consumers forgetting to call Open themselves.<span
+style='mso-spacerun:yes'>  </span>More importantly, however, it provides the
+additional optimization for situations where an object is created but doesn’t
+end up being used.</p>
+
+<p class=Code>Class Foo</p>
+
+<p class=Code>{</p>
+
+<p class=Code><span style='mso-tab-count:1'>   </span>bool _opened;</p>
+
+<p class=Code>&nbsp;</p>
+
+<p class=Code><span style='mso-tab-count:1'>   </span>public Foo(string DSN,
+int ID) </p>
+
+<p class=Code style='text-indent:0in'>{</p>
+
+<p class=Code style='text-indent:0in'><span style='mso-tab-count:1'>   </span>_DSN
+= DSN;</p>
+
+<p class=Code><span style='mso-tab-count:2'>       </span>_ID = ID;</p>
+
+<p class=Code><span style='mso-tab-count:2'>       </span>_opened = false;</p>
+
+<p class=Code style='text-indent:0in'>}</p>
+
+<p class=Code style='text-indent:0in'>public void Open()</p>
+
+<p class=Code style='text-indent:0in'>{</p>
+
+<p class=Code style='text-indent:0in'><span style='mso-tab-count:1'>   </span>//
+do database query here</p>
+
+<p class=Code style='text-indent:0in'><span style='mso-tab-count:1'>   </span>_opened
+= true;</p>
+
+<p class=Code style='text-indent:0in'>}</p>
+
+<p class=Code style='text-indent:0in'>public string Bar</p>
+
+<p class=Code style='text-indent:0in'>{</p>
+
+<p class=Code style='text-indent:0in'><span style='mso-tab-count:1'>   </span>get
+{</p>
+
+<p class=Code><span style='mso-tab-count:3'>              </span>if(!_opened)
+Open();</p>
+
+<p class=Code><span style='mso-tab-count:3'>              </span>return rs(“vcBar”);</p>
+
+<p class=Code style='text-indent:0in'><span style='mso-tab-count:1'>   </span>}</p>
+
+<p class=Code style='text-indent:0in'>}</p>
+
+<p class=Code>}</p>
+
+<h3><a name="_Toc494273090">Save,<span style='mso-spacerun:yes'> 
+</span>Dispose and Finalize</a></h3>
+
+<p class=MsoNormal><i>[REVIEW: proper Finalize and Dispose usage is still under
+debate in the URT community.<span style='mso-spacerun:yes'>  </span>Confirm
+this is the correct usage, and adjust where necessary]<o:p></o:p></i></p>
+
+<p class=MsoNormal><i>[REVIEW: Do connectionless recordsets consume resources
+that need to be freed in Dispose?]<o:p></o:p></i></p>
+
+<p class=MsoNormal>Class instances often encapsulate control over resources not
+managed by the runtime (Hwnds, Database connections, etc). There needs to be
+both an explicit and an implicit way to free those resources. The implicit
+control is provided by implementing the protected method Finalize() on Object.
+The GC calls this method when there are no longer any valid references to the
+object. The explicit control is provided by a Dispose() method. This method
+must be called by the consumer of the object, and can be done even if other
+references to the object are alive.</p>
+
+<p class=MsoNormal>Save</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Use
+to persist any changes made to the object (to a file, database, etc).</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Do
+not free external resources in Save.<span style='mso-spacerun:yes'>  </span>Use
+Dispose instead.<span style='mso-spacerun:yes'>   </span>The idea here is an
+object should continue to be usable after Save is called.</p>
+
+<p class=MsoNormal>Dispose</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Implement
+the System.IDisposeable interface to support the “using” keyword (TBD)</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Provide
+a public dispose method for users to free external resources.</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Free
+any external resources in the dispose method.</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Propagate
+dispose through containment hierarchies. </p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Call
+GC.SuppressFinalize(this); from Dispose to keep Finalize from unnecessarily
+being called. </p>
+
+<p class=MsoNormal>Finalize</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Only
+implement Finalize on methods that need finalization. There is some cost
+associated with it </p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Do
+not make the Finalize method more visible. It should NOT be public. </p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>If
+you only have managed references (i.e. memory) don’t implement the finalize
+method.</p>
+
+<p class=MsoList style='margin-left:1.0in;tab-stops:list 1.0in'><span
+style='font-family:Symbol'>·</span><span style='font-size:7.0pt;font-family:
+"Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Consider
+using the following design pattern: </p>
+
+<p class=MsoList style='margin-left:.5in;text-indent:0in'>&nbsp;</p>
+
+<p class=Code style='margin-left:1.25in'>[Conditional(“DEBUG”)]</p>
+
+<p class=Code style='margin-left:1.25in'>void Finalize()</p>
+
+<p class=Code style='margin-left:1.25in'>{</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:1'>   </span>if
+(not disposed) {</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-tab-count:1'>   </span><span
+style='mso-spacerun:yes'>  </span>Assert(false)</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-spacerun:yes'>    
+</span>Dispose();</p>
+
+<p class=Code style='margin-left:1.25in'><span style='mso-spacerun:yes'>  
+</span>}</p>
+
+<p class=Code style='margin-left:1.25in'>}</p>
+
+<p class=Code style='margin-left:1.25in'>&nbsp;</p>
+
+<div style='border:solid #3366FF 1.0pt;mso-border-alt:solid #3366FF .5pt;
+padding:2.0pt 5.0pt 2.0pt 5.0pt'>
+
+<div style='mso-element:para-border-div;border:solid #3366FF 1.0pt;mso-border-alt:
+solid #3366FF .5pt;padding:2.0pt 5.0pt 2.0pt 5.0pt;background:#3366FF;
+margin-left:.2in;margin-right:.2in'>
+
+<h2 style='margin:0in;margin-bottom:.0001pt;background:#3366FF'><a
+name="_Toc494273091">SQL naming conventions</a></h2>
+
+</div>
+
+</div>
+
+<h3><a name="_Toc494273092">Column names</a></h3>
+
+<p class=MsoNormal>Column names should be nouns or noun phrases.</p>
+
+<p class=MsoNormal>Use abbreviations sparingly.</p>
+
+<p class=MsoNormal>Since there’s no direct interoperability between SQL and C#,
+we will use a form of Hungarian notation on column names.<span
+style='mso-spacerun:yes'>   </span>The intention is to help identify the type,
+and in some cases, usage of a given column name within code. </p>
+
+<p class=MsoNormal>Use camelCasing for all column names (the Hungarian portion
+is lower case).</p>
+
+<p class=MsoNormal>We’ll use the following notation for SQL columns:</p>
+
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 width="74%"
+ style='width:74.4%;mso-cellspacing:0in;margin-left:70.1pt;border:solid windowtext 1.0pt;
+ mso-border-alt:solid windowtext .5pt;mso-padding-alt:0in 0in 0in 0in'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;background:#D9D9D9;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableHeader>Type<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;background:#D9D9D9;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableHeader>Prefix<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;background:#D9D9D9;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableHeader>Notes<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:1'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>int<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>n<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>For counts, amounts, or otherwise non-relational data.<span
+  style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:2'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>int<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>id<span style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>For identity or referential columns.<span
+  style='font-size:12.0pt'><o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:3'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>smallint</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>sn</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:4'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>tinyint</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>tn</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:5'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>[n]char</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>ch</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:6'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>[n]varchar</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>vc</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:7'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>bit</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>b</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:8'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>datetime</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>dt</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:9'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>smalldatetime</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>sdt</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:10'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>decimal</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>dec</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:11'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>float</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>f</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:12'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>[n]text</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>txt</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:13'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>sql_variant</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>var</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:14'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>uniqueidentifier</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>guid</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:15'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>binary</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>bin</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:16;mso-yfti-lastrow:yes'>
+  <td width="27%" valign=top style='width:27.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>varbinary</p>
+  </td>
+  <td width="23%" valign=top style='width:23.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>vbin</p>
+  </td>
+  <td width="50%" valign=top style='width:50.0%;border:solid windowtext 1.0pt;
+  mso-border-alt:solid windowtext .5pt;padding:.75pt .75pt .75pt .75pt'>
+  <p class=TableCell>&nbsp;</p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal>All text columns should be the Unicode equivalent.<span
+style='mso-spacerun:yes'>    </span>Always use nvarchar instead of varchar,
+nchar instead of char, etc.</p>
+
+<p class=MsoNormal>Whenever possible, use the same name as the original column
+on any referring columns.<span style='mso-spacerun:yes'>   </span>If this
+results in a naming conflict, at least include all the nouns contained in the
+original column.<span style='mso-spacerun:yes'>   </span>For example,
+Businesses.<span style='font-family:"Courier New";mso-bidi-font-family:"Times New Roman"'>idParentBusiness
+references (Businesses.idBusiness).</span></p>
+
+<h3><a name="_Toc494273093">Stored procedures</a></h3>
+
+<p class=MsoNormal>Prefix stored procedures with “p_”.<span
+style='mso-spacerun:yes'>  </span>For example, “p_GetSongName()”</p>
+
+<p class=MsoNormal>Name stored procedures with verb phrases.<span
+style='mso-spacerun:yes'>  </span>Common verbs should be Get, Add, Update, and Save.</p>
+
+<div style='border:solid #3366FF 1.0pt;mso-border-alt:solid #3366FF .5pt;
+padding:2.0pt 5.0pt 2.0pt 5.0pt'>
+
+<div style='mso-element:para-border-div;border:solid #3366FF 1.0pt;mso-border-alt:
+solid #3366FF .5pt;padding:2.0pt 5.0pt 2.0pt 5.0pt;background:#3366FF;
+margin-left:.2in;margin-right:.2in'>
+
+<h2 style='margin:0in;margin-bottom:.0001pt;background:#3366FF'><a
+name="_Toc494273094">SQL query design guidelines</a></h2>
+
+</div>
+
+</div>
+
+<p class=MsoBlockText>Keep all SQL code in stored procedures.<span
+style='mso-spacerun:yes'>   </span>SQL Server compiles these procedures and
+stores the query plan, resulting in a performance optimization.<span
+style='mso-spacerun:yes'>  </span>This also makes it easier to do performance
+and BVT tests.</p>
+
+<p class=MsoNormal>Use the ANSI join syntax <span style='font-family:"Courier New";
+mso-bidi-font-family:"Times New Roman"'>(select … <b>from foo f join bar b on
+b.idfoo = f.idfoo </b>where …)</span> </p>
+
+<p class=MsoNormal>Don’t use select *.<span style='mso-spacerun:yes'> 
+</span>Always specify column names.<span style='mso-spacerun:yes'>  </span>When
+* is used, SQL has to do an additional round-trip to determine the column
+names. </p>
+
+</div>
+
+</body>
+
+</html>

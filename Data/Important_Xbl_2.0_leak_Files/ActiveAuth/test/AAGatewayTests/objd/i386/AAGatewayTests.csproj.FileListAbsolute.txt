@@ -1,0 +1,5 @@
+j:\xonline_main\private\server\activeauth\test\AAGatewayTests\objd\i386\ResolveAssemblyReference.cache
+j:\xonline_main\target\debug\i386\AAGatewayTests\AAGatewayTests.dll
+j:\xonline_main\target\debug\i386\AAGatewayTests\AAGatewayTests.pdb
+j:\xonline_main\private\server\activeauth\test\AAGatewayTests\objd\i386\AAGatewayTests.dll
+j:\xonline_main\private\server\activeauth\test\AAGatewayTests\objd\i386\AAGatewayTests.pdb

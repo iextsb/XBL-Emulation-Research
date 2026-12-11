@@ -1,0 +1,7 @@
+LIBRARY XMACS.DLL
+
+EXPORTS
+    KdcExtMain
+    DllMain
+    DllRegisterServer   PRIVATE
+    DllUnregisterServer PRIVATE

@@ -1,0 +1,1 @@
+!include $(NTMAKEENV)\msbuild.def

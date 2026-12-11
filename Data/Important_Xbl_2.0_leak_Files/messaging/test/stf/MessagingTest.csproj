@@ -1,0 +1,64 @@
+<Project DefaultTargets="Build" InitialTargets="XOnlineFirst" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5">
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.settings" />
+  <PropertyGroup>
+    <OutputType>library</OutputType>
+    <AssemblyName>MessagingTest</AssemblyName>
+    <ProjectGuid>{2D468E1A-E58A-4314-BB8F-0EC4C538C012}</ProjectGuid>
+    <TargetDestination>test\StfTests\Suites</TargetDestination>
+    <RootNamespace>MessagingTest</RootNamespace>
+    <DocumentationFile>$(IntermediateOutputFolder)$(AssemblyName).xml</DocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- Common References -->
+  <PropertyGroup>
+    <XLREF_CORE>true</XLREF_CORE>
+    <XLREF_MARKETPLACE>true</XLREF_MARKETPLACE>
+    <XLREF_STFALL>true</XLREF_STFALL>
+    <XLREF_WEBSTORE>true</XLREF_WEBSTORE>
+    <XLREF_XBLCONFIG>true</XLREF_XBLCONFIG>
+  </PropertyGroup>
+
+  <!-- Source Files -->
+  <ItemGroup>
+    <Compile Include="FuncDeleteMsg.cs" />
+    <Compile Include="FuncDeleteSystemMsg.cs" />
+    <Compile Include="FuncEnumMsgs2.cs" />
+    <Compile Include="FuncEnumSystemMsgs.cs" />
+    <Compile Include="FuncGetMsgDetails.cs" />
+    <Compile Include="FuncGetMsgSummary2.cs" />
+    <Compile Include="FuncGetSystemMsgDetails.cs" />
+    <Compile Include="FuncPerfCounters.cs" />
+    <Compile Include="FuncRevokeExMsg.cs" />
+    <Compile Include="FuncRevokeMsg.cs" />
+    <Compile Include="FuncSendMsg.cs" />
+    <Compile Include="FuncSendSystemMsg.cs" />
+    <Compile Include="FuncSetMsgFlags.cs" />
+    <Compile Include="MessagingStress.cs" />
+    <Compile Include="MessagingTest.cs" />
+    <Compile Include="MessagingTestConfig.cs" />
+    <Compile Include="MessagingTestGroup.cs" />
+    <Compile Include="MsgTestUtils.cs" />
+    <Compile Include="StressUser.cs" />
+  </ItemGroup>
+
+  <!-- Miscellaneous Files -->
+  <ItemGroup>
+    <MiscFiles Include="$(IntermediateOutputFolder)$(AssemblyName).xml" />
+    <MiscFiles Include="MessagingTestConfig.xml" />
+  </ItemGroup>
+
+  <!-- References -->
+  <ItemGroup>
+    <Reference Include="System">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Data">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.XML">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+  </ItemGroup>
+  <Import Project="$(NTMAKEENV)\Microsoft.Build.CSharp.targets" />
+</Project>

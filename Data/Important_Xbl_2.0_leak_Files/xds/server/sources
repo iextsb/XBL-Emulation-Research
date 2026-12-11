@@ -1,0 +1,53 @@
+USE_LIBCMT=1
+!include $(INETROOT)\build\paths.all
+!include $(INETROOT)\build\sources.all
+
+UMTYPE=console
+UMENTRY=wmain
+TARGETNAME=xds
+TARGETPATH=obj
+TARGETTYPE=PROGRAM
+
+XL_CODE_COVERAGE=1
+
+USE_LIBCMT=1
+USE_STL=1
+#USE_NTDLL=1     # rawnic.lib depends on this unnecessarily
+XLUSE_RAWNIC=1
+XLUSE_XMGMT=1
+XLUSE_DSTRUCT=1
+XLUSE_NTSVC=1
+XLUSE_CRYPTO=1
+XLUSE_RSA=1
+XLUSE_CONFIG=1
+XLUSE_CUTIL=1
+XLUSE_HEALTH=1
+
+TARGETLIBS=$(TARGETLIBS) \
+	$(INETROOT)\public\ext\sdk\win2k8\ddk\lib\*\ntdll.lib \
+    $(INETROOT)\private\server\perfapp\xdsperf\$(O)\xdsperf.lib
+
+INCLUDES=\
+    $(INCLUDES);\
+    $(INETROOT)\private\server\perfapp\xdsperf;
+
+SOURCES=\
+        tcpipxsum.asm \
+        NicMgr.cpp \
+        MgmtInterface.cpp \
+        XdsPerfCtrs.cpp \
+        XdsAction.cpp \
+        XdsCache.cpp \
+        XdsMain.cpp \
+        xds.cpp \
+        xds.rc
+
+PASS1_BINPLACE=\
+    xds.exe.manifest \
+    xds.exe.config
+
+PRECOMPILED_INCLUDE=stdafx.h
+PRECOMPILED_CXX=1
+
+
+!include $(INETROOT)\build\sources.last
