@@ -1,1 +1,0 @@
-﻿<%@ ServiceHost Language="C#" Debug="false" Factory="xonline.xuser.service.ServiceHostFactory" Service="xonline.xuser.service.XUser" CodeBehind="XUser.cs" %>

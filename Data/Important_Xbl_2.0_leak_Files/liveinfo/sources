@@ -1,9 +1,0 @@
-TARGETNAME          = LiveInfo
-TARGETTYPE          = NOTARGET
-MSBUILDPROJECTFILE  = dirs.proj
-SOURCES             =
-NTTARGETFILES       =
-
-PRECOMPILED_OPTION  = 1
-BUILD_CONSUMES      = XblConfig XblCore
-BUILD_PRODUCES      = LiveInfoClient

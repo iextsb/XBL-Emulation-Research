@@ -1,3 +1,0 @@
-DIRS= $(DIRS) fd{amd64} \
-    test{i386}
-

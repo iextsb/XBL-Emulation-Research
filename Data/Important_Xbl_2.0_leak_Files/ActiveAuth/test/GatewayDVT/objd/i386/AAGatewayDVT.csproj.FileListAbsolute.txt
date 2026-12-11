@@ -1,5 +1,0 @@
-j:\xonline_main\private\server\activeauth\test\GatewayDVT\objd\i386\ResolveAssemblyReference.cache
-j:\xonline_main\target\debug\i386\AAGatewayDVT\AAGatewayDVT.dll
-j:\xonline_main\target\debug\i386\AAGatewayDVT\AAGatewayDVT.pdb
-j:\xonline_main\private\server\activeauth\test\GatewayDVT\objd\i386\AAGatewayDVT.dll
-j:\xonline_main\private\server\activeauth\test\GatewayDVT\objd\i386\AAGatewayDVT.pdb

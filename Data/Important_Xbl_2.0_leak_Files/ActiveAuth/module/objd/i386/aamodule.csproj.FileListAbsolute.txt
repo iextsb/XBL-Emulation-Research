@@ -1,5 +1,0 @@
-j:\xonline_main\private\server\activeauth\module\objd\i386\ResolveAssemblyReference.cache
-j:\xonline_main\target\debug\i386\aamodule\aamodule.dll
-j:\xonline_main\target\debug\i386\aamodule\aamodule.pdb
-j:\xonline_main\private\server\activeauth\module\objd\i386\aamodule.dll
-j:\xonline_main\private\server\activeauth\module\objd\i386\aamodule.pdb

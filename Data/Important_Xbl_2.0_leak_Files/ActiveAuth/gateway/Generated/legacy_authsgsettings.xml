@@ -1,5 +1,0 @@
-<appSettings>
-  <add key="AuthSGInstance" value="legacy" />
-  <add key="EnableRequestPipelining" value="true" />
-  <add key="MaxConcurrentConnections" value="0" />
-</appSettings>

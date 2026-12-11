@@ -1,1 +1,0 @@
-wsdl.exe /protocol:SOAP /namespace:xonline.server.xmachine.fd.soap /out:XMachineSoap.cs .\XMachine.wsdl

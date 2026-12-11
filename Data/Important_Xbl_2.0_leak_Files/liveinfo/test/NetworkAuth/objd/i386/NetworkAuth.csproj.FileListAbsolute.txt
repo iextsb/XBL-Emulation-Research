@@ -1,5 +1,0 @@
-j:\xonline_main\target\debug\i386\NetworkAuth\NetworkAuthorization.dll
-j:\xonline_main\target\debug\i386\NetworkAuth\NetworkAuthorization.pdb
-j:\xonline_main\private\server\liveinfo\test\NetworkAuth\objd\i386\ResolveAssemblyReference.cache
-j:\xonline_main\private\server\liveinfo\test\NetworkAuth\objd\i386\NetworkAuthorization.dll
-j:\xonline_main\private\server\liveinfo\test\NetworkAuth\objd\i386\NetworkAuthorization.pdb

@@ -1,2 +1,0 @@
-j:\xonline_main\private\server\xmachine\test\objd\amd64\ResolveAssemblyReference.cache
-j:\xonline_main\private\server\xmachine\test\objd\amd64\_generated.cs

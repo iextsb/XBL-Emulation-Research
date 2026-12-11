@@ -1,6 +1,0 @@
-[assembly:System.Runtime.InteropServices.ComVisible(false)]
-[assembly:System.Reflection.AssemblyVersion("12.4.56.0")]
-[assembly:System.Reflection.AssemblyProduct("Microsoft(R) Xbox(TM)")]
-[assembly:System.Reflection.AssemblyCopyright("Copyright (c) Microsoft Corporation. All rights reserved.")]
-[assembly:System.Reflection.AssemblyCompany("Microsoft Corporation")]
-[assembly:System.Reflection.AssemblyFileVersion("12.4.56.0")]

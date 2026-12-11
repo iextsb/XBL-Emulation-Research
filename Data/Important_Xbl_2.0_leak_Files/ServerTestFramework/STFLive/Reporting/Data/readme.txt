@@ -1,1 +1,0 @@
-Please place any inherited classes from ReportingData in this directory.

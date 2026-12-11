@@ -1,6 +1,0 @@
-j:\xonline_main\target\debug\i386\Hive\Hive.dll
-j:\xonline_main\target\debug\i386\Hive\Hive.pdb
-j:\xonline_main\target\debug\i386\Hive\Hive.xml
-j:\xonline_main\private\server\liveinfo\test\Hive\objd\i386\ResolveAssemblyReference.cache
-j:\xonline_main\private\server\liveinfo\test\Hive\objd\i386\Hive.dll
-j:\xonline_main\private\server\liveinfo\test\Hive\objd\i386\Hive.pdb

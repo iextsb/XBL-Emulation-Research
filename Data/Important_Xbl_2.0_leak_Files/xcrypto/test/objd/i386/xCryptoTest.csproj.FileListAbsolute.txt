@@ -1,7 +1,0 @@
-j:\xonline_main\target\debug\i386\xCryptoTest\XCryptoTest.dll
-j:\xonline_main\target\debug\i386\xCryptoTest\XCryptoTest.pdb
-j:\xonline_main\target\debug\i386\xCryptoTest\XCryptoDoc.xml
-j:\xonline_main\private\server\xcrypto\test\objd\i386\ResolveAssemblyReference.cache
-j:\xonline_main\private\server\xcrypto\test\objd\i386\XCryptoTest.dll
-j:\xonline_main\private\server\xcrypto\test\objd\i386\XCryptoDoc.xml
-j:\xonline_main\private\server\xcrypto\test\objd\i386\XCryptoTest.pdb

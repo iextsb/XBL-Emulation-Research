@@ -1,7 +1,0 @@
-j:\xonline_main\private\test\StfTests\libd\i386\STFLiveConfig.dll
-j:\xonline_main\private\test\StfTests\libd\i386\STFLiveConfig.pdb
-j:\xonline_main\private\test\StfTests\libd\i386\STFLiveConfighelp.xml
-J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFLiveConfig\objd\i386\ResolveAssemblyReference.cache
-J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFLiveConfig\objd\i386\STFLiveConfig.dll
-J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFLiveConfig\objd\i386\STFLiveConfighelp.xml
-J:\XONLINE_MAIN\private\test\StfTests\ServerTestFramework\STFLiveConfig\objd\i386\STFLiveConfig.pdb

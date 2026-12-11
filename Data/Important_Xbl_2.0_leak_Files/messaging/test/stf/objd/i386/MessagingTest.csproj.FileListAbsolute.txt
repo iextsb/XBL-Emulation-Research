@@ -1,6 +1,0 @@
-j:\xonline_main\private\server\messaging\test\stf\objd\i386\ResolveAssemblyReference.cache
-j:\xonline_main\target\debug\i386\MessagingTest\MessagingTest.dll
-j:\xonline_main\target\debug\i386\MessagingTest\MessagingTest.pdb
-j:\xonline_main\target\debug\i386\MessagingTest\MessagingTest.xml
-j:\xonline_main\private\server\messaging\test\stf\objd\i386\MessagingTest.dll
-j:\xonline_main\private\server\messaging\test\stf\objd\i386\MessagingTest.pdb

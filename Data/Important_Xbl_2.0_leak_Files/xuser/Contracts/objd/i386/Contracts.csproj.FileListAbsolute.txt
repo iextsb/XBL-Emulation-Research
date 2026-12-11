@@ -1,5 +1,0 @@
-j:\xonline_main\private\server\xuser\Contracts\objd\i386\ResolveAssemblyReference.cache
-j:\xonline_main\target\debug\i386\Contracts\xuser_contracts.dll
-j:\xonline_main\target\debug\i386\Contracts\xuser_contracts.pdb
-j:\xonline_main\private\server\xuser\Contracts\objd\i386\xuser_contracts.dll
-j:\xonline_main\private\server\xuser\Contracts\objd\i386\xuser_contracts.pdb

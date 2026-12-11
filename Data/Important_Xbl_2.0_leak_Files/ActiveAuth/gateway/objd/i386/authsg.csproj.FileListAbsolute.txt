@@ -1,5 +1,0 @@
-j:\xonline_main\private\server\activeauth\gateway\objd\i386\ResolveAssemblyReference.cache
-j:\xonline_main\target\debug\i386\authsg\authsg.dll
-j:\xonline_main\target\debug\i386\authsg\authsg.pdb
-j:\xonline_main\private\server\activeauth\gateway\objd\i386\authsg.dll
-j:\xonline_main\private\server\activeauth\gateway\objd\i386\authsg.pdb

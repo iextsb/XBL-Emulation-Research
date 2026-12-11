@@ -1,1 +1,0 @@
-Please place any classes inherited from ReportingEvent in this directory.

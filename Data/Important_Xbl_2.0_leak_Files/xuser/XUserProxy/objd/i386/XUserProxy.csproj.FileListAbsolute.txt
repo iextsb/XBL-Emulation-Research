@@ -1,5 +1,0 @@
-j:\xonline_main\private\server\xuser\XUserProxy\objd\i386\ResolveAssemblyReference.cache
-j:\xonline_main\target\debug\i386\XUserProxy\xuserproxy.dll
-j:\xonline_main\target\debug\i386\XUserProxy\xuserproxy.pdb
-j:\xonline_main\private\server\xuser\XUserProxy\objd\i386\xuserproxy.dll
-j:\xonline_main\private\server\xuser\XUserProxy\objd\i386\xuserproxy.pdb

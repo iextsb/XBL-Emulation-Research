@@ -1,2 +1,0 @@
-DIRS=   server{amd64} \
-        test{386}   \
